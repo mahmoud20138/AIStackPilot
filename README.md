@@ -25,7 +25,7 @@ npx skills add mahmoud20138/AIStackPilot -g -a cursor
 
 Restart or refresh the agent, then ask it: **Use the ai-workstation-architect skill to scan my PC, recommend an AI stack for my role, and show the complete plan before I approve anything.** This installs the skill, not the entire AI workstation. A cloud-only agent cannot install software on your local PC without authorized terminal access.
 
-**Directly from npm (GitHub source; no npm registry release yet):** requires Node.js 18+, Git and Python 3.10+. The package has no npm dependencies or automatic installation lifecycle scripts.
+**Install from GitHub with npm:** requires Node.js 18+, Git and Python 3.10+. The package has no npm dependencies or automatic installation lifecycle scripts.
 
 ```sh
 npm install -g --ignore-scripts github:mahmoud20138/AIStackPilot
@@ -35,6 +35,10 @@ aistackpilot web
 Run `aistackpilot` without arguments to open the dashboard. All existing Python CLI commands are available, including `aistackpilot scan`, `aistackpilot tui`, `aistackpilot doctor` and `aistackpilot install-skill codex` (or `claude`, `opencode`, `gemini`). If PowerShell blocks npm's generated `.ps1` shim, use `npm.cmd` and `aistackpilot.cmd` instead. To remove the launcher, use `npm uninstall -g aistackpilot`; this does not remove tools previously approved and installed by AIStackPilot.
 
 **Manual agent installation:** clone this repository, inspect it, then run `python scripts/aiwa.py install-skill codex` (or `claude`, `opencode`, `gemini`). For another Agent Skills-compatible client, copy the root `SKILL.md`, `README.md`, `scripts/` and `catalog/` into its documented skill directory under `ai-workstation-architect`. For agents without skill support, open the cloned project and ask the agent to read `SKILL.md` and follow the workflow. Do not let the agent enter the approval phrase on your behalf.
+
+## Maintainer releases
+
+Run `npm run check:package` to pack, install offline in a temporary directory and test the packaged CLI. See the [release guide](docs/RELEASING.md) for first publication and automated releases.
 
 ## Start
 

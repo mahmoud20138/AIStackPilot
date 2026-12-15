@@ -1,0 +1,28 @@
+// Test only the published files, outside the checkout and without registry access.
+const { execFileSync } = require('node:child_process');
+const { mkdtempSync, rmSync } = require('node:fs');
+const { tmpdir } = require('node:os');
+const { join } = require('node:path');
+const assert = require('node:assert/strict');
+const dir = mkdtempSync(join(tmpdir(), 'aistackpilot-'));
+function npm(...args) {
+  return execFileSync(process.execPath, [process.env.npm_execpath, ...args,
+    '--ignore-scripts', '--offline', '--no-audit', '--no-fund'], { encoding: 'utf8' });
+}
+try {
+  const [pack] = JSON.parse(npm('pack', '--json', '--pack-destination', dir));
+  const files = pack.files.map(f => f.path);
+  for (const name of ['SKILL.md', 'scripts/aiwa.py', 'scripts/dashboard.py',
+    'catalog/tools.json', 'catalog/repositories.json', 'bin/aistackpilot.cjs']) {
+    assert.ok(files.includes(name), 'Missing ' + name);
+  }
+  assert.ok(!files.some(f => /(^|\/)(\.env.*|\.npmrc|.*\.pem|.*\.key)$/i.test(f)));
+  npm('install', '--prefix', dir, join(dir, pack.filename));
+  const entry = join(dir, 'node_modules', 'aistackpilot', 'bin', 'aistackpilot.cjs');
+  const help = execFileSync(process.execPath, [entry, '--help'],
+    { cwd: dir, encoding: 'utf8', timeout: 30000 });
+  assert.match(help, /install-skill/);
+  console.log(pack.filename, 'passed offline installation and CLI checks');
+} finally {
+  rmSync(dir, { recursive: true, force: true });
+}
