@@ -1,0 +1,5 @@
+# Implementation status
+
+Implemented: local CLI/TUI/dashboard, role-based recommendations, 500 distinct seed names, live GitHub search, review and human approval, conservative model and stack checks, per-venv packages, source scanner, MCP exports plus three remote CLI adapters, skill-copy adapters, provider presence/optional OS keyring, journal, portable profiles, source bundles, quarantine rollback, and partial health checks.
+
+Partial: ranking depends on live GitHub access and topic coverage; no live verification of 500 seed names. Recipes require existing platform prerequisites. Model fit is estimated, not a guarantee. Source scanner flags patterns, not a complete audit. No complete offline package/model installer, native executable, universal cross-client activation, whole-system restore, exact dependency lock resolver, automatic upgrade/removal of external packages, or cross-runtime model deduplication. Resume/retry requires reapproval and may need manual cleanup. No actual third-party installation or Windows/macOS VM testing performed in the build environment. No independent agent pressure-test harness was available.

@@ -1,0 +1,570 @@
+[
+  {
+    "id": "git",
+    "kind": "native",
+    "categories": [
+      "core"
+    ],
+    "exe": "git",
+    "winget": "Git.Git",
+    "brew": "git",
+    "apt": "git"
+  },
+  {
+    "id": "node",
+    "kind": "native",
+    "categories": [
+      "core"
+    ],
+    "exe": "node",
+    "winget": "OpenJS.NodeJS.LTS",
+    "brew": "node",
+    "apt": "nodejs"
+  },
+  {
+    "id": "uv",
+    "kind": "native",
+    "categories": [
+      "core"
+    ],
+    "exe": "uv",
+    "winget": "astral-sh.uv",
+    "brew": "uv"
+  },
+  {
+    "id": "github-cli",
+    "kind": "native",
+    "categories": [
+      "core"
+    ],
+    "exe": "gh",
+    "winget": "GitHub.cli",
+    "brew": "gh",
+    "apt": "gh"
+  },
+  {
+    "id": "vscode",
+    "kind": "native",
+    "categories": [
+      "core",
+      "software-engineering"
+    ],
+    "exe": "code",
+    "winget": "Microsoft.VisualStudioCode",
+    "brew_cask": "visual-studio-code"
+  },
+  {
+    "id": "ollama",
+    "kind": "native",
+    "categories": [
+      "core",
+      "ai-engineering",
+      "local-ai-beginners"
+    ],
+    "exe": "ollama",
+    "winget": "Ollama.Ollama",
+    "brew": "ollama"
+  },
+  {
+    "id": "docker",
+    "kind": "native",
+    "categories": [
+      "core",
+      "ai-engineering",
+      "automation-business"
+    ],
+    "exe": "docker",
+    "winget": "Docker.DockerDesktop",
+    "brew_cask": "docker"
+  },
+  {
+    "id": "ffmpeg",
+    "kind": "native",
+    "categories": [
+      "content-creation",
+      "art-design"
+    ],
+    "exe": "ffmpeg",
+    "winget": "Gyan.FFmpeg",
+    "brew": "ffmpeg",
+    "apt": "ffmpeg"
+  },
+  {
+    "id": "blender",
+    "kind": "native",
+    "categories": [
+      "art-design",
+      "game-development"
+    ],
+    "exe": "blender",
+    "winget": "BlenderFoundation.Blender",
+    "brew_cask": "blender",
+    "apt": "blender"
+  },
+  {
+    "id": "krita",
+    "kind": "native",
+    "categories": [
+      "art-design"
+    ],
+    "exe": "krita",
+    "winget": "KDE.Krita",
+    "brew_cask": "krita",
+    "apt": "krita"
+  },
+  {
+    "id": "obs",
+    "kind": "native",
+    "categories": [
+      "content-creation"
+    ],
+    "exe": "obs",
+    "winget": "OBSProject.OBSStudio",
+    "brew_cask": "obs",
+    "apt": "obs-studio"
+  },
+  {
+    "id": "audacity",
+    "kind": "native",
+    "categories": [
+      "content-creation"
+    ],
+    "exe": "audacity",
+    "winget": "Audacity.Audacity",
+    "brew_cask": "audacity",
+    "apt": "audacity"
+  },
+  {
+    "id": "gimp",
+    "kind": "native",
+    "categories": [
+      "art-design"
+    ],
+    "exe": "gimp",
+    "winget": "GIMP.GIMP.3",
+    "brew_cask": "gimp",
+    "apt": "gimp"
+  },
+  {
+    "id": "inkscape",
+    "kind": "native",
+    "categories": [
+      "art-design"
+    ],
+    "exe": "inkscape",
+    "winget": "Inkscape.Inkscape",
+    "brew_cask": "inkscape",
+    "apt": "inkscape"
+  },
+  {
+    "id": "godot",
+    "kind": "native",
+    "categories": [
+      "game-development"
+    ],
+    "exe": "godot",
+    "winget": "GodotEngine.GodotEngine",
+    "brew_cask": "godot"
+  },
+  {
+    "id": "lm-studio",
+    "kind": "manual",
+    "categories": [
+      "local-ai-beginners",
+      "ai-engineering"
+    ],
+    "url": "https://lmstudio.ai/download",
+    "note": "Official GUI installer; select OS and architecture, review license."
+  },
+  {
+    "id": "cuda",
+    "kind": "manual",
+    "categories": [
+      "ai-engineering",
+      "art-design"
+    ],
+    "url": "https://developer.nvidia.com/cuda-downloads",
+    "note": "Only install when compatible NVIDIA GPU, driver and framework require it; never auto-change driver."
+  },
+  {
+    "id": "codex-cli",
+    "kind": "npm",
+    "categories": [
+      "software-engineering",
+      "ai-engineering",
+      "core"
+    ],
+    "package": "@openai/codex",
+    "exe": "codex"
+  },
+  {
+    "id": "claude-code",
+    "kind": "npm",
+    "categories": [
+      "software-engineering",
+      "ai-engineering"
+    ],
+    "package": "@anthropic-ai/claude-code",
+    "exe": "claude"
+  },
+  {
+    "id": "opencode",
+    "kind": "npm",
+    "categories": [
+      "software-engineering",
+      "ai-engineering"
+    ],
+    "package": "opencode-ai",
+    "exe": "opencode"
+  },
+  {
+    "id": "gemini-cli",
+    "kind": "npm",
+    "categories": [
+      "software-engineering",
+      "ai-engineering"
+    ],
+    "package": "@google/gemini-cli",
+    "exe": "gemini"
+  },
+  {
+    "id": "python-ai-stack",
+    "kind": "venv",
+    "categories": [
+      "ai-engineering",
+      "research-data"
+    ],
+    "packages": [
+      "openai",
+      "anthropic",
+      "google-genai",
+      "litellm",
+      "huggingface-hub",
+      "transformers",
+      "sentence-transformers",
+      "langchain",
+      "langgraph",
+      "llama-index",
+      "fastapi",
+      "uvicorn",
+      "pydantic-ai",
+      "mcp",
+      "pytest"
+    ]
+  },
+  {
+    "id": "data-stack",
+    "kind": "venv",
+    "categories": [
+      "research-data"
+    ],
+    "packages": [
+      "numpy",
+      "pandas",
+      "polars",
+      "duckdb",
+      "scikit-learn",
+      "matplotlib",
+      "jupyterlab",
+      "streamlit",
+      "plotly"
+    ]
+  },
+  {
+    "id": "rag-stack",
+    "kind": "venv",
+    "categories": [
+      "rag-knowledge",
+      "ai-engineering"
+    ],
+    "packages": [
+      "qdrant-client",
+      "chromadb",
+      "pypdf",
+      "docling",
+      "rank-bm25",
+      "networkx"
+    ]
+  },
+  {
+    "id": "audio-stack",
+    "kind": "venv",
+    "categories": [
+      "content-creation"
+    ],
+    "packages": [
+      "faster-whisper",
+      "moviepy",
+      "soundfile",
+      "librosa"
+    ]
+  },
+  {
+    "id": "defensive-security-stack",
+    "kind": "venv",
+    "categories": [
+      "security-privacy"
+    ],
+    "packages": [
+      "bandit",
+      "pip-audit",
+      "detect-secrets"
+    ]
+  },
+  {
+    "id": "vscode-python",
+    "kind": "extension",
+    "categories": [
+      "software-engineering",
+      "ai-engineering",
+      "research-data"
+    ],
+    "extension": "ms-python.python"
+  },
+  {
+    "id": "vscode-jupyter",
+    "kind": "extension",
+    "categories": [
+      "research-data"
+    ],
+    "extension": "ms-toolsai.jupyter"
+  },
+  {
+    "id": "vscode-continue",
+    "kind": "extension",
+    "categories": [
+      "software-engineering"
+    ],
+    "extension": "Continue.continue"
+  },
+  {
+    "id": "vscode-ruff",
+    "kind": "extension",
+    "categories": [
+      "software-engineering",
+      "ai-engineering"
+    ],
+    "extension": "charliermarsh.ruff"
+  },
+  {
+    "id": "open-webui-container",
+    "kind": "container",
+    "categories": [
+      "local-ai-beginners",
+      "ai-engineering"
+    ],
+    "image": "ghcr.io/open-webui/open-webui:main"
+  },
+  {
+    "id": "qdrant-container",
+    "kind": "container",
+    "categories": [
+      "rag-knowledge",
+      "ai-engineering"
+    ],
+    "image": "qdrant/qdrant:latest"
+  },
+  {
+    "id": "n8n-container",
+    "kind": "container",
+    "categories": [
+      "automation-business"
+    ],
+    "image": "docker.n8n.io/n8nio/n8n:latest"
+  },
+  {
+    "id": "mcp-openai-docs",
+    "kind": "mcp",
+    "categories": [
+      "mcp-agents",
+      "software-engineering",
+      "ai-engineering"
+    ],
+    "url": "https://developers.openai.com/mcp"
+  },
+  {
+    "id": "mcp-context7",
+    "kind": "mcp",
+    "categories": [
+      "mcp-agents",
+      "software-engineering"
+    ],
+    "url": "https://mcp.context7.com/mcp"
+  },
+  {
+    "id": "mcp-playwright",
+    "kind": "mcp",
+    "categories": [
+      "mcp-agents",
+      "software-engineering",
+      "automation-business"
+    ],
+    "command": "npx",
+    "args": [
+      "@playwright/mcp@latest"
+    ]
+  },
+  {
+    "id": "workstation-skill",
+    "kind": "skill",
+    "categories": [
+      "core",
+      "mcp-agents"
+    ]
+  },
+  {
+    "id": "provider-templates",
+    "kind": "api",
+    "categories": [
+      "core",
+      "ai-engineering",
+      "local-ai-beginners"
+    ]
+  },
+  {
+    "id": "comfyui-desktop",
+    "kind": "manual",
+    "categories": [
+      "art-design",
+      "content-creation"
+    ],
+    "url": "https://www.comfy.org/download",
+    "note": "Choose a supported GPU/OS build, verify VRAM requirements and custom-node provenance."
+  },
+  {
+    "id": "krita-ai-diffusion",
+    "kind": "manual",
+    "categories": [
+      "art-design"
+    ],
+    "url": "https://github.com/Acly/krita-ai-diffusion",
+    "note": "Review Krita plugin release and compatible inference backend; requires GPU or a remote server."
+  },
+  {
+    "id": "cursor-editor",
+    "kind": "manual",
+    "categories": [
+      "software-engineering"
+    ],
+    "url": "https://cursor.com/download",
+    "note": "Official editor installer; optional paid plan and cloud processing."
+  },
+  {
+    "id": "vscode-copilot",
+    "kind": "extension",
+    "categories": [
+      "software-engineering"
+    ],
+    "extension": "GitHub.copilot"
+  },
+  {
+    "id": "vscode-copilot-chat",
+    "kind": "extension",
+    "categories": [
+      "software-engineering"
+    ],
+    "extension": "GitHub.copilot-chat"
+  },
+  {
+    "id": "vscode-docker",
+    "kind": "extension",
+    "categories": [
+      "software-engineering"
+    ],
+    "extension": "ms-azuretools.vscode-docker"
+  },
+  {
+    "id": "vscode-gitlens",
+    "kind": "extension",
+    "categories": [
+      "software-engineering"
+    ],
+    "extension": "eamodio.gitlens"
+  },
+  {
+    "id": "postgres",
+    "kind": "native",
+    "categories": [
+      "rag-knowledge",
+      "research-data",
+      "automation-business"
+    ],
+    "exe": "psql",
+    "brew": "postgresql@16",
+    "apt": "postgresql-client"
+  },
+  {
+    "id": "zotero",
+    "kind": "manual",
+    "categories": [
+      "research-data"
+    ],
+    "url": "https://www.zotero.org/download/",
+    "note": "Official reference manager; review optional storage subscription."
+  },
+  {
+    "id": "obsidian",
+    "kind": "manual",
+    "categories": [
+      "rag-knowledge",
+      "research-data"
+    ],
+    "url": "https://obsidian.md/download",
+    "note": "Official desktop knowledge manager; review community plugins individually."
+  },
+  {
+    "id": "mcp-filesystem",
+    "kind": "manual",
+    "categories": [
+      "mcp-agents",
+      "automation-business"
+    ],
+    "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+    "note": "Limit access to explicitly approved directories; inspect version and launch command before activation."
+  },
+  {
+    "id": "huggingface-cli",
+    "kind": "venv",
+    "categories": [
+      "ai-engineering",
+      "research-data",
+      "local-ai-beginners"
+    ],
+    "packages": [
+      "huggingface-hub"
+    ]
+  },
+  {
+    "id": "ml-experiment-stack",
+    "kind": "venv",
+    "categories": [
+      "research-data",
+      "ai-engineering"
+    ],
+    "packages": [
+      "mlflow",
+      "optuna",
+      "scikit-learn"
+    ]
+  },
+  {
+    "id": "drawio",
+    "kind": "manual",
+    "categories": [
+      "art-design",
+      "automation-business"
+    ],
+    "url": "https://www.drawio.com/",
+    "note": "Desktop diagram tool or web app; choose appropriate deployment."
+  },
+  {
+    "id": "mcp-inspector",
+    "kind": "manual",
+    "categories": [
+      "mcp-agents",
+      "ai-engineering"
+    ],
+    "url": "https://github.com/modelcontextprotocol/inspector",
+    "note": "Developer diagnostic tool; review npm version and local access scope before starting."
+  }
+]
