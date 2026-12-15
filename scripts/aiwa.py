@@ -2,6 +2,7 @@
 """AIWA: approval-gated workstation planner. Python 3.10+, stdlib only."""
 import argparse, datetime as dt, getpass, hashlib, json, os, platform, re, secrets, shutil, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 from pathlib import Path
+import starter
 ROOT=Path(__file__).resolve().parents[1]
 HOME=Path(os.environ.get('AIWA_HOME',str(Path.home()/'.aiwa'))).expanduser().resolve()
 LIMITS={'base':20,'mid':50,'pro':100,'pro-max':200}
@@ -81,8 +82,11 @@ def select(profiles,level,live=False):
     # Shared essentials first, followed by a balanced, deduplicated repository selection.
     t=[x for x in tools() if 'core' in x['categories'] or set(x['categories'])&set(profiles)]
     # Base: essential components plus a selection of source projects. Higher tiers add all matching recipes.
-    if level=='base': t=t[:min(10,cap//2)]
-    elif level=='mid': t=t[:min(25,cap//2)]
+    if level=='base': t=t[:min(11,cap)]
+    elif level=='mid': t=t[:min(26,cap)]
+    # Offer documentation and browser adapters once, without running servers.
+    ids={x['id'] for x in t}
+    t.extend(x for x in tools() if x['kind']=='mcp' and x['id'] not in ids)
     return (t+candidates)[:cap]
 def native_command(t,hw):
     system=hw['os']; e=hw['executables']
@@ -92,9 +96,11 @@ def native_command(t,hw):
         if t.get('brew'): return ['brew','install',t['brew']]
     if system=='Linux' and e.get('apt-get') and t.get('apt'): return ['apt-get','install',t['apt']]
     return None
-def action_for(t,hw,offline=False):
+def action_for(t,hw,offline=False,project=None):
     a={k:t[k] for k in ['id','kind','categories'] if k in t}; k=t['kind']; a['mode']='automatic'; a['commands']=[]
-    if k=='repository':
+    if k=='starter':
+        a.update(starter.action(project or os.environ.get('AIWA_PROJECT') or Path.home()/'AIStackPilot-project'))
+    elif k=='repository':
         a.update(mode='source-only',url='https://github.com/'+t['id'],verification=t.get('verification','unverified'),stars=t.get('stars'),license=t.get('license'),revision=t.get('revision'),note='Clone source only; no scripts, builds or dependencies executed. Review repository before use.')
         a['commands']=[['git','clone','--no-recurse-submodules','https://github.com/'+t['id']+'.git',str(repo_path(t['id']))]]
     elif k=='native':
@@ -115,7 +121,7 @@ def action_for(t,hw,offline=False):
     elif k=='skill': a.update(mode='configuration-only',note='Export portable skill folder for manual placement; no overwrite of agent settings.')
     # Heavy packages are only attempted on a known minimum memory/disk budget.
     if k in ('venv','container') and ((hw.get('ram_gib') or 0)<8 or (hw.get('free_disk_gib') or 0)<15): a.update(mode='manual',commands=[],note='Insufficient or unknown RAM/disk for this stack; manually assess compatibility.')
-    if offline and k not in ('repository','mcp','api','skill','manual') and a['mode']!='existing': a.update(mode='manual',note='Offline mode: no network package installs; provision vendor offline installers separately.',commands=[])
+    if offline and k not in ('repository','mcp','api','skill','manual','starter') and a['mode']!='existing': a.update(mode='manual',note='Offline mode: no network package installs; provision vendor offline installers separately.',commands=[])
     return a
 def repo_path(s):
     if not valid_repo(s): raise ValueError('Invalid repository name')
@@ -123,13 +129,13 @@ def repo_path(s):
 def venv_path(s): return HOME/'venvs'/s
 def venv_python(p): return p/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
 def digest(p): return hashlib.sha256(json.dumps({k:v for k,v in p.items() if k!='digest'},sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
-def make_plan(profiles,level,exclude=None,include=None,live=False,model_tags=None,offline=False,only=None):
+def make_plan(profiles,level,exclude=None,include=None,live=False,model_tags=None,offline=False,only=None,project=None):
     hw=hardware(); rows=select(profiles,level,live); excluded=set(exclude or []); all_items={x['id']:x for x in tools()+catalog(live)}
     if only is not None: rows=[all_items[x] for x in dict.fromkeys(only) if x in all_items]
     for x in include or []:
         if x not in all_items: raise ValueError('Unknown catalog item: '+x)
         if x not in {a['id'] for a in rows}: rows.append(all_items[x])
-    actions=[action_for(t,hw,offline) for t in rows if t['id'] not in excluded]
+    actions=[action_for(t,hw,offline,project) for t in rows if t['id'] not in excluded]
     check_model_budget(model_tags or [],hw)
     allowed={m['tag'] for m in models(hw)}
     for tag in dict.fromkeys(model_tags or []):
@@ -154,7 +160,8 @@ def validate(p):
             if a['mode']!=('manual' if p['offline'] else 'automatic') or tag not in allowed or a['commands']!=([] if p['offline'] else [['ollama','pull',tag]]): raise ValueError('Invalid model command')
         else:
             if i not in table or k!=table[i]['kind']: raise ValueError('Unknown recipe')
-            expected=action_for(table[i],p['hardware'],p['offline']);
+            expected=action_for(table[i],p['hardware'],p['offline'],a.get('project'))
+            if k=='starter' and a!=expected: raise ValueError('Project files or kit changed. Regenerate plan.')
             if a['commands']!=expected['commands']: raise ValueError('Recipe command mismatch')
             if a['mode'] not in (expected['mode'],'existing'): raise ValueError('Recipe mode mismatch')
     return True
@@ -197,7 +204,7 @@ def config_action(a,dest):
 def apply(p,approval,bundle=None,emit=print):
     validate(p)
     if not approval or not secrets.compare_digest(approval,p['digest']): raise PermissionError('Exact plan not approved')
-    if p['offline'] and not bundle: raise ValueError('Offline plan requires --bundle')
+    if p['offline'] and not bundle and any(x['kind']=='repository' for x in p['actions']): raise ValueError('Offline plan requires --bundle')
     HOME.mkdir(parents=True,exist_ok=True); lock=HOME/'install.lock'
     try: lock.mkdir()
     except FileExistsError: raise RuntimeError('Another operation or stale lock exists: '+str(lock))
@@ -208,6 +215,8 @@ def apply(p,approval,bundle=None,emit=print):
             i=a['id']; k=a['kind']; result={'id':i,'status':'pending','owned_paths':[]}; run['results'].append(result); save_state(s); emit(f"[{i}] {a['mode']}")
             try:
                 if a['mode'] in ('manual','existing'): result['status']=a['mode']
+                elif k=='starter':
+                    starter.install(a,result,lambda: save_state(s))
                 elif k=='repository':
                     path=repo_path(i)
                     if path.exists(): result.update(status='existing',note='Destination exists; no overwrite.')
@@ -264,6 +273,10 @@ def check_result(a,r):
     if status=='failed': return 'failed','Installation failed'
     if status=='manual': return 'manual','Manual setup required'
     if status=='pending': return 'unverified','Interrupted or pending'
+    if k=='starter':
+        x=starter.action(a['project'])
+        if x['mode']!='existing' or x['manifest']!=a['manifest']: return 'failed','Project kit incomplete or modified'
+        return 'passed','Project instructions and skills match bundled files. Agent behavior requires a live check.'
     if k=='repository': return 'unverified','Source checkout only; not an operational installation'
     if k in ('api','mcp','skill'): return 'unverified','Export only; activation/authentication not tested'
     if k=='venv':
@@ -291,16 +304,26 @@ def rollback(run_id):
         if not any(path.is_relative_to(root/sub) and path!=root/sub for sub in ['repos','venvs','exports']): raise ValueError('Unsafe rollback path')
         if any(x in y.get('owned_paths',[]) for later in s['runs'][s['runs'].index(r)+1:] for y in later['results']): raise ValueError('Path referenced by a later run: '+x)
         approved.append(path)
+    project_files=[]
+    for item in r['results']:
+        if item['id']=='autopilot-kit' and item.get('created_files'):
+            a=next(v for v in r['plan']['actions'] if v['id']==item['id'])
+            project_files=list(starter.rollback_files(a,item))
+            print('Unmodified project kit files to quarantine (edits and memory remain):',*project_files,sep='\n')
     print('Rollback moves owned files to quarantine, not deletion. External system packages, npm, images, extensions, models remain.'); print('\n'.join(map(str,approved)))
     if not sys.stdin.isatty() or input('Type ROLLBACK '+run_id+': ')!='ROLLBACK '+run_id: raise PermissionError('Rollback not approved')
     q=HOME/'quarantine'/run_id; q.mkdir(parents=True,exist_ok=False)
     for x in approved:
         if x.exists(): dest=q/x.relative_to(HOME); dest.parent.mkdir(parents=True,exist_ok=True); shutil.move(str(x),str(dest))
+    for x in project_files:
+        dest=q/'project'/x.relative_to(Path(a['project']))
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        shutil.move(str(x),str(dest))
     r['rolled_back']=True; save_state(s)
 def cli():
     ap=argparse.ArgumentParser(description=__doc__); sub=ap.add_subparsers(dest='cmd',required=True)
     for x in ['scan','catalog','discover','doctor','providers','tui','web','history']: sub.add_parser(x)
-    p=sub.add_parser('plan'); p.add_argument('--profiles',nargs='+',choices=PROFILES,default=['ai-engineering']); p.add_argument('--level',choices=LIMITS,default='base'); p.add_argument('--include',nargs='*'); p.add_argument('--exclude',nargs='*'); p.add_argument('--model',action='append'); p.add_argument('--live',action='store_true'); p.add_argument('--offline',action='store_true'); p.add_argument('--out',default='aiwa-plan.json')
+    p=sub.add_parser('plan'); p.add_argument('--project'); p.add_argument('--profiles',nargs='+',choices=PROFILES,default=['ai-engineering']); p.add_argument('--level',choices=LIMITS,default='base'); p.add_argument('--include',nargs='*'); p.add_argument('--exclude',nargs='*'); p.add_argument('--model',action='append'); p.add_argument('--live',action='store_true'); p.add_argument('--offline',action='store_true'); p.add_argument('--out',default='aiwa-plan.json')
     p=sub.add_parser('apply'); p.add_argument('plan'); p.add_argument('--bundle')
     p=sub.add_parser('bundle'); p.add_argument('plan'); p.add_argument('folder')
     for x in ['rollback','uninstall']: p=sub.add_parser(x); p.add_argument('run_id')
@@ -311,6 +334,7 @@ def cli():
     p=sub.add_parser('add-mcp'); p.add_argument('client',choices=['codex','claude','gemini']); p.add_argument('server',choices=[x['id'] for x in tools() if x['kind']=='mcp' and x.get('url')])
     p=sub.add_parser('store-key'); p.add_argument('provider',choices=ENV_KEYS)
     p=sub.add_parser('run-agent'); p.add_argument('provider',choices=ENV_KEYS); p.add_argument('agent',choices=['codex','claude','opencode','gemini'])
+    p=sub.add_parser('init-project'); p.add_argument('folder'); p.add_argument('--out',default='project-plan.json')
     a=ap.parse_args()
     if a.cmd=='scan': print(json.dumps(hardware(),indent=2))
     elif a.cmd=='catalog': print(json.dumps({'profiles':PROFILES,'repositories':catalog(),'tools':tools()},indent=2))
@@ -318,7 +342,12 @@ def cli():
     elif a.cmd=='doctor': print(json.dumps(doctor(),indent=2))
     elif a.cmd=='providers': print(json.dumps(providers(),indent=2))
     elif a.cmd=='history': print(json.dumps(state(),indent=2))
-    elif a.cmd=='plan': p=make_plan(a.profiles,a.level,a.exclude,a.include,a.live,a.model,a.offline); write_json(a.out,p); show_plan(p); print('Saved',a.out)
+    elif a.cmd=='init-project':
+        p=make_plan(['mcp-agents'],'base',only=['autopilot-kit'],project=a.folder)
+        show_plan(p)
+        if p['actions'][0]['mode']=='manual': return 1
+        write_json(a.out,p); print('Review and apply with: apply',a.out)
+    elif a.cmd=='plan': p=make_plan(a.profiles,a.level,a.exclude,a.include,a.live,a.model,a.offline,project=a.project); write_json(a.out,p); show_plan(p); print('Saved',a.out)
     elif a.cmd=='apply': p=read_json(a.plan); r=apply(p,approve(p),a.bundle); print(json.dumps(r['results'],indent=2)); return 1 if any(x['status']=='failed' for x in r['results']) else 0
     elif a.cmd=='bundle':
         p=read_json(a.plan); show_plan(p)
@@ -328,7 +357,7 @@ def cli():
     elif a.cmd in ('repair','update','resume'):
         r=next((r for r in state()['runs'] if r['id']==a.run_id),None)
         if not r: raise ValueError('Unknown run')
-        old=r['plan']; done={x['id'] for x in r['results'] if x['status'] not in ('failed','pending')}; selected=[x['id'] for x in old['actions'] if a.cmd=='update' or x['id'] not in done]; p=make_plan(old['profiles'],old['level'],live=old.get('live_catalog',False),offline=old.get('offline',False),only=[x for x in selected if not x.startswith('model:')],model_tags=[x.removeprefix('model:') for x in selected if x.startswith('model:')]); write_json(a.out,p); show_plan(p); print('Maintenance plan saved; existing installs are deliberately not upgraded or overwritten automatically. Review vendor commands for in-place updates; quarantine failed owned paths before retry.')
+        old=r['plan']; done={x['id'] for x in r['results'] if x['status'] not in ('failed','pending')}; selected=[x['id'] for x in old['actions'] if a.cmd=='update' or x['id'] not in done]; p=make_plan(old['profiles'],old['level'],project=next((x['project'] for x in old['actions'] if x['kind']=='starter'),None),live=old.get('live_catalog',False),offline=old.get('offline',False),only=[x for x in selected if not x.startswith('model:')],model_tags=[x.removeprefix('model:') for x in selected if x.startswith('model:')]); write_json(a.out,p); show_plan(p); print('Maintenance plan saved; existing installs are deliberately not upgraded or overwritten automatically. Review vendor commands for in-place updates; quarantine failed owned paths before retry.')
     elif a.cmd=='tui':
         for i,name in enumerate(PROFILES,1): print(f'{i:2}. {name}')
         profiles=[PROFILES[int(i)-1] for i in input('Profile numbers separated by commas: ').split(',') if 1<=int(i)<=len(PROFILES)]; level=input('Level [base/mid/pro/pro-max]: ').strip() or 'base'; p=make_plan(profiles,level); show_plan(p); raw=input('Exclude item numbers (comma-separated, blank for none): ').strip(); excluded=[p['actions'][int(i)-1]['id'] for i in raw.split(',') if i.strip()] if raw else []; print('Model suggestions:',p['model_recommendations']); tag=input('Optional model tag, blank for none: ').strip(); p=make_plan(profiles,level,excluded,model_tags=[tag] if tag else []); r=apply(p,approve(p)); print(json.dumps(r['results'],indent=2))

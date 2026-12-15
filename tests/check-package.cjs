@@ -13,7 +13,7 @@ try {
   const [pack] = JSON.parse(npm('pack', '--json', '--pack-destination', dir));
   const files = pack.files.map(f => f.path);
   for (const name of ['SKILL.md', 'scripts/aiwa.py', 'scripts/dashboard.py',
-    'catalog/tools.json', 'catalog/repositories.json', 'bin/aistackpilot.cjs']) {
+    'catalog/starter.json', 'scripts/starter.py', 'catalog/tools.json', 'catalog/repositories.json', 'bin/aistackpilot.cjs']) {
     assert.ok(files.includes(name), 'Missing ' + name);
   }
   assert.ok(!files.some(f => /(^|\/)(\.env.*|\.npmrc|.*\.pem|.*\.key)$/i.test(f)));
@@ -22,6 +22,10 @@ try {
   const help = execFileSync(process.execPath, [entry, '--help'],
     { cwd: dir, encoding: 'utf8', timeout: 30000 });
   assert.match(help, /install-skill/);
+  const preview = execFileSync(process.execPath, [entry, 'init-project', join(dir, 'sample')],
+    { cwd: dir, encoding: 'utf8', timeout: 30000 });
+  assert.match(preview, /project-memo/);
+  assert.match(preview, /systematic-debugging/);
   console.log(pack.filename, 'passed offline installation and CLI checks');
 } finally {
   rmSync(dir, { recursive: true, force: true });

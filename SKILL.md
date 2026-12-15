@@ -6,6 +6,10 @@ description: Use when a user wants to prepare a Windows, Linux, or macOS PC for 
 
 Create a role-specific, hardware-aware workstation. Treat every operation as a change to the user's machine. This skill provides a Python 3.10+ local installer, not permission to execute arbitrary third-party code.
 
+## Default project lead
+
+Base and higher levels suggest autopilot-kit. Resolve the intended project folder before review, show the exact directory and any conflicts, and distinguish project activation from installing this workstation skill. Use `plan --project PATH` or `init-project PATH --out project-plan.json` for the kit alone. Never overwrite existing instructions or approve the plan for the user. After an approved install, have the user open the selected folder with project instructions enabled. For subsequent project tasks, follow the installed .aistackpilot/skills/autopilot/SKILL.md when present in the trusted target. Use one specialist per capability and do not activate duplicate plugins or MCP servers. Verify routing in the actual client before claiming automatic invocation.
+
 ## Required workflow
 
 1. Work on the user's actual PC with terminal access. If not available, provide the local launcher rather than claiming an installation. Resolve the skill root (the directory containing this file), then use `python scripts/aiwa.py scan` (`python3` on Linux/macOS).

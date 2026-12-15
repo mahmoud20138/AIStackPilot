@@ -1,6 +1,6 @@
 {
   "name": "aistackpilot",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Approval-gated, hardware-aware AI workstation installer and Agent Skill",
   "bin": {"aistackpilot": "bin/aistackpilot.cjs"},
   "files": ["bin/aistackpilot.cjs", "scripts/*.py", "catalog/*.json", "catalog/seeds.txt", "SKILL.md", "README.md", "docs/", "launch.ps1", "launch.sh"],

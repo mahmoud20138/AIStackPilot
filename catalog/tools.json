@@ -1,5 +1,13 @@
 [
   {
+    "id": "autopilot-kit",
+    "kind": "starter",
+    "categories": [
+      "core",
+      "mcp-agents"
+    ]
+  },
+  {
     "id": "git",
     "kind": "native",
     "categories": [

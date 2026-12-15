@@ -2,9 +2,9 @@
 
 **Set up an AI workstation with Claude Code, Codex, OpenCode or Gemini CLI.** Choose your work, preview the changes and approve the exact plan on your PC.
 
-![Windows, macOS and Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-2563eb) ![Python 3.10 or newer](https://img.shields.io/badge/Python-3.10%2B-0f766e) ![11 profiles](https://img.shields.io/badge/Profiles-11-7c3aed) ![53 recipes](https://img.shields.io/badge/Recipes-53-c2410c) ![500 source candidates](https://img.shields.io/badge/Source%20candidates-500-475569)
+![Windows, macOS and Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-2563eb) ![Python 3.10 or newer](https://img.shields.io/badge/Python-3.10%2B-0f766e) ![11 profiles](https://img.shields.io/badge/Profiles-11-7c3aed) ![54 recipes](https://img.shields.io/badge/Recipes-54-c2410c) ![500 source candidates](https://img.shields.io/badge/Source%20candidates-500-475569)
 
-[First setup](#first-setup) · [Agent commands](#install-the-skill) · [11 categories](#choose-your-category) · [Levels](#profiles-and-levels) · [53 recipes](#tool-directory) · [500 repositories](#repository-directory) · [Troubleshooting](#troubleshooting)
+[Autopilot](#autopilot-for-every-project) · [First setup](#first-setup) · [Agent commands](#install-the-skill) · [11 categories](#choose-your-category) · [Levels](#profiles-and-levels) · [54 recipes](#tool-directory) · [500 repositories](#repository-directory) · [Troubleshooting](#troubleshooting)
 
 ## About
 
@@ -16,6 +16,42 @@ You can use it in two ways:
 - **Setting up your first PC?** Open the [dashboard](#first-setup) and choose **Software engineering**. You can include Codex CLI, Claude Code, OpenCode or Gemini CLI in your plan, then add this skill to the clients you choose.
 
 Prefer a command-line install? [Install the npm launcher from GitHub](#npm-launcher-from-github).
+
+## Autopilot for every project
+
+🟢 **Included in Base and higher levels** · The `autopilot-kit` recipe sets up one project folder. The default lead is a project edition of [Mahmoud's Autopilot v1.2.0](https://github.com/mahmoud20138/Autopilot/tree/df0a0ece331bf1fc8d85bdd42acb30fb86ed938c). It uses local instructions, approved tools and verification steps. No global client configuration, background session recording or marketplace auto-installation is required.
+
+### Activate in three steps
+
+1. In the dashboard, keep **autopilot-kit** selected and set **Autopilot project folder** to an absolute path. The default is `~/AIStackPilot-project`. Use `--project PATH` with CLI `plan` or set `AIWA_PROJECT` for the terminal menu. Review the destination and approve the plan. Deselect the kit if you only want system tools.
+2. Open that folder in **Codex or OpenCode** (`AGENTS.md`), **Claude Code** (`CLAUDE.md`) or **Gemini CLI** (`GEMINI.md`). Start a new session with project instructions enabled. All three files reference the same lead skill. Claude Code users can optionally expose namespaced commands with `claude --plugin-dir ./.aistackpilot`. Skip that option if you already load overlapping native plugins.
+3. Try **“Plan only. Design a CSV import flow. Identify constraints, list the appropriate skills and propose acceptance tests. Do not edit files.”** Verify the agent uses preplanning and stays read-only. Next try **“Fix this failing test, explain the cause and show fresh test output.”** Expect debugging, a regression test and verification.
+
+**Already have a workstation?** From the checkout, add only the project kit to a trusted folder. Replace `../my-project` with your path. The first command only writes a plan. Apply only if it succeeded and the displayed folder is correct.
+
+```sh
+python scripts/aiwa.py init-project ../my-project --out project-plan.json
+python scripts/aiwa.py apply project-plan.json
+python scripts/aiwa.py doctor
+```
+
+### What the lead selects
+
+| Task | Specialist or integration | Expected result |
+|---|---|---|
+| 🧠 Resume a project | `project-memo` | Read relevant decisions from `.aistackpilot/local/MEMORY.md` and record concise, non-sensitive handoffs when authorized. |
+| 🟣 Define a feature | `preplanning` → `planning-with-files` | Identify trade-offs, then use [Planning with Files](https://github.com/OthmanAdi/planning-with-files) templates for a single plan, findings and progress under `.aistackpilot/local/tasks/`. |
+| 🔴 Fix a bug | `systematic-debugging` → `test-driven-development` | Establish the cause, reproduce it and verify the fix. |
+| 🎨 Build a UI | `frontend-design` → `browser-check` | Apply [Anthropic's design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design) and exercise the UI with an available browser tool. |
+| 🔵 Review code | `project-review` or `receiving-code-review` | Inspect the change or validate incoming feedback before editing. |
+| 📚 Check an API | Approved Context7 or OpenAI Docs MCP | Consult relevant docs. [Configure MCP access](#mcp-skills-and-api-access) separately. |
+| 🟢 Finish work | `verification-before-completion` | Run fresh checks and disclose anything untested. |
+
+Four [Superpowers](https://github.com/obra/superpowers) Markdown skills cover debugging, test-driven development, review feedback and verification. The kit includes their supporting Markdown, without upstream hooks or executable helpers. Planning with Files uses a portable workflow with upstream templates. Autopilot adapts the upstream phase prompts to preserve human approval. Bundled revisions and licenses are in [starter.json](catalog/starter.json) and installed under `.aistackpilot/licenses/`.
+
+**How automatic routing works** · The agent reads project instructions, chooses one implementation per phase and calls a matching available skill or follows its bundled Markdown directly. It can invoke already enabled plugins within their existing permissions. Each project needs its own setup. Hosts that ignore project instructions require you to explicitly ask them to read `.aistackpilot/skills/autopilot/SKILL.md`. There is no universal event listener.
+
+**Conflicts and removal** · The installer skips the whole kit if it finds differing target files, a Codex override or a same-named skill in a checked project skill folder. For an existing project with custom rules, install into a fresh staging folder and manually merge the compatible instructions and resources after review. Global plugins and custom locations require client-side review. Identical files are reused. Rollback quarantines only unchanged files created by that run. Keep the local memory folder private, including when syncing a project.
 
 ## First setup
 
@@ -115,13 +151,13 @@ A **profile** is a professional category or genre. The middle column describes a
 
 ## Profiles and levels
 
-Combine profiles to match your work. The [53 recipes](catalog/tools.json) and [500 candidate repositories](catalog/repositories.json) serve different purposes. The repository list is an unverified starting point. Popularity does not establish quality or safety.
+Combine profiles to match your work. The [54 recipes](catalog/tools.json) and [500 candidate repositories](catalog/repositories.json) serve different purposes. The repository list is an unverified starting point. Popularity does not establish quality or safety.
 
 | Level | Default plan limit | How entries are selected |
 |---|---:|---|
-| Base | 20 | First 10 matching recipes at most, then source projects |
-| Mid | 50 | First 25 matching recipes at most, then source projects |
-| Pro | 100 | All matching recipes first, then source projects |
+| Base | 20 | First 11 matching recipes, missing MCP exports, then source projects |
+| Mid | 50 | First 26 matching recipes, missing MCP exports, then source projects |
+| Pro | 100 | All matching recipes and MCP exports first, then source projects |
 | Pro Max | 200 | Same selection with more space for source projects |
 
 Limits apply to the combined plan. A profile with fewer matches can produce a shorter list. Manual additions and optional models can increase the total. Each Python stack counts as one entry even when it contains several packages.
@@ -132,17 +168,17 @@ These counts come from the bundled catalog before edits, live discovery or model
 
 | Profile ID | 🟢 Base | 🔵 Mid | 🟣 Pro | 🟠 Pro Max | Source candidates |
 |---|---:|---:|---:|---:|---:|
-| `ai-engineering` | 20 | 50 | 71 | 71 | 46 |
-| `rag-knowledge` | 20 | 50 | 60 | 60 | 46 |
-| `software-engineering` | 20 | 50 | 70 | 70 | 46 |
-| `art-design` | 20 | 50 | 65 | 65 | 46 |
-| `content-creation` | 20 | 50 | 61 | 61 | 46 |
-| `research-data` | 20 | 50 | 64 | 64 | 45 |
-| `automation-business` | 20 | 50 | 60 | 60 | 45 |
-| `mcp-agents` | 20 | 50 | 60 | 60 | 45 |
-| `security-privacy` | 20 | 50 | 56 | 56 | 45 |
-| `local-ai-beginners` | 20 | 50 | 59 | 59 | 46 |
-| `game-development` | 20 | 50 | 59 | 59 | 47 |
+| `ai-engineering` | 20 | 50 | 74 | 74 | 46 |
+| `rag-knowledge` | 20 | 50 | 64 | 64 | 46 |
+| `software-engineering` | 20 | 50 | 71 | 71 | 46 |
+| `art-design` | 20 | 50 | 69 | 69 | 46 |
+| `content-creation` | 20 | 50 | 65 | 65 | 46 |
+| `research-data` | 20 | 50 | 68 | 68 | 45 |
+| `automation-business` | 20 | 50 | 63 | 63 | 45 |
+| `mcp-agents` | 20 | 50 | 61 | 61 | 45 |
+| `security-privacy` | 20 | 50 | 60 | 60 | 45 |
+| `local-ai-beginners` | 20 | 50 | 63 | 63 | 46 |
+| `game-development` | 20 | 50 | 63 | 63 | 47 |
 
 Pro and Pro Max can show the same total when a single profile has fewer than 100 matches. More categories increase the pool. A level sets a selection limit, not a storage budget.
 
@@ -150,13 +186,15 @@ Pro and Pro Max can show the same total when a single profile has fewer than 100
 
 Installing the skill adds instructions, scripts and catalog files. Installing the npm launcher adds the `aistackpilot` command. Neither step installs the tools in a workstation plan.
 
-**Example from v0.1.1** · A default **Base / Software engineering** plan contains 20 entries before customization.
+**Example from v0.2.0** · A default **Base / Software engineering** plan contains 20 entries before customization.
 
 | Entries | What the plan includes | What happens after approval |
 |---|---|---|
 | 7 shared tools | Git, Node.js, uv, GitHub CLI, VS Code, Ollama, Docker | Detected executables are kept. Missing tools use a supported package manager or appear as manual steps. |
 | 3 coding agents | Codex CLI, Claude Code, OpenCode | Missing clients use global npm installs with lifecycle scripts disabled. Vendor setup or login may still be needed. |
-| 10 source repositories | Includes openai/codex, anomalyco/opencode and google-gemini/gemini-cli | Git clones the source. AIStackPilot does not build or run these projects. |
+| 1 Autopilot kit | 11 project skills and a Claude Code plugin manifest | Writes project instructions and local specialist files in the selected folder. |
+| 3 MCP exports | OpenAI Docs, Context7 and Playwright | Writes examples only. Review access before activating a server. |
+| 6 source repositories | Includes openai/codex, anomalyco/opencode and google-gemini/gemini-cli | Git clones the source. AIStackPilot does not build or run these projects. |
 
 For example, the Gemini CLI **source** is in this Base plan. To install the **command**, select `gemini-cli` explicitly or choose Mid for this profile. Remove unwanted items before approving.
 
@@ -175,7 +213,7 @@ The installer stores its working files and journal under `~/.aiwa` by default. S
 
 ## Tool directory
 
-Expand a group to see the exact [recipe IDs](catalog/tools.json). Use these names in the dashboard search or with `--include` and `--exclude`. A recipe describes an action. The [repository directory](#repository-directory) lists separate source downloads.
+The [Autopilot kit](#autopilot-for-every-project) is the first recipe. Expand a group to see the exact [recipe IDs](catalog/tools.json). Use these names in the dashboard search or with `--include` and `--exclude`. A recipe describes an action. The [repository directory](#repository-directory) lists separate source downloads.
 
 <details>
 <summary><b>System tools and desktop apps</b> · 16</summary>
@@ -373,7 +411,7 @@ The GPU path requires at least 4 GiB of RAM for the smallest model and 8 GiB for
 
 ## MCP, skills and API access
 
-1. Add the `mcp-agents` profile. Select `mcp-openai-docs`, `mcp-context7` or `mcp-playwright` and review the export plan. After approval, inspect the JSON under `~/.aiwa/exports/RUN_ID/`.
+1. All profiles suggest the three MCP exports. Keep only the ones you need. Select `mcp-openai-docs`, `mcp-context7` or `mcp-playwright` and review the export plan. After approval, inspect the JSON under `~/.aiwa/exports/RUN_ID/`.
 2. Check the service URL, permissions, data sent to the server and any charges. For a supported remote server, choose **one** example below. The command checks the client's current server list and asks for separate approval.
 3. Run the client's own MCP list command, such as `codex mcp list`, and verify the server before using it. OpenCode receives a disabled configuration example. Local Playwright needs separate review and activation.
 
