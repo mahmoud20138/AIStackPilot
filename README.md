@@ -1,10 +1,40 @@
-# AIStackPilot v0.1
+# AIStackPilot v0.1.1
 
 **From a fresh PC to a complete AI workstation.**
 
 Formerly AI Workstation Architect (AIWA). The existing `aiwa.py` CLI, `AIWA_HOME` environment variable and skill identifier remain unchanged for compatibility.
 
 An approval-gated, role-based AI workstation bootstrapper and portable Agent Skill. It runs locally with Python 3.10+ (no additional Python packages for the core). No tools are installed when you open the dashboard or generate a plan.
+
+## Install with an AI agent or npm
+
+**Agent Skill (recommended):** requires Git, Python 3.10+ and a compatible local agent. The optional [Skills CLI](https://github.com/vercel-labs/skills) currently requires Node.js 22.20+. Review this repository and the third-party CLI before running it. The interactive installer asks which agents and scope to use; omit `-g` for project-only installation.
+
+```sh
+# Any supported agent (interactive selection)
+npx skills add mahmoud20138/AIStackPilot -g
+# Codex
+npx skills add mahmoud20138/AIStackPilot -g -a codex
+# Claude Code
+npx skills add mahmoud20138/AIStackPilot -g -a claude-code
+# OpenCode / Gemini CLI / Cursor
+npx skills add mahmoud20138/AIStackPilot -g -a opencode
+npx skills add mahmoud20138/AIStackPilot -g -a gemini-cli
+npx skills add mahmoud20138/AIStackPilot -g -a cursor
+```
+
+Restart or refresh the agent, then ask it: **Use the ai-workstation-architect skill to scan my PC, recommend an AI stack for my role, and show the complete plan before I approve anything.** This installs the skill, not the entire AI workstation. A cloud-only agent cannot install software on your local PC without authorized terminal access.
+
+**Directly from npm (GitHub source; no npm registry release yet):** requires Node.js 18+, Git and Python 3.10+. The package has no npm dependencies or automatic installation lifecycle scripts.
+
+```sh
+npm install -g --ignore-scripts github:mahmoud20138/AIStackPilot
+aistackpilot web
+```
+
+Run `aistackpilot` without arguments to open the dashboard. All existing Python CLI commands are available, including `aistackpilot scan`, `aistackpilot tui`, `aistackpilot doctor` and `aistackpilot install-skill codex` (or `claude`, `opencode`, `gemini`). If PowerShell blocks npm's generated `.ps1` shim, use `npm.cmd` and `aistackpilot.cmd` instead. To remove the launcher, use `npm uninstall -g aistackpilot`; this does not remove tools previously approved and installed by AIStackPilot.
+
+**Manual agent installation:** clone this repository, inspect it, then run `python scripts/aiwa.py install-skill codex` (or `claude`, `opencode`, `gemini`). For another Agent Skills-compatible client, copy the root `SKILL.md`, `README.md`, `scripts/` and `catalog/` into its documented skill directory under `ai-workstation-architect`. For agents without skill support, open the cloned project and ask the agent to read `SKILL.md` and follow the workflow. Do not let the agent enter the approval phrase on your behalf.
 
 ## Start
 
