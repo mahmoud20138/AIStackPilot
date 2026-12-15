@@ -88,6 +88,92 @@ def select(profiles,level,live=False):
     ids={x['id'] for x in t}
     t.extend(x for x in tools() if x['kind']=='mcp' and x['id'] not in ids)
     return (t+candidates)[:cap]
+def setup_guide(hw):
+    limited = (hw.get('ram_gib') or 0) < 8 or (hw.get('free_disk_gib') or 0) < 15
+    return {
+        'limited': limited,
+        'hint': ('Memory or free space is low or unknown. Try Manual for a few tools. '
+                 'Autopilot will omit Python stacks, container images and source clones.'
+                 if limited else
+                 'This PC meets the initial memory and disk checks. Try Autopilot for a new project '
+                 'or Manual for an existing toolchain. Check total download size before installing.'),
+        'models': len(models(hw))
+    }
+
+
+def setup_ids(mode, profiles, level, live=False, chosen=None, hw=None):
+    candidates = select(profiles, level, live)
+    if mode == 'manual':
+        return list(dict.fromkeys(chosen or []))
+    if mode != 'autopilot':
+        raise ValueError('Choose manual or autopilot')
+    limited = setup_guide(hw or hardware())['limited']
+    return [x['id'] for x in candidates
+            if not limited or x['kind'] not in ('venv', 'container', 'repository')]
+
+
+def guided_plan(profiles, level, mode, ids, **options):
+    if mode not in ('manual','autopilot'):
+        raise ValueError('Choose a starting mode')
+    if not ids and not options.get('model_tags'):
+        raise ValueError('Select at least one component or model')
+    p = make_plan(profiles, level, only=ids, **options)
+    if set(ids) - {item['id'] for item in p['actions']}:
+        raise ValueError('Unknown component. Refresh the catalog and select again.')
+    p['start_mode'] = mode
+    p['review_mode'] = 'autopilot'
+    executables = p['hardware']['executables']
+    prerequisites = {'repository': 'git', 'npm': 'npm', 'extension': 'code',
+                     'container': 'docker', 'model': 'ollama'}
+    missing = sorted({exe for item in p['actions']
+                      if item['mode'] in ('automatic', 'source-only')
+                      and (exe := prerequisites.get(item['kind']))
+                      and not executables.get(exe)})
+    if missing:
+        p['warning'] += ' Missing from PATH now: ' + ', '.join(missing) + '. Verify prerequisites before dependent steps. You may need to reopen the terminal.'
+    if 'autopilot-kit' not in ids:
+        p['warning'] += ' Project lead files are excluded. Autopilot only reviews this setup.'
+    p['digest'] = digest(p)
+    return p
+
+
+def tui_plan():
+    hw = hardware()
+    print('Manual: pick exact tools for existing dependencies or tight storage.')
+    print('Autopilot: start with suggested tools for the project and PC.')
+    print(setup_guide(hw)['hint'])
+    print('Both continue to Autopilot for planning. You approve before installation.')
+    mode = input('Choose [manual/autopilot]: ').strip().lower()
+    if mode not in ('manual', 'autopilot'):
+        raise ValueError('Choose manual or autopilot')
+    print('Autopilot / Project setup')
+    for i, name in enumerate(PROFILES, 1):
+        print(f'{i:2}. {name}')
+    indices = [int(x) for x in input('Profile numbers separated by commas: ').split(',')]
+    if any(i < 1 or i > len(PROFILES) for i in indices):
+        raise ValueError('Unknown profile')
+    profiles = [PROFILES[i-1] for i in indices]
+    level = input('Level [base/mid/pro/pro-max]: ').strip() or 'base'
+    if level not in LIMITS:
+        raise ValueError('Unknown level')
+    if mode == 'manual':
+        print('Tool IDs:', ', '.join(x['id'] for x in tools()))
+        chosen = input('Exact IDs or owner/repo names separated by spaces: ').split()
+        ids = setup_ids(mode, profiles, level, chosen=chosen)
+    else:
+        ids = setup_ids(mode, profiles, level, hw=hw)
+        for i, name in enumerate(ids, 1):
+            print(i, name)
+        raw = input('Exclude numbers separated by commas, blank for none: ')
+        skip = {int(x) for x in raw.split(',') if x.strip()}
+        if any(i < 1 or i > len(ids) for i in skip):
+            raise ValueError('Invalid exclusion')
+        ids = [x for i, x in enumerate(ids, 1) if i not in skip]
+    print('Model suggestions:', models(hw))
+    tag = input('Optional model tag, blank for none: ').strip()
+    return guided_plan(profiles, level, mode, ids, model_tags=[tag] if tag else [])
+
+
 def native_command(t,hw):
     system=hw['os']; e=hw['executables']
     if system=='Windows' and e.get('winget') and t.get('winget'): return ['winget','install','--id',t['winget'],'--exact','--source','winget']
@@ -166,6 +252,8 @@ def validate(p):
             if a['mode'] not in (expected['mode'],'existing'): raise ValueError('Recipe mode mismatch')
     return True
 def show_plan(p):
+    if p.get('review_mode'):
+        print('Autopilot review | Starting selection:', p['start_mode'])
     print(f"{p['level'].upper()} | {len(p['actions'])} components | {', '.join(p['profiles'])} | {p['hardware']['os']}\n{p['warning']}")
     for n,a in enumerate(p['actions'],1):
         print(f"{n:3}. {a['id']} [{a['mode']}] {a.get('url') or ''}\n     {a.get('note','')}")
@@ -323,7 +411,7 @@ def rollback(run_id):
 def cli():
     ap=argparse.ArgumentParser(description=__doc__); sub=ap.add_subparsers(dest='cmd',required=True)
     for x in ['scan','catalog','discover','doctor','providers','tui','web','history']: sub.add_parser(x)
-    p=sub.add_parser('plan'); p.add_argument('--project'); p.add_argument('--profiles',nargs='+',choices=PROFILES,default=['ai-engineering']); p.add_argument('--level',choices=LIMITS,default='base'); p.add_argument('--include',nargs='*'); p.add_argument('--exclude',nargs='*'); p.add_argument('--model',action='append'); p.add_argument('--live',action='store_true'); p.add_argument('--offline',action='store_true'); p.add_argument('--out',default='aiwa-plan.json')
+    p=sub.add_parser('plan'); p.add_argument('--mode',choices=['manual','autopilot']); p.add_argument('--project'); p.add_argument('--profiles',nargs='+',choices=PROFILES,default=['ai-engineering']); p.add_argument('--level',choices=LIMITS,default='base'); p.add_argument('--include',nargs='*'); p.add_argument('--exclude',nargs='*'); p.add_argument('--model',action='append'); p.add_argument('--live',action='store_true'); p.add_argument('--offline',action='store_true'); p.add_argument('--out',default='aiwa-plan.json')
     p=sub.add_parser('apply'); p.add_argument('plan'); p.add_argument('--bundle')
     p=sub.add_parser('bundle'); p.add_argument('plan'); p.add_argument('folder')
     for x in ['rollback','uninstall']: p=sub.add_parser(x); p.add_argument('run_id')
@@ -347,7 +435,17 @@ def cli():
         show_plan(p)
         if p['actions'][0]['mode']=='manual': return 1
         write_json(a.out,p); print('Review and apply with: apply',a.out)
-    elif a.cmd=='plan': p=make_plan(a.profiles,a.level,a.exclude,a.include,a.live,a.model,a.offline,project=a.project); write_json(a.out,p); show_plan(p); print('Saved',a.out)
+    elif a.cmd=='plan':
+        if a.mode:
+            ids = setup_ids(a.mode, a.profiles, a.level, a.live)
+            ids = [i for i in dict.fromkeys(ids + (a.include or [])) if i not in (a.exclude or [])]
+            p = guided_plan(a.profiles, a.level, a.mode, ids, live=a.live, offline=a.offline,
+                            model_tags=a.model, project=a.project)
+        else:
+            p = make_plan(a.profiles,a.level,a.exclude,a.include,a.live,a.model,a.offline,project=a.project)
+        write_json(a.out,p)
+        show_plan(p)
+        print('Saved',a.out)
     elif a.cmd=='apply': p=read_json(a.plan); r=apply(p,approve(p),a.bundle); print(json.dumps(r['results'],indent=2)); return 1 if any(x['status']=='failed' for x in r['results']) else 0
     elif a.cmd=='bundle':
         p=read_json(a.plan); show_plan(p)
@@ -359,8 +457,10 @@ def cli():
         if not r: raise ValueError('Unknown run')
         old=r['plan']; done={x['id'] for x in r['results'] if x['status'] not in ('failed','pending')}; selected=[x['id'] for x in old['actions'] if a.cmd=='update' or x['id'] not in done]; p=make_plan(old['profiles'],old['level'],project=next((x['project'] for x in old['actions'] if x['kind']=='starter'),None),live=old.get('live_catalog',False),offline=old.get('offline',False),only=[x for x in selected if not x.startswith('model:')],model_tags=[x.removeprefix('model:') for x in selected if x.startswith('model:')]); write_json(a.out,p); show_plan(p); print('Maintenance plan saved; existing installs are deliberately not upgraded or overwritten automatically. Review vendor commands for in-place updates; quarantine failed owned paths before retry.')
     elif a.cmd=='tui':
-        for i,name in enumerate(PROFILES,1): print(f'{i:2}. {name}')
-        profiles=[PROFILES[int(i)-1] for i in input('Profile numbers separated by commas: ').split(',') if 1<=int(i)<=len(PROFILES)]; level=input('Level [base/mid/pro/pro-max]: ').strip() or 'base'; p=make_plan(profiles,level); show_plan(p); raw=input('Exclude item numbers (comma-separated, blank for none): ').strip(); excluded=[p['actions'][int(i)-1]['id'] for i in raw.split(',') if i.strip()] if raw else []; print('Model suggestions:',p['model_recommendations']); tag=input('Optional model tag, blank for none: ').strip(); p=make_plan(profiles,level,excluded,model_tags=[tag] if tag else []); r=apply(p,approve(p)); print(json.dumps(r['results'],indent=2))
+        p=tui_plan()
+        r=apply(p,approve(p))
+        print(json.dumps(r['results'],indent=2))
+        return int(any(x['status']=='failed' for x in r['results']))
     elif a.cmd=='export-profile': p=read_json(a.plan); validate(p); write_json(a.out,portable(p)); print('Saved',a.out)
     elif a.cmd=='import-profile':
         x=read_json(a.profile); p=make_plan(x['profiles'],x['level'],only=x['ids'],model_tags=x.get('models',[]),live=True); missing=set(x['ids'])-{v['id'] for v in p['actions']}; print('Missing catalog IDs:',sorted(missing)); write_json(a.out,p); show_plan(p)

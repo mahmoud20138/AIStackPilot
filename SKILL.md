@@ -6,6 +6,10 @@ description: Use when a user wants to prepare a Windows, Linux, or macOS PC for 
 
 Create a role-specific, hardware-aware workstation. Treat every operation as a change to the user's machine. This skill provides a Python 3.10+ local installer, not permission to execute arbitrary third-party code.
 
+## Choose a starting mode
+
+Offer Manual configuration for an exact list or a constrained PC and Autopilot for a hardware-aware shortlist. In either case continue to Autopilot project setup and review. Preserve the requested tier, respect explicit exclusions and keep models opt-in. Use `plan --mode manual --include ID ...` for exact picks or `plan --mode autopilot` for recommendations. Manual does not implicitly include the project kit. Explain the difference between local planning and ongoing project orchestration. Never interpret choosing a mode as installation approval.
+
 ## Default project lead
 
 Base and higher levels suggest autopilot-kit. Resolve the intended project folder before review, show the exact directory and any conflicts, and distinguish project activation from installing this workstation skill. Use `plan --project PATH` or `init-project PATH --out project-plan.json` for the kit alone. Never overwrite existing instructions or approve the plan for the user. After an approved install, have the user open the selected folder with project instructions enabled. For subsequent project tasks, follow the installed .aistackpilot/skills/autopilot/SKILL.md when present in the trusted target. Use one specialist per capability and do not activate duplicate plugins or MCP servers. Verify routing in the actual client before claiming automatic invocation.

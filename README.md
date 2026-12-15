@@ -4,7 +4,7 @@
 
 ![Windows, macOS and Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-2563eb) ![Python 3.10 or newer](https://img.shields.io/badge/Python-3.10%2B-0f766e) ![11 profiles](https://img.shields.io/badge/Profiles-11-7c3aed) ![54 recipes](https://img.shields.io/badge/Recipes-54-c2410c) ![500 source candidates](https://img.shields.io/badge/Source%20candidates-500-475569)
 
-[Autopilot](#autopilot-for-every-project) · [First setup](#first-setup) · [Agent commands](#install-the-skill) · [11 categories](#choose-your-category) · [Levels](#profiles-and-levels) · [54 recipes](#tool-directory) · [500 repositories](#repository-directory) · [Troubleshooting](#troubleshooting)
+[Choose a mode](#choose-a-setup-mode) · [Autopilot](#autopilot-for-every-project) · [First setup](#first-setup) · [Agent commands](#install-the-skill) · [11 categories](#choose-your-category) · [Levels](#profiles-and-levels) · [54 recipes](#tool-directory) · [500 repositories](#repository-directory) · [Troubleshooting](#troubleshooting)
 
 ## About
 
@@ -17,13 +17,47 @@ You can use it in two ways:
 
 Prefer a command-line install? [Install the npm launcher from GitHub](#npm-launcher-from-github).
 
+## Choose a setup mode
+
+**Both choices take you to Autopilot project setup and review.** The starting mode determines who picks the initial tools. The installation level stays at Base unless you change it.
+
+| Start here | Best fit | What you see next |
+|---|---|---|
+| 🟦 **Manual configuration** | You know the tool names, have an existing project, need specific dependencies or have little disk space. | An empty selection. Pick exactly what you want. Autopilot checks the selection without adding extra tools. |
+| 🟩 **Autopilot** | You are starting a new project or need help choosing tools. | An editable shortlist for your profiles, level and detected hardware. Review and remove anything you do not want. |
+
+```mermaid
+flowchart TD
+  scan[Check PC capabilities] --> manual[Manual configuration]
+  scan --> auto[Autopilot]
+  manual --> setup[Autopilot project setup]
+  auto --> setup
+  setup --> profile[Choose profiles and level]
+  profile --> choices[Pick or edit tools and optional models]
+  choices --> review[Autopilot checks the exact plan]
+  review -->|Edit| choices
+  review -->|Approve exact plan| install[Install and check results]
+  review -->|Save or exit| stop[No installation]
+  style manual fill:#1d4ed8,color:#fff
+  style auto fill:#047857,color:#fff
+  style review fill:#6d28d9,color:#fff
+```
+
+**PC guidance** · With less than 8 GiB RAM, less than 15 GiB free on the home drive, or either reading unknown, Autopilot leaves Python stacks, Docker images and source clones out of the starting list. It can still suggest native tools including Docker itself. You can edit the list. Unsupported heavy recipes remain manual. Meeting the thresholds does not guarantee enough space for the whole plan. Models are always opt-in.
+
+**What Autopilot does here** · The local Python planner checks selected IDs, known executable prerequisites, model fit and supported installation methods. Review warnings about missing Git, npm, VS Code, Docker or Ollama. The planner does not use a cloud model, solve every dependency or silently approve changes.
+
+**What happens after setup** · To keep Autopilot as your agent's lead for future tasks, include `autopilot-kit` in the approved plan. Manual starts empty, so add the kit explicitly. Autopilot suggests it by default. Without the kit you still get the same installation review.
+
+[Start the dashboard](#first-setup) · [Use the terminal](#guided-terminal-and-cli) · [Check your installation](#verification) · [Recover or uninstall](#maintenance-and-rollback)
+
 ## Autopilot for every project
 
 🟢 **Included in Base and higher levels** · The `autopilot-kit` recipe sets up one project folder. The default lead is a project edition of [Mahmoud's Autopilot v1.2.0](https://github.com/mahmoud20138/Autopilot/tree/df0a0ece331bf1fc8d85bdd42acb30fb86ed938c). It uses local instructions, approved tools and verification steps. No global client configuration, background session recording or marketplace auto-installation is required.
 
 ### Activate in three steps
 
-1. In the dashboard, keep **autopilot-kit** selected and set **Autopilot project folder** to an absolute path. The default is `~/AIStackPilot-project`. Use `--project PATH` with CLI `plan` or set `AIWA_PROJECT` for the terminal menu. Review the destination and approve the plan. Deselect the kit if you only want system tools.
+1. In the dashboard, select **autopilot-kit** or keep it selected and set **Autopilot project folder** to an absolute path. The default is `~/AIStackPilot-project`. Use `--project PATH` with CLI `plan` or set `AIWA_PROJECT` for the terminal menu. Review the destination and approve the plan. Deselect the kit if you only want system tools.
 2. Open that folder in **Codex or OpenCode** (`AGENTS.md`), **Claude Code** (`CLAUDE.md`) or **Gemini CLI** (`GEMINI.md`). Start a new session with project instructions enabled. All three files reference the same lead skill. Claude Code users can optionally expose namespaced commands with `claude --plugin-dir ./.aistackpilot`. Skip that option if you already load overlapping native plugins.
 3. Try **“Plan only. Design a CSV import flow. Identify constraints, list the appropriate skills and propose acceptance tests. Do not edit files.”** Verify the agent uses preplanning and stays read-only. Next try **“Fix this failing test, explain the cause and show fresh test output.”** Expect debugging, a regression test and verification.
 
@@ -53,6 +87,20 @@ Four [Superpowers](https://github.com/obra/superpowers) Markdown skills cover de
 
 **Conflicts and removal** · The installer skips the whole kit if it finds differing target files, a Codex override or a same-named skill in a checked project skill folder. For an existing project with custom rules, install into a fresh staging folder and manually merge the compatible instructions and resources after review. Global plugins and custom locations require client-side review. Identical files are reused. Rollback quarantines only unchanged files created by that run. Keep the local memory folder private, including when syncing a project.
 
+### Project files, memory and conflicts
+
+| Location relative to the selected project | Purpose |
+|---|---|
+| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Entry points directing the agent to Autopilot on every task. |
+| `.aistackpilot/skills/autopilot/SKILL.md` and `phases.md` | Lead instructions, routing table and phase prompts. Ten sibling skill directories provide the specialists. |
+| `.aistackpilot/.claude-plugin/plugin.json` | Optional Claude Code plugin manifest. No background process starts during setup. |
+| `.aistackpilot/local/MEMORY.md` | Local decisions and handoffs, written by the agent when authorized. |
+| `.aistackpilot/local/tasks/TASK/` | Optional task-specific `task_plan.md`, `findings.md` and `progress.md`. |
+| `.aistackpilot/.gitignore` | Ignores the local notes folder. Already tracked files remain tracked. |
+| `.aistackpilot/licenses/` | License text and pinned source revisions for [Autopilot](https://github.com/mahmoud20138/Autopilot/tree/df0a0ece331bf1fc8d85bdd42acb30fb86ed938c), [Superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195), [Planning with Files](https://github.com/OthmanAdi/planning-with-files/tree/15109ceb006076635ef57e136848e822b07661b7) and [Anthropic Skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0). |
+
+Use a dedicated project directory. A filesystem root, the home directory, `AGENTS.override.md`, a conflicting target file, a linked resource path or a same-named skill under `.agents/skills`, `.claude/skills`, `.opencode/skills` or `.gemini/skills` can block activation. Check the plan note. A manual kit in a larger plan does not block other items. Standalone `init-project` stops on conflict. Do not apply a leftover plan from a previous attempt.
+
 ## First setup
 
 **New to AI?** Start with the dashboard. You can preview a plan without installing an agent, buying a subscription or providing an API key. Already have a coding assistant? [Add the skill](#install-the-skill) and use the example prompts below.
@@ -72,10 +120,12 @@ Keep the terminal open. The dashboard runs on localhost. Missing package manager
 ### 2. Choose what you need
 
 1. Check **Platform**, **Memory**, **GPU** and **Disk free**. Investigate missing or incorrect readings before choosing heavy workloads.
-2. Under **Profiles**, select one or more [categories](#choose-your-category). Start with **Local AI for beginners** if you just want to try a model.
-3. Select **Base** and click **Generate recommendations**. Changing profiles or levels and regenerating replaces the suggested selection.
-4. Switch to **Selected only**. Remove anything you do not want. Filters change what you see, not what is selected.
-5. For a minimal first run, click **Clear selection**, filter by **Tools & integrations**, search for `ollama` and select that tool alone. Leave **Optional local models** empty. Check **Selected only** again.
+2. Select **Manual configuration** or **Autopilot**. Both open **Autopilot · Project setup**. Use **Change mode** to start over.
+3. Pick one or more [profiles](#choose-your-category) and a level. For a first local model, select just **Local AI for beginners** and **Base**.
+4. Click **Choose tools** for Manual or **Generate recommendations** for Autopilot. Switch between **All components**, **Selected only**, **Repositories** and **Tools & integrations**. Searching and filtering only affect visibility.
+5. For a one-tool trial, clear the selection, switch to **All components**, search for `ollama` and select the native tool. Leave models empty. This trial excludes the project kit. Check **Selected only** before review.
+
+Changing the mode, profile, level or catalog resets the component and model selection. Regenerating replaces edits. Changing the project folder invalidates the previous review. Check the folder again when switching modes.
 
 ### 3. Review and approve
 
@@ -351,6 +401,46 @@ aistackpilot web
 
 Run `aistackpilot` without arguments to open the dashboard. All existing Python CLI commands are available, including `aistackpilot scan`, `aistackpilot tui`, `aistackpilot doctor` and `aistackpilot install-skill codex` (or `claude`, `opencode`, `gemini`). If PowerShell blocks npm's generated `.ps1` shim, use `npm.cmd` and `aistackpilot.cmd` instead. To remove the launcher, use `npm uninstall -g aistackpilot`; this does not remove tools previously approved and installed by AIStackPilot.
 
+## Guided terminal and CLI
+
+Run `python scripts/aiwa.py tui` or `aistackpilot tui`. Enter `manual` or `autopilot`, then comma-separated profile numbers and a level. Press Enter for Base. Manual accepts space-separated recipe IDs and owner/repository names. Autopilot shows numbered recommendations and accepts comma-separated numbers to exclude. Leave the model prompt blank to skip downloads. Both paths display the exact plan before requesting approval.
+
+To save a plan without installing, use one of the following commands from the checkout. Substitute `py -3` on Windows or `python3` on macOS and Linux if needed.
+
+```sh
+python scripts/aiwa.py plan --mode manual --profiles software-engineering --include git autopilot-kit --project ../demo --out manual.json
+python scripts/aiwa.py plan --mode autopilot --profiles ai-engineering rag-knowledge --level base --project ../demo --out suggested.json
+```
+
+Manual uses only explicit IDs and optional model tags. Empty plans and unknown selections are rejected in guided mode. Autopilot merges explicit additions with suggestions. Exclusions win. Both write `start_mode` and `review_mode` into the plan. For compatibility, omitting `--mode` retains the original catalog selection, including source candidates on small PCs. Existing hardware checks still apply.
+
+<details>
+<summary>All 23 CLI commands and setup options</summary>
+
+Run `python scripts/aiwa.py COMMAND --help` for accepted arguments. The npm wrapper forwards the same commands.
+
+| Purpose | Commands |
+|---|---|
+| Open an interface | `web`, `tui` |
+| Inspect this PC and catalog | `scan`, `catalog`, `discover`, `providers` |
+| Prepare, install and verify | `plan`, `init-project`, `apply`, `doctor`, `history` |
+| Transfer or work offline | `export-profile`, `import-profile`, `bundle` |
+| Maintain a run | `resume`, `repair`, `update`, `rollback`, `uninstall` |
+| Configure client access | `install-skill`, `add-mcp`, `store-key`, `run-agent` |
+
+| Plan flag | Effect |
+|---|---|
+| `--mode manual` or `--mode autopilot` | Choose the starting selection. |
+| `--profiles` and `--level` | Supply space-separated categories and one of `base`, `mid`, `pro`, `pro-max`. Defaults are `ai-engineering` and `base`. |
+| `--include` and `--exclude` | Supply space-separated tool or repository IDs. |
+| `--project` | Set the destination of the kit. Overrides `AIWA_PROJECT`. |
+| `--model` | Repeat for multiple eligible tags. |
+| `--live` | Use the saved discovery list when present. |
+| `--offline` | Prepare an offline plan. Repository actions require `apply --bundle`. |
+| `--out` | Save the plan, default `aiwa-plan.json`. Choose a fresh path to preserve old plans. |
+
+</details>
+
 ## CLI examples
 
 Run these from the project root. Replace `python` with `py -3` on Windows or `python3` on macOS and Linux. If you installed the npm launcher, replace `python scripts/aiwa.py` with `aistackpilot`.
@@ -390,7 +480,7 @@ python scripts/aiwa.py history
 
 Replace `plan.json` with the file you reviewed. Approve in an interactive terminal. A failed item may be followed by successful actions, so check individual results. Keep the run ID from `history` for recovery. Plans and logs can contain local paths and hardware details. Review them before sharing.
 
-**Interactive terminal (TUI)** · Run `python scripts/aiwa.py tui`. Enter comma-separated profile numbers, a level, any item numbers to exclude and an optional model tag. Leave the model field blank to skip it. Inspect the final list before approval.
+[Return to guided setup](#guided-terminal-and-cli)
 
 ## Models and hardware
 
@@ -457,6 +547,13 @@ python scripts/aiwa.py run-agent OpenAI codex
 
 The approved agent process and its subprocesses can access the injected key. Never paste credentials into chat, plans, Git or the dashboard. Cloud usage can incur charges.
 
+### Storage and permissions
+
+- `AIWA_HOME` defaults to `~/.aiwa`. It contains `state.json` (run history), `repos/`, `venvs/`, `exports/`, `quarantine/` and the downloaded `live-catalog.json`. `AIWA_PROJECT` controls the project folder independently.
+- The built-in `install-skill` command creates an `ai-workstation-architect` subfolder under `~/.agents/skills` for Codex, `~/.claude/skills` for Claude, `~/.config/opencode/skills` for OpenCode or `~/.gemini/skills` for Gemini. It prompts before copying and refuses existing destinations.
+- The provider export lists `http://127.0.0.1:11434` for Ollama and `http://127.0.0.1:1234/v1` for LM Studio. Check the running service and port yourself. Keys saved by `store-key` use the OS keyring service `AIWA`. Manage removal in your credential manager. `providers` checks the environment only.
+- Live discovery contacts GitHub and can use `GH_TOKEN` or `GITHUB_TOKEN`. Package installation, Git cloning and approved model downloads contact their respective providers. Review third-party terms, pricing, network access and privileges. No purchases or subscriptions are included.
+
 ## Maintenance and rollback
 
 Run `python scripts/aiwa.py history` and substitute the actual run ID for `RUN_ID`. Pick the operation you need.
@@ -473,7 +570,7 @@ Review a new JSON plan and use `apply` on that file. Back up your edits before r
 
 ### Transfer a profile
 
-On the first PC, run `python scripts/aiwa.py export-profile plan.json portable.json`. Transfer the profile to the second PC with the same installer. Run `python scripts/aiwa.py import-profile portable.json --out target.json` there. Check missing IDs, hardware and model fit before approving. The profile carries selections without credentials, approval or pinned versions.
+On the first PC, run `python scripts/aiwa.py export-profile plan.json portable.json`. Transfer the profile to the second PC with the same installer. Run `python scripts/aiwa.py import-profile portable.json --out target.json` there. Check missing IDs, hardware and model fit before approving. The profile carries selections without credentials, approval, project path, setup mode or pinned versions. Set `AIWA_PROJECT` on the target before importing if needed. Review the destination again.
 
 ### Offline source bundles
 
@@ -1148,8 +1245,31 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 
 ## Verification
 
-Run `python -m unittest discover -s tests -v`. The automated tests exercise catalog integrity, plan validation, approval, hardware thresholds, source-only isolation, offline bundle checks, provider redaction and other safety functions. They do not run actual third-party installations or test every supported operating system. Review `docs/STATUS.md` for coverage and remaining gaps. This project is an early usable bootstrapper; inspect and test recipes on a disposable machine before large installs.
+Run these checks in the checkout with Python, Node.js and npm available.
+
+```sh
+python -m unittest discover -s tests -v
+npm test
+npm run check:package
+```
+
+The Python suite checks planning, approval, conflict detection, memory and disk limits, rollback, file integrity and both guided paths. The Node tests check the launcher. The package check packs and installs into a temporary directory offline and previews project setup.
+
+For a live client check, open the approved project, start a new session and ask **“Which project lead and specialist would you use to diagnose a failing test? Show the instruction path. Do not edit files.”** Expect Autopilot and systematic debugging. Verify actual behavior on a disposable task before relying on automatic routing. A successful `doctor` file check cannot confirm what a model will invoke.
 
 ## Maintainer releases
 
-Run `npm run check:package` to test the packaged CLI offline. See the [release guide](docs/RELEASING.md) for first publication and automated releases.
+The [test workflow](.github/workflows/test.yml) defines Linux, macOS and Windows jobs. The [publish workflow](.github/workflows/publish.yml) targets stable GitHub releases in this repository whose tag matches the package version. Ordinary pushes do not publish to npm.
+
+<details>
+<summary>Package checks, first publication and subsequent releases</summary>
+
+1. Inspect `package.json`, third-party licenses and distribution rights. This package currently declares `UNLICENSED`. Use a clean checkout with Node 24, npm 11.5.1+ and Python 3.10+.
+2. Run the verification commands above, then `npm pack --dry-run --ignore-scripts`. Inspect the contents before any public release.
+3. For first publication, confirm ownership and name availability. Use `npm login` and `npm whoami` directly with npm. Only an authorized maintainer intending a public release should run `npm publish --ignore-scripts --access public`.
+4. Configure npm trusted publishing for owner `mahmoud20138`, repository `AIStackPilot`, workflow `publish.yml` and no environment. Keep tokens out of the repo.
+5. For future releases update the package and plugin manifest versions, review the README counts, pass CI and publish a matching stable tag. Verify the Actions run and `npm view aistackpilot version repository.url` before announcing availability.
+
+</details>
+
+[Back to setup choices](#choose-a-setup-mode)
