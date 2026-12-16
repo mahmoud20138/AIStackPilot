@@ -4,7 +4,7 @@
 
 ![Windows, macOS and Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-2563eb) ![Python 3.10 or newer](https://img.shields.io/badge/Python-3.10%2B-0f766e) ![11 profiles](https://img.shields.io/badge/Profiles-11-7c3aed) ![54 recipes](https://img.shields.io/badge/Recipes-54-c2410c) ![500 source candidates](https://img.shields.io/badge/Source%20candidates-500-475569)
 
-[Choose a mode](#choose-a-setup-mode) · [Autopilot](#autopilot-for-every-project) · [First setup](#first-setup) · [Agent commands](#install-the-skill) · [11 categories](#choose-your-category) · [Levels](#profiles-and-levels) · [54 recipes](#tool-directory) · [500 repositories](#repository-directory) · [Troubleshooting](#troubleshooting)
+[Installation questions](#installation-questionnaire) · [Skill audit](#skill-and-package-parity-audit) · [Choose a mode](#choose-a-setup-mode) · [Autopilot](#autopilot-for-every-project) · [First setup](#first-setup) · [Agent commands](#install-the-skill) · [11 categories](#choose-your-category) · [Levels](#profiles-and-levels) · [54 recipes](#tool-directory) · [500 repositories](#repository-directory) · [Troubleshooting](#troubleshooting)
 
 ## About
 
@@ -178,6 +178,65 @@ Restart or refresh the client and check that it discovers `ai-workstation-archit
 > Use ai-workstation-architect for a Pro AI engineering and RAG setup. Include LangGraph and Qdrant. Explain what needs Docker and recommend a local model without downloading it.
 
 > Use ai-workstation-architect for a Mid art and content creation setup. Include Blender, Krita and OBS. Exclude Docker and show me which apps need manual setup.
+
+## Installation questionnaire
+
+This is the complete built-in setup flow for v0.2.0 on GitHub. Questions shown by third-party package managers, installers, client authentication and license dialogs can vary by platform and version. Those dialogs are separate from this questionnaire.
+
+| Question or control | Available choices | Where and when |
+|---|---|---|
+| How would you like to start? | Manual configuration (empty selection); Autopilot (hardware-filtered shortlist). Both lead to Autopilot review. | Dashboard and TUI; CLI `--mode manual\|autopilot`. |
+| Profiles | AI engineering, RAG and knowledge, software engineering, art and design, content creation, research and data, automation and business, MCP and agents, security and privacy, local AI for beginners, game development. Select one or more. | Dashboard and TUI; CLI `--profiles`. Defaults to AI engineering on the dashboard and CLI. |
+| Installation level | Base (20), Mid (50), Pro (100), Pro Max (200). Base is the default. These are recommendation limits, including source-only entries; manual selections can exceed them. | Dashboard and TUI; CLI `--level`. |
+| Repository catalog | Bundled 500-name seed; saved complete GitHub ranking if available; attempt a fresh GitHub discovery. | Dashboard checkbox/refresh; CLI `discover` and `--live`. No catalog switch in the TUI. A complete live list does not establish safety, compatibility or global popularity. |
+| Autopilot project folder | Default `~/AIStackPilot-project` (or `AIWA_PROJECT`); a dedicated absolute path in the dashboard; CLI `--project`. | Applies when `autopilot-kit` is selected. TUI has no separate path prompt; set the environment variable before opening it. |
+| Exact tools | Any subset of the [54 tool recipes](#tool-directory) and [500 bundled source entries](#repository-directory), or entries from the selected saved live catalog. | Dashboard checkboxes/search; Manual TUI accepts space-separated IDs. Autopilot TUI displays its proposed list and asks for comma-separated exclusion numbers, blank to keep all. CLI `--include`/`--exclude`. |
+| Component view | All components; Selected only; Repositories; Tools & integrations. Clear selection removes all selected components. | Dashboard only. Search and filters affect display, not selection. |
+| Optional models | None (default); eligible tags among `qwen2.5:0.5b`, `qwen2.5:3b`, `qwen2.5:7b`, `qwen2.5:14b`, `qwen2.5:32b`. | Dashboard supports multiple; TUI accepts one tag or blank; CLI repeat `--model`. Hardware and combined storage checks can reject a tag. |
+| Online or offline | Online by default; `--offline` with a source bundle for repository actions. | CLI only. Offline plans do not automatically install missing OS packages, Python wheels, npm packages, images or model weights. |
+| Approve the exact plan? | Type `INSTALL <12-character plan digest>` locally to approve. Edit, save JSON or exit without approval. | Dashboard and interactive terminal. The plan owner types the phrase themselves. |
+
+The terminal prompts, in order, are starting mode, profile numbers, level, exact IDs (Manual) or exclusion numbers (Autopilot), optional model tag, then the exact installation phrase. The dashboard provides the catalog, project path and multi-model controls described above. The plain CLI uses flags and a separate interactive apply command. Neither the dashboard nor TUI currently asks for an exact disk budget, a cloud/local policy, a free/paid policy or a target-agent list.
+
+### Additional decisions and conditional prompts
+
+These actions are available after setup or when requested separately. They are not all required for a normal run.
+
+| Decision | Choices and approval |
+|---|---|
+| Install the global/user workstation skill | Choose Codex, Claude Code, OpenCode or Gemini CLI using `install-skill`; type `INSTALL SKILL`. For other compatible clients use a reviewed manual copy or Skills CLI. |
+| Activate a remote MCP | Choose Codex, Claude Code or Gemini CLI; choose `mcp-openai-docs` or `mcp-context7`. Type `ADD MCP aiwa-openai-docs` or `ADD MCP aiwa-context7`. Playwright is a configuration export, not an automatic registration. |
+| Provider key | Choose one of the [15 providers](#mcp-skills-and-api-access); use vendor login, existing environment credentials or `store-key` with a supported OS keyring. Enter keys only in the local hidden prompt, or skip. |
+| Launch a client with a stored key | Choose Codex, Claude, OpenCode or Gemini; choose a stored provider, then type `LAUNCH <agent>`. |
+| Create offline source bundle | Choose plan and destination directory; type `BUNDLE <12-character plan digest>`. |
+| Recover a run | Choose resume, repair, update, rollback or uninstall and run ID. Resume/repair/update create a new plan for separate approval. Rollback/uninstall prompt `ROLLBACK <run ID>`. Only managed files are quarantined. |
+| Export/import a profile | Choose the plan/profile JSON and a destination file. Import reconstructs the plan on the target PC; review and apply separately. |
+
+For vendor dialogs (such as license terms, authentication or elevation), choose whether to continue in the vendor's own interface. No permission is granted by choosing an installation level.
+
+## Skill and package parity audit
+
+**Distribution status (checked December 16, 2026):** GitHub contains v0.2.0, while the public npm registry returned v0.1.1. Inspection of the registry tarball confirmed that it does not contain the new starter kit or the guided Manual/Autopilot flow. Use the [GitHub npm install](#npm-launcher-from-github) to access the current code until a new registry release is published.
+
+The npm package is named **aistackpilot**, but the [root skill](SKILL.md) declares `name: ai-workstation-architect`. The project kit has a different lead skill called `autopilot`, adapted from the author's GitHub Autopilot project, and a Claude plugin manifest named `aistackpilot`. Searching for the npm name as an Agent Skill may therefore not find the main setup skill. A future rename needs a migration plan for clients with the old name installed.
+
+| Capability | Current implementation | Remaining work |
+|---|---|---|
+| Setup question parity | Skill instructs agents to ask about missing choices; dashboard/TUI have different controls. | Shared questionnaire schema with client, cost, local/cloud, storage budget and offline preferences enforced in the plan. |
+| Project understanding | Role/level filters and manually selected project folder. | Inspect approved project manifests and determine required frameworks; avoid unused downloads. |
+| Dependency intelligence | Detects several executables, isolates Python venvs and reports missing PATH prerequisites. | Resolve compatible Python, Node, CUDA/driver versions, dependency order and version constraints with pinned artifacts. |
+| Repository catalog | 500 distinct bundled names and optional metadata-based GitHub refresh. | Per-repo maintenance, license, security and actual setup verification; replace stale entries and deduplicate aliases. |
+| Security | User-approved digest, no repository scripts run automatically, bounded scanner and npm lifecycle scripts disabled. | Pre-install source/signature and transitive dependency validation, risk levels and reviewed pinned versions. |
+| Hardware and disk | RAM/disk scan, NVIDIA VRAM when available, Apple Silicon recognition and model budget checks. | AMD/Intel detection, actual free GPU memory, selected-drive capacity, aggregate download/working space and acceleration checks. |
+| Models | Five Qwen 2.5 Ollama options, opt-in, existing tags reused. | More models/runtimes, permissioned download, model store shared where formats support it, checksum and inference verification. |
+| Skills and orchestration | 11 local kit skills; instructions for Codex, Claude, OpenCode and Gemini; four Superpowers skills and Planning with Files templates. | Broad skill/plugin discovery with compatibility/duplicate resolution and verified native invocation in each client; optional full upstream plugin hooks only after separate review. |
+| MCP | Three exports; two remote registrations in three clients. | Versioned universal registry, merge and duplicate detection by endpoint, authentication and operational tests. |
+| API management | Presence detection for 15 provider environment variables; OS-keyring storage and selected client launch. | Authenticated provider/model discovery, custom endpoints and client-specific configuration with cost/policy controls. |
+| Maintenance | Journal, replan to repair/resume/update, quarantine of owned files. | Transactional rollback of third-party installs, real version updates, system restore/snapshots and interrupted partial-directory recovery. |
+| Portability/offline | Portable selection JSON and checksum-verified Git bundles; local skill kit can be installed offline. | Complete offline packages/wheels/images/model weights, reproducible dependency locks and native standalone installers. |
+| Validation | Automated local tests, package smoke check, doctor with partial status checks. | Real third-party installation and end-to-end task routing on Windows, Linux and macOS; functional MCP/model checks. |
+
+The audit distinguishes working planner functionality from future capabilities. Installing the project lead files is not proof that each agent has followed them. The 500 candidates are not 500 automatically installed applications; the 54 recipes include exports, manual steps and container pulls. Autopilot does not need a paid service just to generate a plan. Review actual runtime costs and licenses before approval.
 
 ## Choose your category
 
