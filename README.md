@@ -2,9 +2,9 @@
 
 **Set up an AI workstation with Claude Code, Codex, OpenCode or Gemini CLI.** Choose your work, preview the changes and approve the exact plan on your PC.
 
-![Windows, macOS and Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-2563eb) ![Python 3.10 or newer](https://img.shields.io/badge/Python-3.10%2B-0f766e) ![11 profiles](https://img.shields.io/badge/Profiles-11-7c3aed) ![54 recipes](https://img.shields.io/badge/Recipes-54-c2410c) ![500 source candidates](https://img.shields.io/badge/Source%20candidates-500-475569)
+![Windows, macOS and Linux](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-2563eb) ![Python 3.10 or newer](https://img.shields.io/badge/Python-3.10%2B-0f766e) ![11 profiles](https://img.shields.io/badge/Profiles-11-7c3aed) ![102 recipes](https://img.shields.io/badge/Recipes-102-c2410c) ![1000 source candidates](https://img.shields.io/badge/Source%20candidates-1000-475569)
 
-[Installation questions](#installation-questionnaire) · [Skill audit](#skill-and-package-parity-audit) · [Choose a mode](#choose-a-setup-mode) · [Autopilot](#autopilot-for-every-project) · [First setup](#first-setup) · [Agent commands](#install-the-skill) · [11 categories](#choose-your-category) · [Levels](#profiles-and-levels) · [54 recipes](#tool-directory) · [500 repositories](#repository-directory) · [Troubleshooting](#troubleshooting)
+[Installation questions](#installation-questionnaire) · [Skill audit](#skill-and-package-parity-audit) · [Choose a mode](#choose-a-setup-mode) · [Autopilot](#autopilot-for-every-project) · [Installation checklist](#installation-checklist) · [First setup](#first-setup) · [Agent commands](#install-the-skill) · [11 categories](#choose-your-category) · [Levels](#profiles-and-levels) · [102 recipes](#tool-directory) · [1000 repositories](#repository-directory) · [Troubleshooting](#troubleshooting)
 
 ## About
 
@@ -122,14 +122,14 @@ Keep the terminal open. The dashboard runs on localhost. Missing package manager
 1. Check **Platform**, **Memory**, **GPU** and **Disk free**. Investigate missing or incorrect readings before choosing heavy workloads.
 2. Select **Manual configuration** or **Autopilot**. Both open **Autopilot · Project setup**. Use **Change mode** to start over.
 3. Pick one or more [profiles](#choose-your-category) and a level. For a first local model, select just **Local AI for beginners** and **Base**.
-4. Click **Choose tools** for Manual or **Generate recommendations** for Autopilot. Switch between **All components**, **Selected only**, **Repositories** and **Tools & integrations**. Searching and filtering only affect visibility.
+4. Click **Choose tools** for Manual or **Generate recommendations** for Autopilot. Use the category filter and switch between **All components**, **Selected only**, **Repositories** and **Tools & integrations**. Search names, packages and descriptions. Select or deselect individual rows or use **Select visible** / **Deselect visible** for the current filter. Filters alone do not change selection.
 5. For a one-tool trial, clear the selection, switch to **All components**, search for `ollama` and select the native tool. Leave models empty. This trial excludes the project kit. Check **Selected only** before review.
 
 Changing the mode, profile, level or catalog resets the component and model selection. Regenerating replaces edits. Changing the project folder invalidates the previous review. Check the folder again when switching modes.
 
 ### 3. Review and approve
 
-Click **Review exact plan**. For the minimal example, expect one Ollama entry. If it is already installed, the plan should mark it as existing. Check costs, disk space, permissions and each command. Use **Save plan JSON** for a local copy.
+Click **Review exact plan**. For the minimal example, expect one Ollama entry. If it is already installed, the plan should mark it as existing. Check costs, disk space, permissions and each command. Every action is a checked review row. Uncheck any row to remove it and regenerate the digest; expand rows to see commands and project file paths. Use **Save plan JSON** or **Save checklist TXT** for a local copy.
 
 | Plan label | Meaning |
 |---|---|
@@ -142,7 +142,30 @@ Click **Review exact plan**. For the minimal example, expect one Ollama entry. I
 > [!IMPORTANT]
 > To proceed, personally type the displayed `INSTALL` phrase including its 12-character plan code, then click **Approve & install**. To stop, close the dashboard without approving. A changed plan needs a fresh review. Never let an agent type the approval for you.
 
-### 4. Verify the result
+## Installation checklist
+
+Manual begins empty; Autopilot selects a recommended subset based on profiles, level and initial hardware checks. Every recipe and source candidate can be browsed independently, and models are unchecked until explicitly selected. No installation occurs while selecting or reviewing.
+
+1. Choose profiles and a tier. Select **My selected profiles + core**, a single category, or **All categories**.
+2. Search for a tool or package. Check or uncheck each item. **Select visible** and **Deselect visible** apply only to filtered rows; **Clear all** clears component selection. Counts show selected, visible and total components.
+3. Review the exact plan. Expand each checked item to inspect commands, the Python package list, project kit file paths or configuration export destination. Optional models are included in the review.
+4. Uncheck unwanted actions in the review. A fresh plan and approval phrase are generated automatically. Save the checklist or plan JSON. Only approve the final selection.
+5. After execution, use `doctor` and the run history to distinguish completed, skipped, failed and unverified components.
+
+**CLI:** Save a plan, then export or display its checklist before approval.
+
+```sh
+python scripts/aiwa.py plan --mode autopilot --profiles ai-engineering rag-knowledge mcp-agents software-engineering --level pro-max --out workstation.json
+python scripts/aiwa.py checklist workstation.json --out workstation-checklist.txt
+python scripts/aiwa.py checklist workstation.json
+python scripts/aiwa.py apply workstation.json
+```
+
+**TUI:** Each row is numbered and shows `[x]` if selected or `[ ]` if not selected. Manual accepts row numbers or full recipe/repository IDs. Autopilot accepts `+N` to add or `-N` to remove; a plain number removes. Separate entries by commas or spaces. Optional model tags are also multi-select.
+
+**Checklist limits:** A checked entry means included in the proposed plan, not guaranteed installation or success. Grouped recipes show package lists and project files; their internal dependencies are not independently editable. Package managers may resolve additional transitive dependencies. Exact download sizes and compatibility of new recipes are not fully verified. Source-only projects are cloned, never executed. Manual entries are instructions rather than automatic installs. Selecting two alternatives does not make them compatible.
+
+### Verify the result
 
 Open **Execution and diagnostics** and select **Check workstation**. Use **Run history** to review individual results. For the Ollama example, open a fresh terminal and run `ollama --version` and `ollama list`. An empty list is expected before the first model download. If the service is unavailable, start Ollama first.
 
@@ -187,16 +210,16 @@ This is the complete built-in setup flow for v0.2.0 on GitHub. Questions shown b
 |---|---|---|
 | How would you like to start? | Manual configuration (empty selection); Autopilot (hardware-filtered shortlist). Both lead to Autopilot review. | Dashboard and TUI; CLI `--mode manual\|autopilot`. |
 | Profiles | AI engineering, RAG and knowledge, software engineering, art and design, content creation, research and data, automation and business, MCP and agents, security and privacy, local AI for beginners, game development. Select one or more. | Dashboard and TUI; CLI `--profiles`. Defaults to AI engineering on the dashboard and CLI. |
-| Installation level | Base (20), Mid (50), Pro (100), Pro Max (200). Base is the default. These are recommendation limits, including source-only entries; manual selections can exceed them. | Dashboard and TUI; CLI `--level`. |
-| Repository catalog | Bundled 500-name seed; saved complete GitHub ranking if available; attempt a fresh GitHub discovery. | Dashboard checkbox/refresh; CLI `discover` and `--live`. No catalog switch in the TUI. A complete live list does not establish safety, compatibility or global popularity. |
+| Installation level | Base (20), Mid (50), Pro (100), Pro Max (400). Base is the default. These are recommendation limits, including source-only entries; manual selections can exceed them. | Dashboard and TUI; CLI `--level`. |
+| Repository catalog | Bundled 1000-name seed; saved complete GitHub ranking if available; attempt a fresh GitHub discovery. | Dashboard checkbox/refresh; CLI `discover` and `--live`. No catalog switch in the TUI. A complete live list does not establish safety, compatibility or global popularity. |
 | Autopilot project folder | Default `~/AIStackPilot-project` (or `AIWA_PROJECT`); a dedicated absolute path in the dashboard; CLI `--project`. | Applies when `autopilot-kit` is selected. TUI has no separate path prompt; set the environment variable before opening it. |
-| Exact tools | Any subset of the [54 tool recipes](#tool-directory) and [500 bundled source entries](#repository-directory), or entries from the selected saved live catalog. | Dashboard checkboxes/search; Manual TUI accepts space-separated IDs. Autopilot TUI displays its proposed list and asks for comma-separated exclusion numbers, blank to keep all. CLI `--include`/`--exclude`. |
-| Component view | All components; Selected only; Repositories; Tools & integrations. Clear selection removes all selected components. | Dashboard only. Search and filters affect display, not selection. |
-| Optional models | None (default); eligible tags among `qwen2.5:0.5b`, `qwen2.5:3b`, `qwen2.5:7b`, `qwen2.5:14b`, `qwen2.5:32b`. | Dashboard supports multiple; TUI accepts one tag or blank; CLI repeat `--model`. Hardware and combined storage checks can reject a tag. |
+| Exact tools | Any subset of the [102 tool recipes](#tool-directory) and [1000 bundled source entries](#repository-directory), or entries from the selected saved live catalog. | Dashboard checkboxes/search; Manual TUI accepts numbered rows or IDs. Autopilot TUI displays checked/unchecked items; +N adds, -N or plain N removes, blank keeps selection. CLI `--include`/`--exclude`. |
+| Component view | My selected profiles + core; individual categories; All categories; All components; Selected only; Repositories; Tools & integrations; select/deselect visible; clear all. | Dashboard only. Search and filters affect display, not selection. |
+| Optional models | None (default); eligible tags among `qwen2.5:0.5b`, `qwen2.5:3b`, `qwen2.5:7b`, `qwen2.5:14b`, `qwen2.5:32b`. | Dashboard supports multiple; TUI accepts multiple tags or blank; CLI repeat `--model`. Hardware and combined storage checks can reject a tag. |
 | Online or offline | Online by default; `--offline` with a source bundle for repository actions. | CLI only. Offline plans do not automatically install missing OS packages, Python wheels, npm packages, images or model weights. |
-| Approve the exact plan? | Type `INSTALL <12-character plan digest>` locally to approve. Edit, save JSON or exit without approval. | Dashboard and interactive terminal. The plan owner types the phrase themselves. |
+| Approve the exact plan? | Type `INSTALL <12-character plan digest>` locally to approve. Edit individual checkboxes, save JSON or checklist TXT, or exit without approval. | Dashboard and interactive terminal. The plan owner types the phrase themselves. |
 
-The terminal prompts, in order, are starting mode, profile numbers, level, exact IDs (Manual) or exclusion numbers (Autopilot), optional model tag, then the exact installation phrase. The dashboard provides the catalog, project path and multi-model controls described above. The plain CLI uses flags and a separate interactive apply command. Neither the dashboard nor TUI currently asks for an exact disk budget, a cloud/local policy, a free/paid policy or a target-agent list.
+The terminal prompts, in order, are starting mode, profile numbers, level, row numbers or exact IDs (Manual) or +N/-N edits (Autopilot), optional model tags, then the exact installation phrase. The dashboard provides the catalog, project path and multi-model controls described above. The plain CLI uses flags and a separate interactive apply command. Neither the dashboard nor TUI currently asks for an exact disk budget, a cloud/local policy, a free/paid policy or a target-agent list.
 
 ### Additional decisions and conditional prompts
 
@@ -225,7 +248,7 @@ The npm package is named **aistackpilot**, but the [root skill](SKILL.md) declar
 | Setup question parity | Skill instructs agents to ask about missing choices; dashboard/TUI have different controls. | Shared questionnaire schema with client, cost, local/cloud, storage budget and offline preferences enforced in the plan. |
 | Project understanding | Role/level filters and manually selected project folder. | Inspect approved project manifests and determine required frameworks; avoid unused downloads. |
 | Dependency intelligence | Detects several executables, isolates Python venvs and reports missing PATH prerequisites. | Resolve compatible Python, Node, CUDA/driver versions, dependency order and version constraints with pinned artifacts. |
-| Repository catalog | 500 distinct bundled names and optional metadata-based GitHub refresh. | Per-repo maintenance, license, security and actual setup verification; replace stale entries and deduplicate aliases. |
+| Repository catalog | 1000 distinct bundled names and optional metadata-based GitHub refresh. | Per-repo maintenance, license, security and actual setup verification; replace stale entries and deduplicate aliases. |
 | Security | User-approved digest, no repository scripts run automatically, bounded scanner and npm lifecycle scripts disabled. | Pre-install source/signature and transitive dependency validation, risk levels and reviewed pinned versions. |
 | Hardware and disk | RAM/disk scan, NVIDIA VRAM when available, Apple Silicon recognition and model budget checks. | AMD/Intel detection, actual free GPU memory, selected-drive capacity, aggregate download/working space and acceleration checks. |
 | Models | Five Qwen 2.5 Ollama options, opt-in, existing tags reused. | More models/runtimes, permissioned download, model store shared where formats support it, checksum and inference verification. |
@@ -236,7 +259,7 @@ The npm package is named **aistackpilot**, but the [root skill](SKILL.md) declar
 | Portability/offline | Portable selection JSON and checksum-verified Git bundles; local skill kit can be installed offline. | Complete offline packages/wheels/images/model weights, reproducible dependency locks and native standalone installers. |
 | Validation | Automated local tests, package smoke check, doctor with partial status checks. | Real third-party installation and end-to-end task routing on Windows, Linux and macOS; functional MCP/model checks. |
 
-The audit distinguishes working planner functionality from future capabilities. Installing the project lead files is not proof that each agent has followed them. The 500 candidates are not 500 automatically installed applications; the 54 recipes include exports, manual steps and container pulls. Autopilot does not need a paid service just to generate a plan. Review actual runtime costs and licenses before approval.
+The audit distinguishes working planner functionality from future capabilities. Installing the project lead files is not proof that each agent has followed them. The 1000 candidates are not 1000 automatically installed applications; the 102 recipes include exports, manual steps and container pulls. Autopilot does not need a paid service just to generate a plan. Review actual runtime costs and licenses before approval.
 
 ## Choose your category
 
@@ -260,14 +283,14 @@ A **profile** is a professional category or genre. The middle column describes a
 
 ## Profiles and levels
 
-Combine profiles to match your work. The [54 recipes](catalog/tools.json) and [500 candidate repositories](catalog/repositories.json) serve different purposes. The repository list is an unverified starting point. Popularity does not establish quality or safety.
+Combine profiles to match your work. The [102 recipes](catalog/tools.json) and [1000 candidate repositories](catalog/repositories.json) serve different purposes. The repository list is an unverified starting point. Popularity does not establish quality or safety.
 
 | Level | Default plan limit | How entries are selected |
 |---|---:|---|
 | Base | 20 | First 11 matching recipes, missing MCP exports, then source projects |
 | Mid | 50 | First 26 matching recipes, missing MCP exports, then source projects |
 | Pro | 100 | All matching recipes and MCP exports first, then source projects |
-| Pro Max | 200 | Same selection with more space for source projects |
+| Pro Max | 400 | Twice the old 200-entry cap; combine categories for the broadest shortlist |
 
 Limits apply to the combined plan. A profile with fewer matches can produce a shorter list. Manual additions and optional models can increase the total. Each Python stack counts as one entry even when it contains several packages.
 
@@ -277,19 +300,19 @@ These counts come from the bundled catalog before edits, live discovery or model
 
 | Profile ID | 🟢 Base | 🔵 Mid | 🟣 Pro | 🟠 Pro Max | Source candidates |
 |---|---:|---:|---:|---:|---:|
-| `ai-engineering` | 20 | 50 | 74 | 74 | 46 |
-| `rag-knowledge` | 20 | 50 | 64 | 64 | 46 |
-| `software-engineering` | 20 | 50 | 71 | 71 | 46 |
-| `art-design` | 20 | 50 | 69 | 69 | 46 |
-| `content-creation` | 20 | 50 | 65 | 65 | 46 |
-| `research-data` | 20 | 50 | 68 | 68 | 45 |
-| `automation-business` | 20 | 50 | 63 | 63 | 45 |
-| `mcp-agents` | 20 | 50 | 61 | 61 | 45 |
-| `security-privacy` | 20 | 50 | 60 | 60 | 45 |
-| `local-ai-beginners` | 20 | 50 | 63 | 63 | 46 |
-| `game-development` | 20 | 50 | 63 | 63 | 47 |
+| `ai-engineering` | 20 | 50 | 100 | 154 | 118 |
+| `rag-knowledge` | 20 | 50 | 100 | 127 | 103 |
+| `software-engineering` | 20 | 50 | 100 | 147 | 107 |
+| `art-design` | 20 | 50 | 100 | 118 | 91 |
+| `content-creation` | 20 | 50 | 100 | 117 | 92 |
+| `research-data` | 20 | 50 | 100 | 158 | 124 |
+| `automation-business` | 20 | 50 | 100 | 126 | 101 |
+| `mcp-agents` | 20 | 50 | 100 | 147 | 124 |
+| `security-privacy` | 20 | 50 | 100 | 109 | 91 |
+| `local-ai-beginners` | 20 | 50 | 100 | 109 | 89 |
+| `game-development` | 20 | 50 | 100 | 110 | 85 |
 
-Pro and Pro Max can show the same total when a single profile has fewer than 100 matches. More categories increase the pool. A level sets a selection limit, not a storage budget.
+Pro Max doubles the previous 200-entry ceiling to 400. A single category may have fewer than 400 matches; combine categories to reach the cap. All 1,102 catalog entries are browsable with manual selection, but bulk selection is not a recommendation to install everything. A level is not a storage budget.
 
 ## What gets added to my PC?
 
@@ -325,127 +348,175 @@ The installer stores its working files and journal under `~/.aiwa` by default. S
 The [Autopilot kit](#autopilot-for-every-project) is the first recipe. Expand a group to see the exact [recipe IDs](catalog/tools.json). Use these names in the dashboard search or with `--include` and `--exclude`. A recipe describes an action. The [repository directory](#repository-directory) lists separate source downloads.
 
 <details>
-<summary><b>System tools and desktop apps</b> · 16</summary>
+<summary><b>System tools and desktop apps</b> · 24</summary>
 
-| Recipe | Package, destination or setup details |
-|---|---|
-| `git` | WinGet `Git.Git` · Homebrew `git` · APT `git` |
-| `node` | WinGet `OpenJS.NodeJS.LTS` · Homebrew `node` · APT `nodejs` |
-| `uv` | WinGet `astral-sh.uv` · Homebrew `uv` |
-| `github-cli` | WinGet `GitHub.cli` · Homebrew `gh` · APT `gh` |
-| `vscode` | WinGet `Microsoft.VisualStudioCode` · Cask `visual-studio-code` |
-| `ollama` | WinGet `Ollama.Ollama` · Homebrew `ollama` |
-| `docker` | WinGet `Docker.DockerDesktop` · Cask `docker` |
-| `ffmpeg` | WinGet `Gyan.FFmpeg` · Homebrew `ffmpeg` · APT `ffmpeg` |
-| `blender` | WinGet `BlenderFoundation.Blender` · Cask `blender` · APT `blender` |
-| `krita` | WinGet `KDE.Krita` · Cask `krita` · APT `krita` |
-| `obs` | WinGet `OBSProject.OBSStudio` · Cask `obs` · APT `obs-studio` |
-| `audacity` | WinGet `Audacity.Audacity` · Cask `audacity` · APT `audacity` |
-| `gimp` | WinGet `GIMP.GIMP.3` · Cask `gimp` · APT `gimp` |
-| `inkscape` | WinGet `Inkscape.Inkscape` · Cask `inkscape` · APT `inkscape` |
-| `godot` | WinGet `GodotEngine.GodotEngine` · Cask `godot` |
-| `postgres` | Homebrew `postgresql@16` · APT `postgresql-client` |
+| Recipe | Profiles | Package, destination or setup details |
+|---|---|---|
+| `git` | core | WinGet `Git.Git` · Homebrew `git` · APT `git` |
+| `node` | core | WinGet `OpenJS.NodeJS.LTS` · Homebrew `node` · APT `nodejs` |
+| `uv` | core | WinGet `astral-sh.uv` · Homebrew `uv` |
+| `github-cli` | core | WinGet `GitHub.cli` · Homebrew `gh` · APT `gh` |
+| `vscode` | core, software-engineering | WinGet `Microsoft.VisualStudioCode` · Cask `visual-studio-code` |
+| `ollama` | core, ai-engineering, local-ai-beginners | WinGet `Ollama.Ollama` · Homebrew `ollama` |
+| `docker` | core, ai-engineering, automation-business | WinGet `Docker.DockerDesktop` · Cask `docker` |
+| `ffmpeg` | content-creation, art-design | WinGet `Gyan.FFmpeg` · Homebrew `ffmpeg` · APT `ffmpeg` |
+| `blender` | art-design, game-development | WinGet `BlenderFoundation.Blender` · Cask `blender` · APT `blender` |
+| `krita` | art-design | WinGet `KDE.Krita` · Cask `krita` · APT `krita` |
+| `obs` | content-creation | WinGet `OBSProject.OBSStudio` · Cask `obs` · APT `obs-studio` |
+| `audacity` | content-creation | WinGet `Audacity.Audacity` · Cask `audacity` · APT `audacity` |
+| `gimp` | art-design | WinGet `GIMP.GIMP.3` · Cask `gimp` · APT `gimp` |
+| `inkscape` | art-design | WinGet `Inkscape.Inkscape` · Cask `inkscape` · APT `inkscape` |
+| `godot` | game-development | WinGet `GodotEngine.GodotEngine` · Cask `godot` |
+| `postgres` | rag-knowledge, research-data, automation-business | Homebrew `postgresql@16` · APT `postgresql-client` |
+| `ripgrep` | software-engineering, mcp-agents | WinGet `BurntSushi.ripgrep.MSVC` · Homebrew `ripgrep` · APT `ripgrep` |
+| `jq` | software-engineering, automation-business, research-data | WinGet `jqlang.jq` · Homebrew `jq` · APT `jq` |
+| `cmake` | software-engineering, game-development | WinGet `Kitware.CMake` · Homebrew `cmake` · APT `cmake` |
+| `ninja` | software-engineering, game-development | WinGet `Ninja-build.Ninja` · Homebrew `ninja` · APT `ninja-build` |
+| `vlc` | content-creation | WinGet `VideoLAN.VLC` · Cask `vlc` · APT `vlc` |
+| `kdenlive` | content-creation, art-design | WinGet `KDE.Kdenlive` · Cask `kdenlive` · APT `kdenlive` |
+| `sqlite-cli` | rag-knowledge, research-data, automation-business | Homebrew `sqlite` · APT `sqlite3` |
+| `pandoc` | research-data, content-creation | WinGet `JohnMacFarlane.Pandoc` · Homebrew `pandoc` · APT `pandoc` |
 
 </details>
 
 <details>
 <summary><b>Coding agents installed globally with npm</b> · 4</summary>
 
-| Recipe | Package, destination or setup details |
-|---|---|
-| `codex-cli` | @openai/codex |
-| `claude-code` | @anthropic-ai/claude-code |
-| `opencode` | opencode-ai |
-| `gemini-cli` | @google/gemini-cli |
+| Recipe | Profiles | Package, destination or setup details |
+|---|---|---|
+| `codex-cli` | software-engineering, ai-engineering, core | `@openai/codex` |
+| `claude-code` | software-engineering, ai-engineering | `@anthropic-ai/claude-code` |
+| `opencode` | software-engineering, ai-engineering | `opencode-ai` |
+| `gemini-cli` | software-engineering, ai-engineering | `@google/gemini-cli` |
 
 </details>
 
 <details>
-<summary><b>Isolated Python environments and their packages</b> · 7</summary>
+<summary><b>Isolated Python environments and their packages</b> · 21</summary>
 
-| Recipe | Package, destination or setup details |
-|---|---|
-| `python-ai-stack` | openai, anthropic, google-genai, litellm, huggingface-hub, transformers, sentence-transformers, langchain, langgraph, llama-index, fastapi, uvicorn, pydantic-ai, mcp, pytest |
-| `data-stack` | numpy, pandas, polars, duckdb, scikit-learn, matplotlib, jupyterlab, streamlit, plotly |
-| `rag-stack` | qdrant-client, chromadb, pypdf, docling, rank-bm25, networkx |
-| `audio-stack` | faster-whisper, moviepy, soundfile, librosa |
-| `defensive-security-stack` | bandit, pip-audit, detect-secrets |
-| `huggingface-cli` | huggingface-hub |
-| `ml-experiment-stack` | mlflow, optuna, scikit-learn |
+| Recipe | Profiles | Package, destination or setup details |
+|---|---|---|
+| `python-ai-stack` | ai-engineering, research-data | openai, anthropic, google-genai, litellm, huggingface-hub, transformers, sentence-transformers, langchain, langgraph, llama-index, fastapi, uvicorn, pydantic-ai, mcp, pytest |
+| `data-stack` | research-data | numpy, pandas, polars, duckdb, scikit-learn, matplotlib, jupyterlab, streamlit, plotly |
+| `rag-stack` | rag-knowledge, ai-engineering | qdrant-client, chromadb, pypdf, docling, rank-bm25, networkx |
+| `audio-stack` | content-creation | faster-whisper, moviepy, soundfile, librosa |
+| `defensive-security-stack` | security-privacy | bandit, pip-audit, detect-secrets |
+| `huggingface-cli` | ai-engineering, research-data, local-ai-beginners | huggingface-hub |
+| `ml-experiment-stack` | research-data, ai-engineering | mlflow, optuna, scikit-learn |
+| `model-evaluation-stack` | ai-engineering, research-data | evaluate, rouge-score, bert-score |
+| `agent-observability-stack` | ai-engineering, mcp-agents | opentelemetry-sdk, opentelemetry-api |
+| `rag-evaluation-stack` | rag-knowledge, ai-engineering | ragas |
+| `document-parsing-stack` | rag-knowledge, research-data | python-docx, openpyxl, beautifulsoup4, lxml |
+| `code-quality-stack` | software-engineering | ruff, black, mypy, pre-commit, pytest-cov |
+| `web-testing-stack` | software-engineering, automation-business | httpx, playwright |
+| `image-processing-stack` | art-design, research-data | pillow, opencv-python, scikit-image |
+| `subtitle-stack` | content-creation | srt, pysubs2, webvtt-py |
+| `scientific-notebook-stack` | research-data | scipy, statsmodels, seaborn, sympy |
+| `workflow-stack` | automation-business | prefect, sqlalchemy |
+| `mcp-development-stack` | mcp-agents | mcp, pydantic, httpx |
+| `privacy-analysis-stack` | security-privacy | presidio-analyzer, presidio-anonymizer |
+| `local-inference-client-stack` | local-ai-beginners | ollama, gradio |
+| `game-prototyping-stack` | game-development | pygame-ce |
 
 </details>
 
 <details>
-<summary><b>VS Code extensions</b> · 8</summary>
+<summary><b>VS Code extensions</b> · 14</summary>
 
-| Recipe | Package, destination or setup details |
-|---|---|
-| `vscode-python` | ms-python.python |
-| `vscode-jupyter` | ms-toolsai.jupyter |
-| `vscode-continue` | Continue.continue |
-| `vscode-ruff` | charliermarsh.ruff |
-| `vscode-copilot` | GitHub.copilot |
-| `vscode-copilot-chat` | GitHub.copilot-chat |
-| `vscode-docker` | ms-azuretools.vscode-docker |
-| `vscode-gitlens` | eamodio.gitlens |
+| Recipe | Profiles | Package, destination or setup details |
+|---|---|---|
+| `vscode-python` | software-engineering, ai-engineering, research-data | `ms-python.python` |
+| `vscode-jupyter` | research-data | `ms-toolsai.jupyter` |
+| `vscode-continue` | software-engineering | `Continue.continue` |
+| `vscode-ruff` | software-engineering, ai-engineering | `charliermarsh.ruff` |
+| `vscode-copilot` | software-engineering | `GitHub.copilot` |
+| `vscode-copilot-chat` | software-engineering | `GitHub.copilot-chat` |
+| `vscode-docker` | software-engineering | `ms-azuretools.vscode-docker` |
+| `vscode-gitlens` | software-engineering | `eamodio.gitlens` |
+| `vscode-markdown` | software-engineering, research-data, content-creation | `yzhang.markdown-all-in-one` |
+| `vscode-yaml` | software-engineering, automation-business | `redhat.vscode-yaml` |
+| `vscode-editorconfig` | software-engineering | `EditorConfig.EditorConfig` |
+| `vscode-cpp` | software-engineering, game-development | `ms-vscode.cpptools` |
+| `vscode-godot` | game-development | `geequlim.godot-tools` |
+| `vscode-rest-client` | software-engineering, ai-engineering | `humao.rest-client` |
 
 </details>
 
 <details>
 <summary><b>Docker images to download</b> · 3</summary>
 
-| Recipe | Package, destination or setup details |
-|---|---|
-| `open-webui-container` | ghcr.io/open-webui/open-webui:main |
-| `qdrant-container` | qdrant/qdrant:latest |
-| `n8n-container` | docker.n8n.io/n8nio/n8n:latest |
+| Recipe | Profiles | Package, destination or setup details |
+|---|---|---|
+| `open-webui-container` | local-ai-beginners, ai-engineering | `ghcr.io/open-webui/open-webui:main` |
+| `qdrant-container` | rag-knowledge, ai-engineering | `qdrant/qdrant:latest` |
+| `n8n-container` | automation-business | `docker.n8n.io/n8nio/n8n:latest` |
 
 </details>
 
 <details>
 <summary><b>MCP configuration exports</b> · 3</summary>
 
-| Recipe | Package, destination or setup details |
-|---|---|
-| `mcp-openai-docs` | https://developers.openai.com/mcp |
-| `mcp-context7` | https://mcp.context7.com/mcp |
-| `mcp-playwright` | Playwright local server command for review |
+| Recipe | Profiles | Package, destination or setup details |
+|---|---|---|
+| `mcp-openai-docs` | mcp-agents, software-engineering, ai-engineering | https://developers.openai.com/mcp |
+| `mcp-context7` | mcp-agents, software-engineering | https://mcp.context7.com/mcp |
+| `mcp-playwright` | mcp-agents, software-engineering, automation-business | Review command: `npx @playwright/mcp@latest` |
 
 </details>
 
 <details>
 <summary><b>API provider guide</b> · 1</summary>
 
-| Recipe | Package, destination or setup details |
-|---|---|
-| `provider-templates` | Provider variable names, detection results and local endpoints |
+| Recipe | Profiles | Package, destination or setup details |
+|---|---|---|
+| `provider-templates` | core, ai-engineering, local-ai-beginners | Provider environment variables, detection and local endpoints |
 
 </details>
 
 <details>
 <summary><b>Portable Agent Skill</b> · 1</summary>
 
-| Recipe | Package, destination or setup details |
-|---|---|
-| `workstation-skill` | Copy of the skill under the run’s exports folder |
+| Recipe | Profiles | Package, destination or setup details |
+|---|---|---|
+| `workstation-skill` | core, mcp-agents | Copy of the skill under the run’s exports folder |
 
 </details>
 
 <details>
-<summary><b>Manual installations and vendor steps</b> · 10</summary>
+<summary><b>Manual installations and vendor steps</b> · 30</summary>
 
-| Recipe | Package, destination or setup details |
-|---|---|
-| `lm-studio` | Official GUI installer; select OS and architecture, review license. |
-| `cuda` | Only install when compatible NVIDIA GPU, driver and framework require it; never auto-change driver. |
-| `comfyui-desktop` | Choose a supported GPU/OS build, verify VRAM requirements and custom-node provenance. |
-| `krita-ai-diffusion` | Review Krita plugin release and compatible inference backend; requires GPU or a remote server. |
-| `cursor-editor` | Official editor installer; optional paid plan and cloud processing. |
-| `zotero` | Official reference manager; review optional storage subscription. |
-| `obsidian` | Official desktop knowledge manager; review community plugins individually. |
-| `mcp-filesystem` | Limit access to explicitly approved directories; inspect version and launch command before activation. |
-| `drawio` | Desktop diagram tool or web app; choose appropriate deployment. |
-| `mcp-inspector` | Developer diagnostic tool; review npm version and local access scope before starting. |
+| Recipe | Profiles | Package, destination or setup details |
+|---|---|---|
+| `lm-studio` | local-ai-beginners, ai-engineering | Official GUI installer; select OS and architecture, review license. [Vendor/source](https://lmstudio.ai/download) |
+| `cuda` | ai-engineering, art-design | Only install when compatible NVIDIA GPU, driver and framework require it; never auto-change driver. [Vendor/source](https://developer.nvidia.com/cuda-downloads) |
+| `comfyui-desktop` | art-design, content-creation | Choose a supported GPU/OS build, verify VRAM requirements and custom-node provenance. [Vendor/source](https://www.comfy.org/download) |
+| `krita-ai-diffusion` | art-design | Review Krita plugin release and compatible inference backend; requires GPU or a remote server. [Vendor/source](https://github.com/Acly/krita-ai-diffusion) |
+| `cursor-editor` | software-engineering | Official editor installer; optional paid plan and cloud processing. [Vendor/source](https://cursor.com/download) |
+| `zotero` | research-data | Official reference manager; review optional storage subscription. [Vendor/source](https://www.zotero.org/download/) |
+| `obsidian` | rag-knowledge, research-data | Official desktop knowledge manager; review community plugins individually. [Vendor/source](https://obsidian.md/download) |
+| `mcp-filesystem` | mcp-agents, automation-business | Limit access to explicitly approved directories; inspect version and launch command before activation. [Vendor/source](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem) |
+| `drawio` | art-design, automation-business | Desktop diagram tool or web app; choose appropriate deployment. [Vendor/source](https://www.drawio.com/) |
+| `mcp-inspector` | mcp-agents, ai-engineering | Developer diagnostic tool; review npm version and local access scope before starting. [Vendor/source](https://github.com/modelcontextprotocol/inspector) |
+| `llama-cpp-runtime` | ai-engineering, local-ai-beginners | Choose CPU or compatible GPU build after checking architecture, driver and model memory; no automatic download. [Vendor/source](https://github.com/ggml-org/llama.cpp) |
+| `pytorch-runtime` | ai-engineering, research-data | Select CPU, CUDA or ROCm wheels for the actual hardware and Python version; do not install incompatible runtime. [Vendor/source](https://pytorch.org/get-started/locally/) |
+| `vllm-runtime` | ai-engineering | Check supported GPU, operating system, drivers and accelerator memory; use separate validated environment. [Vendor/source](https://github.com/vllm-project/vllm) |
+| `jan-desktop` | local-ai-beginners | Choose supported desktop release; review model download and license separately. [Vendor/source](https://github.com/janhq/jan) |
+| `ragflow` | rag-knowledge | Check platform, memory, Docker and storage requirements before deployment. [Vendor/source](https://github.com/infiniflow/ragflow) |
+| `dify` | rag-knowledge, automation-business | Review multi-container deployment, credentials and exposed ports before configuring. [Vendor/source](https://github.com/langgenius/dify) |
+| `label-studio` | research-data | Review server deployment and data storage; local access by default. [Vendor/source](https://github.com/HumanSignal/label-studio) |
+| `openrefine` | research-data | Choose a supported release and review local data handling. [Vendor/source](https://github.com/OpenRefine/OpenRefine) |
+| `davinci-resolve` | content-creation | Review GPU and OS requirements and free versus Studio licensing. [Vendor/source](https://www.blackmagicdesign.com/products/davinciresolve) |
+| `freecad` | art-design, game-development | Download the appropriate release for CAD and 3D asset workflows. [Vendor/source](https://github.com/FreeCAD/FreeCAD) |
+| `aseprite` | art-design, game-development | Review commercial binaries and source license; use approved vendor instructions. [Vendor/source](https://github.com/aseprite/aseprite) |
+| `unity-editor` | game-development | Choose editor version, required SDKs and license; large downloads require explicit review. [Vendor/source](https://unity.com/download) |
+| `unreal-engine` | game-development | Check GPU, disk, vendor account and licensing; not automated. [Vendor/source](https://www.unrealengine.com/download) |
+| `superpowers-upstream` | software-engineering, mcp-agents | Optional original plugin. Starter kit already includes adapted planning and debugging workflows; avoid overlapping routing. [Vendor/source](https://github.com/obra/superpowers) |
+| `planning-with-files-upstream` | software-engineering, mcp-agents | Optional upstream skill; starter kit already includes a planning-with-files specialist. Avoid duplicate activation. [Vendor/source](https://github.com/OthmanAdi/planning-with-files) |
+| `gitleaks` | security-privacy, software-engineering | Select matching release and verify artifact checksums before scanning your own repositories. [Vendor/source](https://github.com/gitleaks/gitleaks) |
+| `osv-scanner` | security-privacy, software-engineering | Review supported dependency manifests and release provenance before use. [Vendor/source](https://github.com/google/osv-scanner) |
+| `semantic-kernel` | ai-engineering, mcp-agents | Choose SDK language and pinned dependencies separately; avoid redundant frameworks. [Vendor/source](https://github.com/microsoft/semantic-kernel) |
+| `mcp-server-registry` | mcp-agents | Browse MCP server metadata; inspect each server and grant minimum permissions before activation. [Vendor/source](https://github.com/modelcontextprotocol/registry) |
+| `flowise` | automation-business, rag-knowledge | Review local credentials, network binding and container/npm requirements before setup. [Vendor/source](https://github.com/FlowiseAI/Flowise) |
 
 </details>
 
@@ -462,7 +533,7 @@ Run `aistackpilot` without arguments to open the dashboard. All existing Python 
 
 ## Guided terminal and CLI
 
-Run `python scripts/aiwa.py tui` or `aistackpilot tui`. Enter `manual` or `autopilot`, then comma-separated profile numbers and a level. Press Enter for Base. Manual accepts space-separated recipe IDs and owner/repository names. Autopilot shows numbered recommendations and accepts comma-separated numbers to exclude. Leave the model prompt blank to skip downloads. Both paths display the exact plan before requesting approval.
+Run `python scripts/aiwa.py tui` or `aistackpilot tui`. Enter `manual` or `autopilot`, then comma-separated profile numbers and a level. Press Enter for Base. Manual accepts numbered rows or IDs and owner/repository names. Autopilot shows checked and unchecked items; use +N to include or -N (or plain N) to remove. Leave the model prompt blank to skip downloads, or enter multiple eligible tags. Both paths display the exact plan before requesting approval.
 
 To save a plan without installing, use one of the following commands from the checkout. Substitute `py -3` on Windows or `python3` on macOS and Linux if needed.
 
@@ -474,7 +545,7 @@ python scripts/aiwa.py plan --mode autopilot --profiles ai-engineering rag-knowl
 Manual uses only explicit IDs and optional model tags. Empty plans and unknown selections are rejected in guided mode. Autopilot merges explicit additions with suggestions. Exclusions win. Both write `start_mode` and `review_mode` into the plan. For compatibility, omitting `--mode` retains the original catalog selection, including source candidates on small PCs. Existing hardware checks still apply.
 
 <details>
-<summary>All 23 CLI commands and setup options</summary>
+<summary>All 24 CLI commands and setup options</summary>
 
 Run `python scripts/aiwa.py COMMAND --help` for accepted arguments. The npm wrapper forwards the same commands.
 
@@ -482,7 +553,7 @@ Run `python scripts/aiwa.py COMMAND --help` for accepted arguments. The npm wrap
 |---|---|
 | Open an interface | `web`, `tui` |
 | Inspect this PC and catalog | `scan`, `catalog`, `discover`, `providers` |
-| Prepare, install and verify | `plan`, `init-project`, `apply`, `doctor`, `history` |
+| Prepare, install and verify | `plan`, `checklist`, `init-project`, `apply`, `doctor`, `history` |
 | Transfer or work offline | `export-profile`, `import-profile`, `bundle` |
 | Maintain a run | `resume`, `repair`, `update`, `rollback`, `uninstall` |
 | Configure client access | `install-skill`, `add-mcp`, `store-key`, `run-agent` |
@@ -663,7 +734,7 @@ SHA-256 checks source files against the manifest. Package installers, wheels, np
 
 ## Repository directory
 
-Browse the 500 distinct names from [repositories.json](catalog/repositories.json). **Three names appear in two categories**, producing 503 category memberships. Expand a category and click an owner/project link to inspect the source. Use the full name in dashboard search. The star counts, availability, licenses and maintenance of these seed entries have not been verified. Some links may have moved or been misclassified.
+Browse the 1000 distinct names from [repositories.json](catalog/repositories.json). Some names are shared by several categories, producing 1125 category memberships. The curated seed list was expanded using public GitHub topic-search results. This is discovery, not installation or security approval. Expand a category and click an owner/project link to inspect the source. Use the full name in dashboard search. The star counts, availability, licenses and maintenance of these seed entries have not been verified. Some links may have moved or been misclassified.
 
 **Refresh the ranking** · Click **Refresh live catalog**, then choose **Use downloaded GitHub ranking** and regenerate recommendations. In the CLI, run the following commands.
 
@@ -672,7 +743,7 @@ python scripts/aiwa.py discover
 python scripts/aiwa.py plan --profiles ai-engineering --level pro --live --out live.json
 ```
 
-Discovery queries 11 GitHub topics, filters forks and archives, and sorts candidates by stars. A complete refresh needs all queries to succeed and at least 500 unique results. Partial results stay separate. Without a saved live list, `--live` falls back to the bundled catalog. The lists below always describe the bundled version.
+Discovery queries two pages each for 11 GitHub topics, filters forks and archives, and sorts candidates by stars. A complete refresh needs all queries to succeed and at least 1,000 unique results. Partial results stay separate. Without a saved live list, `--live` falls back to the bundled catalog. The lists below always describe the bundled version.
 
 > [!CAUTION]
 > Each approved checkout goes under `~/.aiwa/repos/OWNER/PROJECT`. A heuristic scan flags selected script patterns after cloning. Review the repository, dependencies, license and exact revision before running any code. Recipe versions and model tags can change.
@@ -682,17 +753,24 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 🔵 **AI engineering** · Run local models with [`ollama/ollama`](https://github.com/ollama/ollama).
 
 <details>
-<summary>Browse 46 source repositories</summary>
+<summary>Browse 118 source repositories</summary>
 
 - [ollama/ollama](https://github.com/ollama/ollama)
+- [open-webui/open-webui](https://github.com/open-webui/open-webui)
 - [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)
+- [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm)
 - [vllm-project/vllm](https://github.com/vllm-project/vllm)
+- [milvus-io/milvus](https://github.com/milvus-io/milvus)
+- [langgenius/dify](https://github.com/langgenius/dify)
 - [sgl-project/sglang](https://github.com/sgl-project/sglang)
+- [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks)
 - [huggingface/transformers](https://github.com/huggingface/transformers)
 - [huggingface/accelerate](https://github.com/huggingface/accelerate)
 - [huggingface/peft](https://github.com/huggingface/peft)
 - [huggingface/trl](https://github.com/huggingface/trl)
+- [upstash/context7](https://github.com/upstash/context7)
 - [pytorch/pytorch](https://github.com/pytorch/pytorch)
+- [SillyTavern/SillyTavern](https://github.com/SillyTavern/SillyTavern)
 - [tensorflow/tensorflow](https://github.com/tensorflow/tensorflow)
 - [keras-team/keras](https://github.com/keras-team/keras)
 - [langchain-ai/langchain](https://github.com/langchain-ai/langchain)
@@ -701,13 +779,19 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [microsoft/autogen](https://github.com/microsoft/autogen)
 - [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI)
 - [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai)
+- [microsoft/graphrag](https://github.com/microsoft/graphrag)
 - [openai/openai-agents-python](https://github.com/openai/openai-agents-python)
+- [HKUDS/LightRAG](https://github.com/HKUDS/LightRAG)
 - [anthropics/anthropic-sdk-python](https://github.com/anthropics/anthropic-sdk-python)
+- [browser-use/browser-use](https://github.com/browser-use/browser-use)
 - [openai/openai-python](https://github.com/openai/openai-python)
 - [BerriAI/litellm](https://github.com/BerriAI/litellm)
 - [ollama/ollama-python](https://github.com/ollama/ollama-python)
 - [huggingface/text-generation-inference](https://github.com/huggingface/text-generation-inference)
+- [ScrapeGraphAI/Scrapegraph-ai](https://github.com/ScrapeGraphAI/Scrapegraph-ai)
 - [ml-explore/mlx](https://github.com/ml-explore/mlx)
+- [mem0ai/mem0](https://github.com/mem0ai/mem0)
+- [ComposioHQ/composio](https://github.com/ComposioHQ/composio)
 - [ml-explore/mlx-lm](https://github.com/ml-explore/mlx-lm)
 - [mistralai/mistral-inference](https://github.com/mistralai/mistral-inference)
 - [deepseek-ai/DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3)
@@ -722,14 +806,73 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [onnx/onnx](https://github.com/onnx/onnx)
 - [apache/tvm](https://github.com/apache/tvm)
 - [ray-project/ray](https://github.com/ray-project/ray)
+- [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch)
 - [modal-labs/modal-client](https://github.com/modal-labs/modal-client)
 - [bentoml/BentoML](https://github.com/bentoml/BentoML)
+- [mlabonne/llm-course](https://github.com/mlabonne/llm-course)
 - [openllmetry/openllmetry](https://github.com/openllmetry/openllmetry)
+- [paperless-ngx/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx)
 - [langfuse/langfuse](https://github.com/langfuse/langfuse)
 - [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix)
 - [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo)
 - [confident-ai/deepeval](https://github.com/confident-ai/deepeval)
 - [explodinggradients/ragas](https://github.com/explodinggradients/ragas)
+- [stanfordnlp/dspy](https://github.com/stanfordnlp/dspy)
+- [microsoft/semantic-kernel](https://github.com/microsoft/semantic-kernel)
+- [google/adk-python](https://github.com/google/adk-python)
+- [googleapis/python-genai](https://github.com/googleapis/python-genai)
+- [openai/tiktoken](https://github.com/openai/tiktoken)
+- [huggingface/tokenizers](https://github.com/huggingface/tokenizers)
+- [sentence-transformers/sentence-transformers](https://github.com/sentence-transformers/sentence-transformers)
+- [FlagOpen/FlagEmbedding](https://github.com/FlagOpen/FlagEmbedding)
+- [AnswerDotAI/ModernBERT](https://github.com/AnswerDotAI/ModernBERT)
+- [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)
+- [huggingface/smolagents](https://github.com/huggingface/smolagents)
+- [lm-sys/FastChat](https://github.com/lm-sys/FastChat)
+- [internlm/lmdeploy](https://github.com/internlm/lmdeploy)
+- [InternLM/InternLM](https://github.com/InternLM/InternLM)
+- [huggingface/candle](https://github.com/huggingface/candle)
+- [turboderp/exllamav2](https://github.com/turboderp/exllamav2)
+- [mlc-ai/mlc-llm](https://github.com/mlc-ai/mlc-llm)
+- [intel/neural-compressor](https://github.com/intel/neural-compressor)
+- [microsoft/Olive](https://github.com/microsoft/Olive)
+- [affaan-m/ECC](https://github.com/affaan-m/ECC)
+- [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
+- [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)
+- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)
+- [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT)
+- [f/prompts.chat](https://github.com/f/prompts.chat)
+- [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify)
+- [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)
+- [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman)
+- [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents)
+- [paperclipai/paperclip](https://github.com/paperclipai/paperclip)
+- [tt-a1i/archify](https://github.com/tt-a1i/archify)
+- [Ebony-Vinyl/dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model)
+- [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)
+- [rtk-ai/rtk](https://github.com/rtk-ai/rtk)
+- [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents)
+- [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai)
+- [bytedance/deer-flow](https://github.com/bytedance/deer-flow)
+- [rohitg00/ai-engineering-from-scratch](https://github.com/rohitg00/ai-engineering-from-scratch)
+- [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom)
+- [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code)
+- [blader/humanizer](https://github.com/blader/humanizer)
+- [ZhuLinsen/daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis)
+- [hiyouga/LlamaFactory](https://github.com/hiyouga/LlamaFactory)
+- [asgeirtj/system_prompts_leaks](https://github.com/asgeirtj/system_prompts_leaks)
+- [FoundationAgents/MetaGPT](https://github.com/FoundationAgents/MetaGPT)
+- [sansan0/TrendRadar](https://github.com/sansan0/TrendRadar)
+- [bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book)
+- [MemPalace/mempalace](https://github.com/MemPalace/mempalace)
+- [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code)
+- [pathwaycom/serviette](https://github.com/pathwaycom/serviette)
+- [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go)
+- [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio)
+- [mudler/LocalAI](https://github.com/mudler/LocalAI)
+- [yetone/magpie](https://github.com/yetone/magpie)
+- [jeecgboot/JeecgBoot](https://github.com/jeecgboot/JeecgBoot)
+- [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot)
 
 </details>
 
@@ -738,10 +881,12 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 🟣 **RAG and knowledge** · Explore graph-based retrieval with [`microsoft/graphrag`](https://github.com/microsoft/graphrag).
 
 <details>
-<summary>Browse 46 source repositories</summary>
+<summary>Browse 103 source repositories</summary>
 
 - [qdrant/qdrant](https://github.com/qdrant/qdrant)
+- [open-webui/open-webui](https://github.com/open-webui/open-webui)
 - [chroma-core/chroma](https://github.com/chroma-core/chroma)
+- [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm)
 - [milvus-io/milvus](https://github.com/milvus-io/milvus)
 - [weaviate/weaviate](https://github.com/weaviate/weaviate)
 - [pgvector/pgvector](https://github.com/pgvector/pgvector)
@@ -751,8 +896,11 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [elastic/elasticsearch](https://github.com/elastic/elasticsearch)
 - [opensearch-project/OpenSearch](https://github.com/opensearch-project/OpenSearch)
 - [typesense/typesense](https://github.com/typesense/typesense)
+- [langchain-ai/langchain](https://github.com/langchain-ai/langchain)
 - [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch)
+- [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph)
 - [neo4j/neo4j](https://github.com/neo4j/neo4j)
+- [run-llama/llama_index](https://github.com/run-llama/llama_index)
 - [kuzu/kuzu](https://github.com/kuzu/kuzu)
 - [networkx/networkx](https://github.com/networkx/networkx)
 - [graphology/graphology](https://github.com/graphology/graphology)
@@ -763,12 +911,14 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [deepset-ai/haystack](https://github.com/deepset-ai/haystack)
 - [neuml/txtai](https://github.com/neuml/txtai)
 - [zilliztech/GPTCache](https://github.com/zilliztech/GPTCache)
+- [ScrapeGraphAI/Scrapegraph-ai](https://github.com/ScrapeGraphAI/Scrapegraph-ai)
 - [mem0ai/mem0](https://github.com/mem0ai/mem0)
 - [getzep/graphiti](https://github.com/getzep/graphiti)
 - [getzep/zep](https://github.com/getzep/zep)
 - [letta-ai/letta](https://github.com/letta-ai/letta)
 - [unstructured-io/unstructured](https://github.com/unstructured-io/unstructured)
 - [docling-project/docling](https://github.com/docling-project/docling)
+- [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide)
 - [opendatalab/MinerU](https://github.com/opendatalab/MinerU)
 - [VikParuchuri/marker](https://github.com/VikParuchuri/marker)
 - [pymupdf/PyMuPDF](https://github.com/pymupdf/PyMuPDF)
@@ -783,9 +933,59 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [jina-ai/jina](https://github.com/jina-ai/jina)
 - [jina-ai/reader](https://github.com/jina-ai/reader)
 - [LLMWare-ai/llmware](https://github.com/LLMWare-ai/llmware)
+- [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo)
 - [pathwaycom/pathway](https://github.com/pathwaycom/pathway)
 - [microsoft/presidio](https://github.com/microsoft/presidio)
 - [databrickslabs/dolly](https://github.com/databrickslabs/dolly)
+- [instructlab/instructlab](https://github.com/instructlab/instructlab)
+- [spotify/annoy](https://github.com/spotify/annoy)
+- [redis/redis](https://github.com/redis/redis)
+- [apache/age](https://github.com/apache/age)
+- [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps)
+- [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)
+- [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor)
+- [patchy631/ai-engineering-hub](https://github.com/patchy631/ai-engineering-hub)
+- [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques)
+- [opendataloader-project/opendataloader-pdf](https://github.com/opendataloader-project/opendataloader-pdf)
+- [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify)
+- [simstudioai/sim](https://github.com/simstudioai/sim)
+- [labring/FastGPT](https://github.com/labring/FastGPT)
+- [humanlayer/12-factor-agents](https://github.com/humanlayer/12-factor-agents)
+- [xerj-org/xerj](https://github.com/xerj-org/xerj)
+- [Cinnamon/kotaemon](https://github.com/Cinnamon/kotaemon)
+- [NirDiamant/GenAI_Agents](https://github.com/NirDiamant/GenAI_Agents)
+- [langbot-app/LangBot](https://github.com/langbot-app/LangBot)
+- [AccumulateMore/CV](https://github.com/AccumulateMore/CV)
+- [1Panel-dev/MaxKB](https://github.com/1Panel-dev/MaxKB)
+- [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents)
+- [liyupi/ai-guide](https://github.com/liyupi/ai-guide)
+- [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai)
+- [dipakkr/awesome-ai-engineering](https://github.com/dipakkr/awesome-ai-engineering)
+- [NirDiamant/agents-towards-production](https://github.com/NirDiamant/agents-towards-production)
+- [coze-dev/coze-studio](https://github.com/coze-dev/coze-studio)
+- [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom)
+- [eosphoros-ai/DB-GPT](https://github.com/eosphoros-ai/DB-GPT)
+- [elizaOS/eliza](https://github.com/elizaOS/eliza)
+- [rocketride-org/rocketride-server](https://github.com/rocketride-org/rocketride-server)
+- [MemoriLabs/Memori](https://github.com/MemoriLabs/Memori)
+- [Canner/WrenAI](https://github.com/Canner/WrenAI)
+- [arc53/DocsGPT](https://github.com/arc53/DocsGPT)
+- [RyanCodrai/turbovec](https://github.com/RyanCodrai/turbovec)
+- [MODSetter/SurfSense](https://github.com/MODSetter/SurfSense)
+- [bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book)
+- [memvid/memvid](https://github.com/memvid/memvid)
+- [ConardLi/garden-skills](https://github.com/ConardLi/garden-skills)
+- [alibaba/zvec](https://github.com/alibaba/zvec)
+- [pathwaycom/serviette](https://github.com/pathwaycom/serviette)
+- [ConardLi/easy-dataset](https://github.com/ConardLi/easy-dataset)
+- [datawhalechina/llm-universe](https://github.com/datawhalechina/llm-universe)
+- [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio)
+- [EverMind-AI/EverOS](https://github.com/EverMind-AI/EverOS)
+- [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN)
+- [datawhalechina/all-in-rag](https://github.com/datawhalechina/all-in-rag)
+- [jeecgboot/JeecgBoot](https://github.com/jeecgboot/JeecgBoot)
+- [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j)
+- [codexu/note-gen](https://github.com/codexu/note-gen)
 
 </details>
 
@@ -794,7 +994,7 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 🟢 **Software engineering** · Inspect the coding agent source with [`openai/codex`](https://github.com/openai/codex).
 
 <details>
-<summary>Browse 46 source repositories</summary>
+<summary>Browse 107 source repositories</summary>
 
 - [openai/codex](https://github.com/openai/codex)
 - [anomalyco/opencode](https://github.com/anomalyco/opencode)
@@ -842,6 +1042,67 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [opentofu/opentofu](https://github.com/opentofu/opentofu)
 - [ansible/ansible](https://github.com/ansible/ansible)
 - [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes)
+- [helm/helm](https://github.com/helm/helm)
+- [fastapi/fastapi](https://github.com/fastapi/fastapi)
+- [encode/uvicorn](https://github.com/encode/uvicorn)
+- [pydantic/pydantic](https://github.com/pydantic/pydantic)
+- [pallets/flask](https://github.com/pallets/flask)
+- [django/django](https://github.com/django/django)
+- [tiangolo/full-stack-fastapi-template](https://github.com/tiangolo/full-stack-fastapi-template)
+- [nodejs/node](https://github.com/nodejs/node)
+- [pnpm/pnpm](https://github.com/pnpm/pnpm)
+- [denoland/deno](https://github.com/denoland/deno)
+- [oven-sh/bun](https://github.com/oven-sh/bun)
+- [vitejs/vite](https://github.com/vitejs/vite)
+- [vercel/next.js](https://github.com/vercel/next.js)
+- [facebook/react](https://github.com/facebook/react)
+- [sveltejs/svelte](https://github.com/sveltejs/svelte)
+- [vuejs/core](https://github.com/vuejs/core)
+- [microsoft/playwright](https://github.com/microsoft/playwright)
+- [puppeteer/puppeteer](https://github.com/puppeteer/puppeteer)
+- [vitest-dev/vitest](https://github.com/vitest-dev/vitest)
+- [jestjs/jest](https://github.com/jestjs/jest)
+- [SeleniumHQ/selenium](https://github.com/SeleniumHQ/selenium)
+- [locustio/locust](https://github.com/locustio/locust)
+- [grafana/k6](https://github.com/grafana/k6)
+- [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)
+- [medusajs/medusa](https://github.com/medusajs/medusa)
+- [oraios/serena](https://github.com/oraios/serena)
+- [QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)
+- [Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode)
+- [ParadevAI/Paradev](https://github.com/ParadevAI/Paradev)
+- [OrchestratorInc/agent-orchestrator](https://github.com/OrchestratorInc/agent-orchestrator)
+- [getagentseal/codeburn](https://github.com/getagentseal/codeburn)
+- [cobusgreyling/loop-engineering](https://github.com/cobusgreyling/loop-engineering)
+- [superplanehq/superplane](https://github.com/superplanehq/superplane)
+- [Gentleman-Programming/gentle-ai](https://github.com/Gentleman-Programming/gentle-ai)
+- [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer)
+- [mvschwarz/openrig](https://github.com/mvschwarz/openrig)
+- [jnMetaCode/superpowers-zh](https://github.com/jnMetaCode/superpowers-zh)
+- [rtk-ai/rtk](https://github.com/rtk-ai/rtk)
+- [JetBrains/thinkrail](https://github.com/JetBrains/thinkrail)
+- [automazeio/ccpm](https://github.com/automazeio/ccpm)
+- [haydenschmitty/floorplan](https://github.com/haydenschmitty/floorplan)
+- [FlorianBruniaux/claude-code-ultimate-guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide)
+- [xirong/my-git](https://github.com/xirong/my-git)
+- [Tencent/LoopForge](https://github.com/Tencent/LoopForge)
+- [WhiteTowerAI/ohmygame](https://github.com/WhiteTowerAI/ohmygame)
+- [tw93/Kaku](https://github.com/tw93/Kaku)
+- [INK-Q/agy-fast](https://github.com/INK-Q/agy-fast)
+- [chaitin/MonkeyAI](https://github.com/chaitin/MonkeyAI)
+- [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires)
+- [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord)
+- [openBitFun/OpenBitFun](https://github.com/openBitFun/OpenBitFun)
+- [zhukunpenglinyutong/desktop-cc-gui](https://github.com/zhukunpenglinyutong/desktop-cc-gui)
+- [lennney/stop-that-shit](https://github.com/lennney/stop-that-shit)
+- [flypythoncom/python](https://github.com/flypythoncom/python)
+- [BytePioneer-AI/codex-host](https://github.com/BytePioneer-AI/codex-host)
+- [anymorph-ai/morph-code](https://github.com/anymorph-ai/morph-code)
+- [yvgude/lean-ctx](https://github.com/yvgude/lean-ctx)
+- [ilysenko/codex-desktop-linux](https://github.com/ilysenko/codex-desktop-linux)
+- [SeemSeam/claude_codex_bridge](https://github.com/SeemSeam/claude_codex_bridge)
+- [Gentleman-Programming/gentle-shell](https://github.com/Gentleman-Programming/gentle-shell)
+- [QwenAudio/qwen-audio-agent](https://github.com/QwenAudio/qwen-audio-agent)
 
 </details>
 
@@ -850,7 +1111,7 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 🟠 **Art and design** · Explore node-based image workflows with [`Comfy-Org/ComfyUI`](https://github.com/Comfy-Org/ComfyUI).
 
 <details>
-<summary>Browse 46 source repositories</summary>
+<summary>Browse 91 source repositories</summary>
 
 - [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI)
 - [ltdrdata/ComfyUI-Manager](https://github.com/ltdrdata/ComfyUI-Manager)
@@ -880,6 +1141,7 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [kijai/ComfyUI-Florence2](https://github.com/kijai/ComfyUI-Florence2)
 - [chflame163/ComfyUI_LayerStyle](https://github.com/chflame163/ComfyUI_LayerStyle)
 - [rgthree/rgthree-comfy](https://github.com/rgthree/rgthree-comfy)
+- [unslothai/unsloth](https://github.com/unslothai/unsloth)
 - [ltdrdata/ComfyUI-Impact-Pack](https://github.com/ltdrdata/ComfyUI-Impact-Pack)
 - [WASasquatch/was-node-suite-comfyui](https://github.com/WASasquatch/was-node-suite-comfyui)
 - [kijai/ComfyUI-HunyuanVideoWrapper](https://github.com/kijai/ComfyUI-HunyuanVideoWrapper)
@@ -890,6 +1152,7 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [inkscape/inkscape](https://github.com/inkscape/inkscape)
 - [penpot/penpot](https://github.com/penpot/penpot)
 - [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw)
+- [ashawkey/stable-dreamfusion](https://github.com/ashawkey/stable-dreamfusion)
 - [tldraw/tldraw](https://github.com/tldraw/tldraw)
 - [photopea/photopea](https://github.com/photopea/photopea)
 - [darktable-org/darktable](https://github.com/darktable-org/darktable)
@@ -898,6 +1161,49 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [facebookresearch/sam2](https://github.com/facebookresearch/sam2)
 - [IDEA-Research/GroundingDINO](https://github.com/IDEA-Research/GroundingDINO)
 - [IDEA-Research/Grounded-Segment-Anything](https://github.com/IDEA-Research/Grounded-Segment-Anything)
+- [open-mmlab/mmpose](https://github.com/open-mmlab/mmpose)
+- [open-mmlab/mmdetection](https://github.com/open-mmlab/mmdetection)
+- [open-mmlab/mmsegmentation](https://github.com/open-mmlab/mmsegmentation)
+- [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
+- [roboflow/supervision](https://github.com/roboflow/supervision)
+- [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage)
+- [camenduru/stable-diffusion-webui-colab](https://github.com/camenduru/stable-diffusion-webui-colab)
+- [openvinotoolkit/openvino](https://github.com/openvinotoolkit/openvino)
+- [divamgupta/diffusionbee-stable-diffusion-ui](https://github.com/divamgupta/diffusionbee-stable-diffusion-ui)
+- [hua1995116/awesome-ai-painting](https://github.com/hua1995116/awesome-ai-painting)
+- [Baiyuetribe/paper2gui](https://github.com/Baiyuetribe/paper2gui)
+- [PurpleDoubleD/locally-uncensored](https://github.com/PurpleDoubleD/locally-uncensored)
+- [LykosAI/StabilityMatrix](https://github.com/LykosAI/StabilityMatrix)
+- [Stability-AI/StableStudio](https://github.com/Stability-AI/StableStudio)
+- [leejet/stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp)
+- [carson-katri/dream-textures](https://github.com/carson-katri/dream-textures)
+- [ZHO-ZHO-ZHO/ComfyUI-Workflows-ZHO](https://github.com/ZHO-ZHO-ZHO/ComfyUI-Workflows-ZHO)
+- [MochiDiffusion/MochiDiffusion](https://github.com/MochiDiffusion/MochiDiffusion)
+- [TheLastBen/fast-stable-diffusion](https://github.com/TheLastBen/fast-stable-diffusion)
+- [XavierXiao/Dreambooth-Stable-Diffusion](https://github.com/XavierXiao/Dreambooth-Stable-Diffusion)
+- [cloneofsimo/lora](https://github.com/cloneofsimo/lora)
+- [vladmandic/sdnext](https://github.com/vladmandic/sdnext)
+- [civitai/civitai](https://github.com/civitai/civitai)
+- [AbdullahAlfaraj/Auto-Photoshop-StableDiffusion-Plugin](https://github.com/AbdullahAlfaraj/Auto-Photoshop-StableDiffusion-Plugin)
+- [AbdBarho/stable-diffusion-webui-docker](https://github.com/AbdBarho/stable-diffusion-webui-docker)
+- [mylxsw/aidea](https://github.com/mylxsw/aidea)
+- [wiltodelta/remove-ai-watermarks](https://github.com/wiltodelta/remove-ai-watermarks)
+- [11cafe/jaaz](https://github.com/11cafe/jaaz)
+- [SkalskiP/courses](https://github.com/SkalskiP/courses)
+- [ChatAnyTeam/ChatAny](https://github.com/ChatAnyTeam/ChatAny)
+- [Akegarasu/lora-scripts](https://github.com/Akegarasu/lora-scripts)
+- [swyxio/ai-notes](https://github.com/swyxio/ai-notes)
+- [phodal/understand-prompt](https://github.com/phodal/understand-prompt)
+- [Fanghua-Yu/SUPIR](https://github.com/Fanghua-Yu/SUPIR)
+- [ATH-MaaS/ComfyUI-Copilot](https://github.com/ATH-MaaS/ComfyUI-Copilot)
+- [WeThinkIn/AIGC-Interview-Book](https://github.com/WeThinkIn/AIGC-Interview-Book)
+- [philz1337x/clarity-upscaler](https://github.com/philz1337x/clarity-upscaler)
+- [pkuliyi2015/multidiffusion-upscaler-for-automatic1111](https://github.com/pkuliyi2015/multidiffusion-upscaler-for-automatic1111)
+- [mudler/LocalAI](https://github.com/mudler/LocalAI)
+- [Stability-AI/StableSwarmUI](https://github.com/Stability-AI/StableSwarmUI)
+- [mcmonkeyprojects/SwarmUI](https://github.com/mcmonkeyprojects/SwarmUI)
+- [yangjian102621/geekai](https://github.com/yangjian102621/geekai)
+- [nateraw/stable-diffusion-videos](https://github.com/nateraw/stable-diffusion-videos)
 
 </details>
 
@@ -906,7 +1212,7 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 🔴 **Content creation** · Explore speech recognition with [`openai/whisper`](https://github.com/openai/whisper).
 
 <details>
-<summary>Browse 46 source repositories</summary>
+<summary>Browse 92 source repositories</summary>
 
 - [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg)
 - [obsproject/obs-studio](https://github.com/obsproject/obs-studio)
@@ -936,6 +1242,7 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [facebookresearch/audiocraft](https://github.com/facebookresearch/audiocraft)
 - [audioldm/audioldm2](https://github.com/audioldm/audioldm2)
 - [facebookresearch/seamless_communication](https://github.com/facebookresearch/seamless_communication)
+- [unslothai/unsloth](https://github.com/unslothai/unsloth)
 - [bytedance/LatentSync](https://github.com/bytedance/LatentSync)
 - [OpenTalker/SadTalker](https://github.com/OpenTalker/SadTalker)
 - [Rudrabha/Wav2Lip](https://github.com/Rudrabha/Wav2Lip)
@@ -954,6 +1261,51 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [OpenShot/openshot-qt](https://github.com/OpenShot/openshot-qt)
 - [shotcut/shotcut](https://github.com/shotcut/shotcut)
 - [SubtitleEdit/subtitleedit](https://github.com/SubtitleEdit/subtitleedit)
+- [manimcommunity/manim](https://github.com/manimcommunity/manim)
+- [3b1b/manim](https://github.com/3b1b/manim)
+- [remotion-dev/remotion](https://github.com/remotion-dev/remotion)
+- [video-dev/hls.js](https://github.com/video-dev/hls.js)
+- [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)
+- [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage)
+- [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio)
+- [bilibili/GPT-SoVITS](https://github.com/bilibili/GPT-SoVITS)
+- [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM)
+- [babysor/MockingBird](https://github.com/babysor/MockingBird)
+- [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)
+- [index-tts/index-tts](https://github.com/index-tts/index-tts)
+- [QwenAudio/CosyVoice](https://github.com/QwenAudio/CosyVoice)
+- [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)
+- [jianchang512/pyvideotrans](https://github.com/jianchang512/pyvideotrans)
+- [nari-labs/dia](https://github.com/nari-labs/dia)
+- [leon-ai/leon](https://github.com/leon-ai/leon)
+- [abus-aikorea/voice-pro](https://github.com/abus-aikorea/voice-pro)
+- [rany2/edge-tts](https://github.com/rany2/edge-tts)
+- [open-mmlab/Amphion](https://github.com/open-mmlab/Amphion)
+- [mozilla/TTS](https://github.com/mozilla/TTS)
+- [espnet/espnet](https://github.com/espnet/espnet)
+- [netease-youdao/EmotiVoice](https://github.com/netease-youdao/EmotiVoice)
+- [Neywa-Labs/mlx-audio](https://github.com/Neywa-Labs/mlx-audio)
+- [jaywalnut310/vits](https://github.com/jaywalnut310/vits)
+- [espeak-ng/espeak-ng](https://github.com/espeak-ng/espeak-ng)
+- [argmaxinc/argmax-oss-swift](https://github.com/argmaxinc/argmax-oss-swift)
+- [promptslab/Awesome-Prompt-Engineering](https://github.com/promptslab/Awesome-Prompt-Engineering)
+- [dograh-hq/dograh](https://github.com/dograh-hq/dograh)
+- [yl4579/StyleTTS2](https://github.com/yl4579/StyleTTS2)
+- [denizsafak/abogen](https://github.com/denizsafak/abogen)
+- [liuzhao1225/YouDub-Desktop](https://github.com/liuzhao1225/YouDub-Desktop)
+- [remsky/Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI)
+- [pollinations/pollinations](https://github.com/pollinations/pollinations)
+- [AhmadHassan-BTed/B](https://github.com/AhmadHassan-BTed/B)
+- [MoonInTheRiver/DiffSinger](https://github.com/MoonInTheRiver/DiffSinger)
+- [0xShug0/audio.cpp](https://github.com/0xShug0/audio.cpp)
+- [OpenMOSS/MOSS-TTS-Nano](https://github.com/OpenMOSS/MOSS-TTS-Nano)
+- [gradio-app/fastrtc](https://github.com/gradio-app/fastrtc)
+- [OpenMOSS/MOSS-TTS](https://github.com/OpenMOSS/MOSS-TTS)
+- [collabora/WhisperLive](https://github.com/collabora/WhisperLive)
+- [metavoiceio/metavoice-src](https://github.com/metavoiceio/metavoice-src)
+- [IAHispano/Applio](https://github.com/IAHispano/Applio)
+- [QwenAudio/qwen-audio-agent](https://github.com/QwenAudio/qwen-audio-agent)
+- [KoljaB/RealtimeTTS](https://github.com/KoljaB/RealtimeTTS)
 
 </details>
 
@@ -962,18 +1314,25 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 🔵 **Research and data** · Query local data with SQL with [`duckdb/duckdb`](https://github.com/duckdb/duckdb).
 
 <details>
-<summary>Browse 45 source repositories</summary>
+<summary>Browse 124 source repositories</summary>
 
+- [qdrant/qdrant](https://github.com/qdrant/qdrant)
 - [jupyterlab/jupyterlab](https://github.com/jupyterlab/jupyterlab)
 - [jupyter/notebook](https://github.com/jupyter/notebook)
 - [jupyterhub/jupyterhub](https://github.com/jupyterhub/jupyterhub)
+- [unity-technologies/ml-agents](https://github.com/unity-technologies/ml-agents)
 - [pandas-dev/pandas](https://github.com/pandas-dev/pandas)
+- [huggingface/transformers](https://github.com/huggingface/transformers)
 - [numpy/numpy](https://github.com/numpy/numpy)
 - [scipy/scipy](https://github.com/scipy/scipy)
 - [scikit-learn/scikit-learn](https://github.com/scikit-learn/scikit-learn)
 - [matplotlib/matplotlib](https://github.com/matplotlib/matplotlib)
+- [apache/airflow](https://github.com/apache/airflow)
+- [pytorch/pytorch](https://github.com/pytorch/pytorch)
 - [mwaskom/seaborn](https://github.com/mwaskom/seaborn)
+- [tensorflow/tensorflow](https://github.com/tensorflow/tensorflow)
 - [plotly/plotly.py](https://github.com/plotly/plotly.py)
+- [keras-team/keras](https://github.com/keras-team/keras)
 - [bokeh/bokeh](https://github.com/bokeh/bokeh)
 - [altair-viz/altair](https://github.com/altair-viz/altair)
 - [streamlit/streamlit](https://github.com/streamlit/streamlit)
@@ -991,24 +1350,96 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [autogluon/autogluon](https://github.com/autogluon/autogluon)
 - [optuna/optuna](https://github.com/optuna/optuna)
 - [hyperopt/hyperopt](https://github.com/hyperopt/hyperopt)
+- [microsoft/ML-For-Beginners](https://github.com/microsoft/ML-For-Beginners)
 - [microsoft/FLAML](https://github.com/microsoft/FLAML)
 - [mlflow/mlflow](https://github.com/mlflow/mlflow)
 - [wandb/wandb](https://github.com/wandb/wandb)
+- [Lightning-AI/pytorch-lightning](https://github.com/Lightning-AI/pytorch-lightning)
 - [aimhubio/aim](https://github.com/aimhubio/aim)
+- [deepspeedai/DeepSpeed](https://github.com/deepspeedai/DeepSpeed)
 - [huggingface/datasets](https://github.com/huggingface/datasets)
 - [great-expectations/great_expectations](https://github.com/great-expectations/great_expectations)
 - [pandera-dev/pandera](https://github.com/pandera-dev/pandera)
 - [dbt-labs/dbt-core](https://github.com/dbt-labs/dbt-core)
+- [onnx/onnx](https://github.com/onnx/onnx)
+- [Tesseract-OCR/tesseract](https://github.com/Tesseract-OCR/tesseract)
 - [apache/superset](https://github.com/apache/superset)
+- [fastai/fastai](https://github.com/fastai/fastai)
 - [metabase/metabase](https://github.com/metabase/metabase)
+- [fastai/fastbook](https://github.com/fastai/fastbook)
+- [ray-project/ray](https://github.com/ray-project/ray)
 - [observablehq/plot](https://github.com/observablehq/plot)
+- [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch)
 - [apache/echarts](https://github.com/apache/echarts)
+- [d2l-ai/d2l-en](https://github.com/d2l-ai/d2l-en)
 - [ydataai/ydata-profiling](https://github.com/ydataai/ydata-profiling)
+- [mlabonne/llm-course](https://github.com/mlabonne/llm-course)
 - [pytorch/vision](https://github.com/pytorch/vision)
+- [paperless-ngx/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx)
 - [opencv/opencv](https://github.com/opencv/opencv)
 - [albumentations-team/albumentations](https://github.com/albumentations-team/albumentations)
 - [scikit-image/scikit-image](https://github.com/scikit-image/scikit-image)
 - [open-mmlab/mmengine](https://github.com/open-mmlab/mmengine)
+- [open-mmlab/mmcv](https://github.com/open-mmlab/mmcv)
+- [huggingface/evaluate](https://github.com/huggingface/evaluate)
+- [eleutherai/lm-evaluation-harness](https://github.com/eleutherai/lm-evaluation-harness)
+- [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
+- [openai/evals](https://github.com/openai/evals)
+- [roboflow/supervision](https://github.com/roboflow/supervision)
+- [allenai/allennlp](https://github.com/allenai/allennlp)
+- [explosion/spaCy](https://github.com/explosion/spaCy)
+- [nltk/nltk](https://github.com/nltk/nltk)
+- [stanfordnlp/stanza](https://github.com/stanfordnlp/stanza)
+- [facebookresearch/fastText](https://github.com/facebookresearch/fastText)
+- [gensim/gensim](https://github.com/gensim/gensim)
+- [CLTK/cltk](https://github.com/CLTK/cltk)
+- [CAMeL-Lab/camel_tools](https://github.com/CAMeL-Lab/camel_tools)
+- [aub-mind/arabert](https://github.com/aub-mind/arabert)
+- [langdetect/langdetect](https://github.com/langdetect/langdetect)
+- [Developer-Y/cs-video-courses](https://github.com/Developer-Y/cs-video-courses)
+- [d2l-ai/d2l-zh](https://github.com/d2l-ai/d2l-zh)
+- [binhnguyennus/awesome-scalability](https://github.com/binhnguyennus/awesome-scalability)
+- [patchy631/ai-engineering-hub](https://github.com/patchy631/ai-engineering-hub)
+- [openbq-org/OpenBB](https://github.com/openbq-org/OpenBB)
+- [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques)
+- [microsoft/AI-For-Beginners](https://github.com/microsoft/AI-For-Beginners)
+- [f/prompts.chat](https://github.com/f/prompts.chat)
+- [labmlai/annotated_deep_learning_paper_implementations](https://github.com/labmlai/annotated_deep_learning_paper_implementations)
+- [deepfakes/faceswap](https://github.com/deepfakes/faceswap)
+- [ageitgey/face_recognition](https://github.com/ageitgey/face_recognition)
+- [Avik-Jain/100-Days-Of-ML-Code](https://github.com/Avik-Jain/100-Days-Of-ML-Code)
+- [microsoft/qlib](https://github.com/microsoft/qlib)
+- [GokuMohandas/Made-With-ML](https://github.com/GokuMohandas/Made-With-ML)
+- [NirDiamant/GenAI_Agents](https://github.com/NirDiamant/GenAI_Agents)
+- [JuliaLang/julia](https://github.com/JuliaLang/julia)
+- [aymericdamien/TensorFlow-Examples](https://github.com/aymericdamien/TensorFlow-Examples)
+- [AccumulateMore/CV](https://github.com/AccumulateMore/CV)
+- [photoprism/photoprism](https://github.com/photoprism/photoprism)
+- [google-research/google-research](https://github.com/google-research/google-research)
+- [fengdu78/Coursera-ML-AndrewNg-Notes](https://github.com/fengdu78/Coursera-ML-AndrewNg-Notes)
+- [dipakkr/awesome-ai-engineering](https://github.com/dipakkr/awesome-ai-engineering)
+- [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe)
+- [ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code](https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code)
+- [rohitg00/ai-engineering-from-scratch](https://github.com/rohitg00/ai-engineering-from-scratch)
+- [LAION-AI/Open-Assistant](https://github.com/LAION-AI/Open-Assistant)
+- [TheAlgorithms/C-Plus-Plus](https://github.com/TheAlgorithms/C-Plus-Plus)
+- [Fincept-Corporation/FinceptTerminal](https://github.com/Fincept-Corporation/FinceptTerminal)
+- [openai/CLIP](https://github.com/openai/CLIP)
+- [CMU-Perceptual-Computing-Lab/openpose](https://github.com/CMU-Perceptual-Computing-Lab/openpose)
+- [BVLC/caffe](https://github.com/BVLC/caffe)
+- [lutzroeder/netron](https://github.com/lutzroeder/netron)
+- [eriklindernoren/ML-From-Scratch](https://github.com/eriklindernoren/ML-From-Scratch)
+- [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader)
+- [AMAI-GmbH/AI-Expert-Roadmap](https://github.com/AMAI-GmbH/AI-Expert-Roadmap)
+- [eugeneyan/applied-ml](https://github.com/eugeneyan/applied-ml)
+- [harvard-edge/cs249r_book](https://github.com/harvard-edge/cs249r_book)
+- [academic/awesome-datascience](https://github.com/academic/awesome-datascience)
+- [modular/modular](https://github.com/modular/modular)
+- [JaidedAI/EasyOCR](https://github.com/JaidedAI/EasyOCR)
+- [srbhr/Resume-Matcher](https://github.com/srbhr/Resume-Matcher)
+- [donnemartin/data-science-ipython-notebooks](https://github.com/donnemartin/data-science-ipython-notebooks)
+- [ChristosChristofidis/awesome-deep-learning](https://github.com/ChristosChristofidis/awesome-deep-learning)
+- [dmlc/xgboost](https://github.com/dmlc/xgboost)
 
 </details>
 
@@ -1017,7 +1448,7 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 🟡 **Automation and business** · Explore workflow automation with [`n8n-io/n8n`](https://github.com/n8n-io/n8n).
 
 <details>
-<summary>Browse 45 source repositories</summary>
+<summary>Browse 101 source repositories</summary>
 
 - [n8n-io/n8n](https://github.com/n8n-io/n8n)
 - [activepieces/activepieces](https://github.com/activepieces/activepieces)
@@ -1064,6 +1495,62 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [AppFlowy-IO/AppFlowy](https://github.com/AppFlowy-IO/AppFlowy)
 - [logseq/logseq](https://github.com/logseq/logseq)
 - [TriliumNext/Trilium](https://github.com/TriliumNext/Trilium)
+- [siyuan-note/siyuan](https://github.com/siyuan-note/siyuan)
+- [standardnotes/app](https://github.com/standardnotes/app)
+- [joplin/joplin](https://github.com/joplin/joplin)
+- [nocodb/nocodb](https://github.com/nocodb/nocodb)
+- [baserow/baserow](https://github.com/baserow/baserow)
+- [supabase/supabase](https://github.com/supabase/supabase)
+- [appwrite/appwrite](https://github.com/appwrite/appwrite)
+- [pocketbase/pocketbase](https://github.com/pocketbase/pocketbase)
+- [appsmithorg/appsmith](https://github.com/appsmithorg/appsmith)
+- [ToolJet/ToolJet](https://github.com/ToolJet/ToolJet)
+- [budibase/budibase](https://github.com/budibase/budibase)
+- [frappe/erpnext](https://github.com/frappe/erpnext)
+- [odoo/odoo](https://github.com/odoo/odoo)
+- [microsoft/playwright](https://github.com/microsoft/playwright)
+- [puppeteer/puppeteer](https://github.com/puppeteer/puppeteer)
+- [stablyai/orca](https://github.com/stablyai/orca)
+- [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach)
+- [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling)
+- [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)
+- [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT)
+- [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills)
+- [cypress-io/cypress](https://github.com/cypress-io/cypress)
+- [simstudioai/sim](https://github.com/simstudioai/sim)
+- [usebruno/bruno](https://github.com/usebruno/bruno)
+- [fastlane/fastlane](https://github.com/fastlane/fastlane)
+- [cobusgreyling/loop-engineering](https://github.com/cobusgreyling/loop-engineering)
+- [Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode)
+- [leon-ai/leon](https://github.com/leon-ai/leon)
+- [JCodesMore/ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template)
+- [jackwener/OpenCLI](https://github.com/jackwener/OpenCLI)
+- [feder-cr/Jobs_Applier_AI_Agent](https://github.com/feder-cr/Jobs_Applier_AI_Agent)
+- [googleworkspace/cli](https://github.com/googleworkspace/cli)
+- [FujiwaraChoki/MoneyPrinterV2](https://github.com/FujiwaraChoki/MoneyPrinterV2)
+- [assafelovic/gpt-researcher](https://github.com/assafelovic/gpt-researcher)
+- [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop)
+- [citrolabs/ego-lite](https://github.com/citrolabs/ego-lite)
+- [hashicorp/vagrant](https://github.com/hashicorp/vagrant)
+- [enescingoz/awesome-n8n-templates](https://github.com/enescingoz/awesome-n8n-templates)
+- [arendst/Tasmota](https://github.com/arendst/Tasmota)
+- [semantic-release/semantic-release](https://github.com/semantic-release/semantic-release)
+- [coleam00/Archon](https://github.com/coleam00/Archon)
+- [Skyvern-AI/skyvern](https://github.com/Skyvern-AI/skyvern)
+- [ImranR98/Obtainium](https://github.com/ImranR98/Obtainium)
+- [appium/appium](https://github.com/appium/appium)
+- [Usagi-org/ai-goofish-monitor](https://github.com/Usagi-org/ai-goofish-monitor)
+- [AutomaApp/automa](https://github.com/AutomaApp/automa)
+- [Avaiga/taipy](https://github.com/Avaiga/taipy)
+- [getmaxun/maxun](https://github.com/getmaxun/maxun)
+- [InstaPy/InstaPy](https://github.com/InstaPy/InstaPy)
+- [lowlighter/metrics](https://github.com/lowlighter/metrics)
+- [triggerdotdev/trigger.dev](https://github.com/triggerdotdev/trigger.dev)
+- [Hammerspoon/hammerspoon](https://github.com/Hammerspoon/hammerspoon)
+- [microsoft/RD-Agent](https://github.com/microsoft/RD-Agent)
+- [ansible/awx](https://github.com/ansible/awx)
+- [yusufkaraaslan/Skill_Seekers](https://github.com/yusufkaraaslan/Skill_Seekers)
+- [waooAI/waoowaoo](https://github.com/waooAI/waoowaoo)
 
 </details>
 
@@ -1072,10 +1559,14 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 🟣 **MCP and agents** · Study example server implementations with [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers).
 
 <details>
-<summary>Browse 45 source repositories</summary>
+<summary>Browse 124 source repositories</summary>
 
+- [n8n-io/n8n](https://github.com/n8n-io/n8n)
 - [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers)
+- [open-webui/open-webui](https://github.com/open-webui/open-webui)
+- [activepieces/activepieces](https://github.com/activepieces/activepieces)
 - [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk)
+- [langgenius/dify](https://github.com/langgenius/dify)
 - [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk)
 - [modelcontextprotocol/inspector](https://github.com/modelcontextprotocol/inspector)
 - [modelcontextprotocol/registry](https://github.com/modelcontextprotocol/registry)
@@ -1092,8 +1583,10 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [anthropics/skills](https://github.com/anthropics/skills)
 - [agentskills/agentskills](https://github.com/agentskills/agentskills)
 - [openai/skills](https://github.com/openai/skills)
+- [browser-use/browser-use](https://github.com/browser-use/browser-use)
 - [obra/superpowers](https://github.com/obra/superpowers)
 - [vercel-labs/skills](https://github.com/vercel-labs/skills)
+- [deepset-ai/haystack](https://github.com/deepset-ai/haystack)
 - [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
 - [microsoft/skills](https://github.com/microsoft/skills)
 - [huggingface/skills](https://github.com/huggingface/skills)
@@ -1119,6 +1612,79 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [neon/ai](https://github.com/neon/ai)
 - [pgplex/pg-mcp-server](https://github.com/pgplex/pg-mcp-server)
 - [lastmile-ai/mcp-agent](https://github.com/lastmile-ai/mcp-agent)
+- [siyuan-note/siyuan](https://github.com/siyuan-note/siyuan)
+- [docker/mcp-servers](https://github.com/docker/mcp-servers)
+- [OpenBMB/AgentVerse](https://github.com/OpenBMB/AgentVerse)
+- [openai/swarm](https://github.com/openai/swarm)
+- [microsoft/TaskWeaver](https://github.com/microsoft/TaskWeaver)
+- [agno-agi/agno](https://github.com/agno-agi/agno)
+- [superagent-ai/superagent](https://github.com/superagent-ai/superagent)
+- [e2b-dev/E2B](https://github.com/e2b-dev/E2B)
+- [affaan-m/ECC](https://github.com/affaan-m/ECC)
+- [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)
+- [morluto/rea](https://github.com/morluto/rea)
+- [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach)
+- [farion1231/cc-switch](https://github.com/farion1231/cc-switch)
+- [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling)
+- [Snailclimb/JavaGuide](https://github.com/Snailclimb/JavaGuide)
+- [patchy631/ai-engineering-hub](https://github.com/patchy631/ai-engineering-hub)
+- [QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)
+- [ruvnet/RuView](https://github.com/ruvnet/RuView)
+- [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT)
+- [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills)
+- [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+- [koala73/worldmonitor](https://github.com/koala73/worldmonitor)
+- [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify)
+- [simstudioai/sim](https://github.com/simstudioai/sim)
+- [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute)
+- [labring/FastGPT](https://github.com/labring/FastGPT)
+- [lobehub/lobehub](https://github.com/lobehub/lobehub)
+- [ruvnet/ruflo](https://github.com/ruvnet/ruflo)
+- [xerj-org/xerj](https://github.com/xerj-org/xerj)
+- [netdata/netdata](https://github.com/netdata/netdata)
+- [paperclipai/paperclip](https://github.com/paperclipai/paperclip)
+- [jackwener/OpenCLI](https://github.com/jackwener/OpenCLI)
+- [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)
+- [NirDiamant/GenAI_Agents](https://github.com/NirDiamant/GenAI_Agents)
+- [aaif-goose/goose](https://github.com/aaif-goose/goose)
+- [HKUDS/nanobot](https://github.com/HKUDS/nanobot)
+- [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp)
+- [assafelovic/gpt-researcher](https://github.com/assafelovic/gpt-researcher)
+- [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official)
+- [liyupi/ai-guide](https://github.com/liyupi/ai-guide)
+- [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop)
+- [Kong/kong](https://github.com/Kong/kong)
+- [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai)
+- [gitroomhq/postiz-app](https://github.com/gitroomhq/postiz-app)
+- [wshobson/agents](https://github.com/wshobson/agents)
+- [rohitg00/ai-engineering-from-scratch](https://github.com/rohitg00/ai-engineering-from-scratch)
+- [mksglu/context-mode](https://github.com/mksglu/context-mode)
+- [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom)
+- [drawdb-io/drawdb](https://github.com/drawdb-io/drawdb)
+- [mindsdb/mindshub](https://github.com/mindsdb/mindshub)
+- [PDFMathTranslate/PDFMathTranslate](https://github.com/PDFMathTranslate/PDFMathTranslate)
+- [agentscope-ai/QwenPaw](https://github.com/agentscope-ai/QwenPaw)
+- [davila7/claude-code-templates](https://github.com/davila7/claude-code-templates)
+- [78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)
+- [qier222/YesPlayMusic](https://github.com/qier222/YesPlayMusic)
+- [sansan0/TrendRadar](https://github.com/sansan0/TrendRadar)
+- [alibaba/nacos](https://github.com/alibaba/nacos)
+- [bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book)
+- [t8y2/dbx](https://github.com/t8y2/dbx)
+- [MemPalace/mempalace](https://github.com/MemPalace/mempalace)
+- [atuinsh/atuin](https://github.com/atuinsh/atuin)
+- [every-app/open-seo](https://github.com/every-app/open-seo)
+- [mastra-ai/mastra](https://github.com/mastra-ai/mastra)
+- [yamadashy/repomix](https://github.com/yamadashy/repomix)
+- [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio)
+- [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector)
+- [mudler/LocalAI](https://github.com/mudler/LocalAI)
+- [alibaba/page-agent](https://github.com/alibaba/page-agent)
+- [yikart/AiToEarn](https://github.com/yikart/AiToEarn)
+- [jeecgboot/JeecgBoot](https://github.com/jeecgboot/JeecgBoot)
+- [PrefectHQ/fastmcp](https://github.com/PrefectHQ/fastmcp)
+- [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot)
+- [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta)
 
 </details>
 
@@ -1127,7 +1693,7 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 🟢 **Security and privacy** · Review secret detection tooling with [`gitleaks/gitleaks`](https://github.com/gitleaks/gitleaks).
 
 <details>
-<summary>Browse 45 source repositories</summary>
+<summary>Browse 91 source repositories</summary>
 
 - [aquasecurity/trivy](https://github.com/aquasecurity/trivy)
 - [anchore/grype](https://github.com/anchore/grype)
@@ -1168,12 +1734,58 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [age-encryption/age](https://github.com/age-encryption/age)
 - [wireguard/wireguard-tools](https://github.com/wireguard/wireguard-tools)
 - [tailscale/tailscale](https://github.com/tailscale/tailscale)
+- [searxng/searxng](https://github.com/searxng/searxng)
 - [caddyserver/caddy](https://github.com/caddyserver/caddy)
 - [traefik/traefik](https://github.com/traefik/traefik)
 - [nginx/nginx](https://github.com/nginx/nginx)
 - [prometheus/prometheus](https://github.com/prometheus/prometheus)
 - [grafana/grafana](https://github.com/grafana/grafana)
 - [grafana/loki](https://github.com/grafana/loki)
+- [open-telemetry/opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-collector)
+- [standardnotes/app](https://github.com/standardnotes/app)
+- [getsentry/sentry](https://github.com/getsentry/sentry)
+- [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted)
+- [Raphire/Win11Debloat](https://github.com/Raphire/Win11Debloat)
+- [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv)
+- [AdguardTeam/AdGuardHome](https://github.com/AdguardTeam/AdGuardHome)
+- [lissy93/web-check](https://github.com/lissy93/web-check)
+- [StevenBlack/hosts](https://github.com/StevenBlack/hosts)
+- [PurpleDoubleD/locally-uncensored](https://github.com/PurpleDoubleD/locally-uncensored)
+- [ente/ente](https://github.com/ente/ente)
+- [plausible/analytics](https://github.com/plausible/analytics)
+- [hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists)
+- [leon-ai/leon](https://github.com/leon-ai/leon)
+- [hwdsl2/setup-ipsec-vpn](https://github.com/hwdsl2/setup-ipsec-vpn)
+- [ungoogled-software/ungoogled-chromium](https://github.com/ungoogled-software/ungoogled-chromium)
+- [AprilNEA/OpenLogi](https://github.com/AprilNEA/OpenLogi)
+- [komi-store/komi-store](https://github.com/komi-store/komi-store)
+- [super-productivity/super-productivity](https://github.com/super-productivity/super-productivity)
+- [imputnet/helium](https://github.com/imputnet/helium)
+- [mikeroyal/Self-Hosting-Guide](https://github.com/mikeroyal/Self-Hosting-Guide)
+- [lissy93/personal-security-checklist](https://github.com/lissy93/personal-security-checklist)
+- [FreeTubeApp/FreeTube](https://github.com/FreeTubeApp/FreeTube)
+- [drduh/macOS-Security-and-Privacy-Guide](https://github.com/drduh/macOS-Security-and-Privacy-Guide)
+- [Atlas-OS/Atlas](https://github.com/Atlas-OS/Atlas)
+- [matomo-org/matomo](https://github.com/matomo-org/matomo)
+- [allinurl/goaccess](https://github.com/allinurl/goaccess)
+- [0x192/universal-android-debloater](https://github.com/0x192/universal-android-debloater)
+- [ImranR98/Obtainium](https://github.com/ImranR98/Obtainium)
+- [pluja/awesome-privacy](https://github.com/pluja/awesome-privacy)
+- [simplex-chat/simplex-chat](https://github.com/simplex-chat/simplex-chat)
+- [hellzerg/optimizer](https://github.com/hellzerg/optimizer)
+- [MODSetter/SurfSense](https://github.com/MODSetter/SurfSense)
+- [alam00000/bentopdf](https://github.com/alam00000/bentopdf)
+- [cryptomator/cryptomator](https://github.com/cryptomator/cryptomator)
+- [gotify/server](https://github.com/gotify/server)
+- [organicmaps/organicmaps](https://github.com/organicmaps/organicmaps)
+- [angristan/openvpn-install](https://github.com/angristan/openvpn-install)
+- [memstechtips/Winhance](https://github.com/memstechtips/Winhance)
+- [alphacep/vosk-api](https://github.com/alphacep/vosk-api)
+- [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN)
+- [streetwriters/notesnook](https://github.com/streetwriters/notesnook)
+- [safing/portmaster](https://github.com/safing/portmaster)
+- [itsfatduck/optimizerDuck](https://github.com/itsfatduck/optimizerDuck)
+- [zoicware/RemoveWindowsAI](https://github.com/zoicware/RemoveWindowsAI)
 
 </details>
 
@@ -1182,7 +1794,7 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 🔵 **Local AI for beginners** · Explore a browser interface for local models with [`open-webui/open-webui`](https://github.com/open-webui/open-webui).
 
 <details>
-<summary>Browse 46 source repositories</summary>
+<summary>Browse 89 source repositories</summary>
 
 - [open-webui/open-webui](https://github.com/open-webui/open-webui)
 - [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm)
@@ -1230,6 +1842,49 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [nexusflow/NexusRaven-V2](https://github.com/nexusflow/NexusRaven-V2)
 - [pytorch/tutorials](https://github.com/pytorch/tutorials)
 - [NVIDIA/cuda-samples](https://github.com/NVIDIA/cuda-samples)
+- [ollama/ollama-js](https://github.com/ollama/ollama-js)
+- [huggingface/chat-ui](https://github.com/huggingface/chat-ui)
+- [mozilla-ai/llamafile](https://github.com/mozilla-ai/llamafile)
+- [MakazhanAlpamys/Soup](https://github.com/MakazhanAlpamys/Soup)
+- [LearningCircuit/local-deep-research](https://github.com/LearningCircuit/local-deep-research)
+- [open-multi-agent/open-multi-agent](https://github.com/open-multi-agent/open-multi-agent)
+- [simplexai-labs/linger](https://github.com/simplexai-labs/linger)
+- [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed)
+- [PurpleDoubleD/locally-uncensored](https://github.com/PurpleDoubleD/locally-uncensored)
+- [AienTech/dossier](https://github.com/AienTech/dossier)
+- [vinta/pangu.js](https://github.com/vinta/pangu.js)
+- [raullenchai/Rapid-MLX](https://github.com/raullenchai/Rapid-MLX)
+- [langroid/langroid](https://github.com/langroid/langroid)
+- [mw00/project-maya](https://github.com/mw00/project-maya)
+- [deta/surf](https://github.com/deta/surf)
+- [HKUDS/nanobot](https://github.com/HKUDS/nanobot)
+- [nicedreamzapp/claude-code-local](https://github.com/nicedreamzapp/claude-code-local)
+- [AtomicBot-ai/atomic-agent](https://github.com/AtomicBot-ai/atomic-agent)
+- [iamajmeena/neonclipping](https://github.com/iamajmeena/neonclipping)
+- [rafska/awesome-local-llm](https://github.com/rafska/awesome-local-llm)
+- [opensetlabs/openset-llm](https://github.com/opensetlabs/openset-llm)
+- [youssofal/MTPLX](https://github.com/youssofal/MTPLX)
+- [AtomicBot-ai/Atomic-Chat](https://github.com/AtomicBot-ai/Atomic-Chat)
+- [Pinvou/pinvou-agent](https://github.com/Pinvou/pinvou-agent)
+- [ddalcu/mlx-serve](https://github.com/ddalcu/mlx-serve)
+- [dograh-hq/dograh](https://github.com/dograh-hq/dograh)
+- [syv-ai/HyperQwen](https://github.com/syv-ai/HyperQwen)
+- [itayinbarr/little-coder](https://github.com/itayinbarr/little-coder)
+- [simplexai-labs/PolyStrata](https://github.com/simplexai-labs/PolyStrata)
+- [AntigmaLabs/ante](https://github.com/AntigmaLabs/ante)
+- [inferstep/ATLAS](https://github.com/inferstep/ATLAS)
+- [MODSetter/SurfSense](https://github.com/MODSetter/SurfSense)
+- [turboderp-org/exllamav3](https://github.com/turboderp-org/exllamav3)
+- [ggml-org/Llama-macOS](https://github.com/ggml-org/Llama-macOS)
+- [axoviq-ai/synthadoc](https://github.com/axoviq-ai/synthadoc)
+- [webbrain-one/webbrain](https://github.com/webbrain-one/webbrain)
+- [Roy3838/Observer](https://github.com/Roy3838/Observer)
+- [razzant/ouroboros](https://github.com/razzant/ouroboros)
+- [nobodywho-ooo/nobodywho](https://github.com/nobodywho-ooo/nobodywho)
+- [siddsachar/row-bot](https://github.com/siddsachar/row-bot)
+- [peonist-ai/halogen-flash-server](https://github.com/peonist-ai/halogen-flash-server)
+- [autonomous-ai/Personal-AI-Computer](https://github.com/autonomous-ai/Personal-AI-Computer)
+- [najmuzzaman-mohammad/gawkbot](https://github.com/najmuzzaman-mohammad/gawkbot)
 
 </details>
 
@@ -1238,7 +1893,7 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 🟠 **Game development** · Explore a game engine with [`godotengine/godot`](https://github.com/godotengine/godot).
 
 <details>
-<summary>Browse 47 source repositories</summary>
+<summary>Browse 85 source repositories</summary>
 
 - [godotengine/godot](https://github.com/godotengine/godot)
 - [bevyengine/bevy](https://github.com/bevyengine/bevy)
@@ -1287,6 +1942,44 @@ Discovery queries 11 GitHub topics, filters forks and archives, and sorts candid
 - [NVlabs/nvdiffrec](https://github.com/NVlabs/nvdiffrec)
 - [NVlabs/instant-ngp](https://github.com/NVlabs/instant-ngp)
 - [autodesk/arnold-usd](https://github.com/autodesk/arnold-usd)
+- [PixarAnimationStudios/OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD)
+- [ocornut/imgui](https://github.com/ocornut/imgui)
+- [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios)
+- [raysan5/raylib](https://github.com/raysan5/raylib)
+- [emilk/egui](https://github.com/emilk/egui)
+- [4ian/GDevelop](https://github.com/4ian/GDevelop)
+- [libgdx/libgdx](https://github.com/libgdx/libgdx)
+- [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB)
+- [lettier/3d-game-shaders-for-beginners](https://github.com/lettier/3d-game-shaders-for-beginners)
+- [kitao/pyxel](https://github.com/kitao/pyxel)
+- [ellisonleao/magictools](https://github.com/ellisonleao/magictools)
+- [aframevr/aframe](https://github.com/aframevr/aframe)
+- [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp)
+- [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills)
+- [MonoGame/MonoGame](https://github.com/MonoGame/MonoGame)
+- [SFTtech/openage](https://github.com/SFTtech/openage)
+- [hajimehoshi/ebiten](https://github.com/hajimehoshi/ebiten)
+- [assimp/assimp](https://github.com/assimp/assimp)
+- [skypjack/entt](https://github.com/skypjack/entt)
+- [jrouwe/JoltPhysics](https://github.com/jrouwe/JoltPhysics)
+- [mapeditor/tiled](https://github.com/mapeditor/tiled)
+- [WhiteTowerAI/ohmygame](https://github.com/WhiteTowerAI/ohmygame)
+- [Orama-Interactive/Pixelorama](https://github.com/Orama-Interactive/Pixelorama)
+- [Calinou/awesome-godot](https://github.com/Calinou/awesome-godot)
+- [flame-engine/flame](https://github.com/flame-engine/flame)
+- [ValveSoftware/GameNetworkingSockets](https://github.com/ValveSoftware/GameNetworkingSockets)
+- [QianMo/Game-Programmer-Study-Notes](https://github.com/QianMo/Game-Programmer-Study-Notes)
+- [o3de/o3de](https://github.com/o3de/o3de)
+- [FyroxEngine/Fyrox](https://github.com/FyroxEngine/Fyrox)
+- [love2d/love](https://github.com/love2d/love)
+- [jynew/jynew](https://github.com/jynew/jynew)
+- [SanderMertens/flecs](https://github.com/SanderMertens/flecs)
+- [0xFA11/MultiplayerNetworkingResources](https://github.com/0xFA11/MultiplayerNetworkingResources)
+- [recastnavigation/recastnavigation](https://github.com/recastnavigation/recastnavigation)
+- [PixiEditor/PixiEditor](https://github.com/PixiEditor/PixiEditor)
+- [arjun988/blender-skills](https://github.com/arjun988/blender-skills)
+- [agmmnn/awesome-blender](https://github.com/agmmnn/awesome-blender)
+- [stride3d/stride](https://github.com/stride3d/stride)
 
 </details>
 

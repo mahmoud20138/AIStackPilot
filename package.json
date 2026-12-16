@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "description": "Approval-gated, hardware-aware AI workstation installer and Agent Skill",
   "bin": {"aistackpilot": "bin/aistackpilot.cjs"},
-  "files": ["bin/aistackpilot.cjs", "scripts/*.py", "catalog/*.json", "catalog/seeds.txt", "SKILL.md", "README.md", "docs/", "launch.ps1", "launch.sh"],
+  "files": ["bin/aistackpilot.cjs", "scripts/*.py", "catalog/*.json", "catalog/seeds.txt", "catalog/discovered.txt", "SKILL.md", "README.md", "docs/", "launch.ps1", "launch.sh"],
   "engines": {"node": ">=18"},
   "scripts": {"test": "node --test tests/npm.test.cjs", "check:package": "node tests/check-package.cjs"},
   "repository": {"type": "git", "url": "git+https://github.com/mahmoud20138/AIStackPilot.git"},

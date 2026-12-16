@@ -16,7 +16,8 @@
     "id": "qdrant/qdrant",
     "url": "https://github.com/qdrant/qdrant",
     "categories": [
-      "rag-knowledge"
+      "rag-knowledge",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -81,7 +82,8 @@
     "id": "n8n-io/n8n",
     "url": "https://github.com/n8n-io/n8n",
     "categories": [
-      "automation-business"
+      "automation-business",
+      "mcp-agents"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -120,7 +122,10 @@
     "id": "open-webui/open-webui",
     "url": "https://github.com/open-webui/open-webui",
     "categories": [
-      "local-ai-beginners"
+      "local-ai-beginners",
+      "ai-engineering",
+      "rag-knowledge",
+      "mcp-agents"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -224,7 +229,8 @@
     "id": "activepieces/activepieces",
     "url": "https://github.com/activepieces/activepieces",
     "categories": [
-      "automation-business"
+      "automation-business",
+      "mcp-agents"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -263,7 +269,9 @@
     "id": "Mintplex-Labs/anything-llm",
     "url": "https://github.com/Mintplex-Labs/anything-llm",
     "categories": [
-      "local-ai-beginners"
+      "local-ai-beginners",
+      "ai-engineering",
+      "rag-knowledge"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -302,7 +310,8 @@
     "id": "milvus-io/milvus",
     "url": "https://github.com/milvus-io/milvus",
     "categories": [
-      "rag-knowledge"
+      "rag-knowledge",
+      "ai-engineering"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -367,7 +376,9 @@
     "id": "langgenius/dify",
     "url": "https://github.com/langgenius/dify",
     "categories": [
-      "automation-business"
+      "automation-business",
+      "ai-engineering",
+      "mcp-agents"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -419,7 +430,8 @@
     "id": "unity-technologies/ml-agents",
     "url": "https://github.com/unity-technologies/ml-agents",
     "categories": [
-      "game-development"
+      "game-development",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -536,7 +548,8 @@
     "id": "gitleaks/gitleaks",
     "url": "https://github.com/gitleaks/gitleaks",
     "categories": [
-      "security-privacy"
+      "security-privacy",
+      "ai-engineering"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -575,7 +588,8 @@
     "id": "huggingface/transformers",
     "url": "https://github.com/huggingface/transformers",
     "categories": [
-      "ai-engineering"
+      "ai-engineering",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -1083,7 +1097,8 @@
     "id": "apache/airflow",
     "url": "https://github.com/apache/airflow",
     "categories": [
-      "automation-business"
+      "automation-business",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -1096,7 +1111,8 @@
     "id": "upstash/context7",
     "url": "https://github.com/upstash/context7",
     "categories": [
-      "mcp-agents"
+      "mcp-agents",
+      "ai-engineering"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -1148,7 +1164,8 @@
     "id": "pytorch/pytorch",
     "url": "https://github.com/pytorch/pytorch",
     "categories": [
-      "ai-engineering"
+      "ai-engineering",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -1265,7 +1282,8 @@
     "id": "SillyTavern/SillyTavern",
     "url": "https://github.com/SillyTavern/SillyTavern",
     "categories": [
-      "local-ai-beginners"
+      "local-ai-beginners",
+      "ai-engineering"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -1291,7 +1309,8 @@
     "id": "tensorflow/tensorflow",
     "url": "https://github.com/tensorflow/tensorflow",
     "categories": [
-      "ai-engineering"
+      "ai-engineering",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -1434,7 +1453,8 @@
     "id": "keras-team/keras",
     "url": "https://github.com/keras-team/keras",
     "categories": [
-      "ai-engineering"
+      "ai-engineering",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -1577,7 +1597,8 @@
     "id": "langchain-ai/langchain",
     "url": "https://github.com/langchain-ai/langchain",
     "categories": [
-      "ai-engineering"
+      "ai-engineering",
+      "rag-knowledge"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -1720,7 +1741,8 @@
     "id": "langchain-ai/langgraph",
     "url": "https://github.com/langchain-ai/langgraph",
     "categories": [
-      "ai-engineering"
+      "ai-engineering",
+      "rag-knowledge"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -1863,7 +1885,8 @@
     "id": "run-llama/llama_index",
     "url": "https://github.com/run-llama/llama_index",
     "categories": [
-      "ai-engineering"
+      "ai-engineering",
+      "rag-knowledge"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -2305,7 +2328,8 @@
     "id": "microsoft/graphrag",
     "url": "https://github.com/microsoft/graphrag",
     "categories": [
-      "rag-knowledge"
+      "rag-knowledge",
+      "ai-engineering"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -2448,7 +2472,8 @@
     "id": "HKUDS/LightRAG",
     "url": "https://github.com/HKUDS/LightRAG",
     "categories": [
-      "rag-knowledge"
+      "rag-knowledge",
+      "ai-engineering"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -2656,7 +2681,9 @@
     "id": "browser-use/browser-use",
     "url": "https://github.com/browser-use/browser-use",
     "categories": [
-      "automation-business"
+      "automation-business",
+      "ai-engineering",
+      "mcp-agents"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -2877,7 +2904,8 @@
     "id": "deepset-ai/haystack",
     "url": "https://github.com/deepset-ai/haystack",
     "categories": [
-      "rag-knowledge"
+      "rag-knowledge",
+      "mcp-agents"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -3228,7 +3256,9 @@
     "id": "ScrapeGraphAI/Scrapegraph-ai",
     "url": "https://github.com/ScrapeGraphAI/Scrapegraph-ai",
     "categories": [
-      "automation-business"
+      "automation-business",
+      "ai-engineering",
+      "rag-knowledge"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -3306,7 +3336,8 @@
     "id": "mem0ai/mem0",
     "url": "https://github.com/mem0ai/mem0",
     "categories": [
-      "rag-knowledge"
+      "rag-knowledge",
+      "ai-engineering"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -3384,7 +3415,8 @@
     "id": "ComposioHQ/composio",
     "url": "https://github.com/ComposioHQ/composio",
     "categories": [
-      "mcp-agents"
+      "mcp-agents",
+      "ai-engineering"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -3839,7 +3871,8 @@
     "id": "microsoft/ML-For-Beginners",
     "url": "https://github.com/microsoft/ML-For-Beginners",
     "categories": [
-      "local-ai-beginners"
+      "local-ai-beginners",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -4008,7 +4041,9 @@
     "id": "unslothai/unsloth",
     "url": "https://github.com/unslothai/unsloth",
     "categories": [
-      "ai-engineering"
+      "ai-engineering",
+      "art-design",
+      "content-creation"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -4125,7 +4160,8 @@
     "id": "dair-ai/Prompt-Engineering-Guide",
     "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
     "categories": [
-      "local-ai-beginners"
+      "local-ai-beginners",
+      "rag-knowledge"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -4294,7 +4330,8 @@
     "id": "Lightning-AI/pytorch-lightning",
     "url": "https://github.com/Lightning-AI/pytorch-lightning",
     "categories": [
-      "ai-engineering"
+      "ai-engineering",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -4437,7 +4474,8 @@
     "id": "deepspeedai/DeepSpeed",
     "url": "https://github.com/deepspeedai/DeepSpeed",
     "categories": [
-      "ai-engineering"
+      "ai-engineering",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -5010,7 +5048,8 @@
     "id": "onnx/onnx",
     "url": "https://github.com/onnx/onnx",
     "categories": [
-      "ai-engineering"
+      "ai-engineering",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -5023,7 +5062,8 @@
     "id": "Tesseract-OCR/tesseract",
     "url": "https://github.com/Tesseract-OCR/tesseract",
     "categories": [
-      "rag-knowledge"
+      "rag-knowledge",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -5127,7 +5167,8 @@
     "id": "fastai/fastai",
     "url": "https://github.com/fastai/fastai",
     "categories": [
-      "local-ai-beginners"
+      "local-ai-beginners",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -5270,7 +5311,8 @@
     "id": "fastai/fastbook",
     "url": "https://github.com/fastai/fastbook",
     "categories": [
-      "local-ai-beginners"
+      "local-ai-beginners",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -5297,7 +5339,8 @@
     "url": "https://github.com/ray-project/ray",
     "categories": [
       "ai-engineering",
-      "game-development"
+      "game-development",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -5414,7 +5457,9 @@
     "id": "rasbt/LLMs-from-scratch",
     "url": "https://github.com/rasbt/LLMs-from-scratch",
     "categories": [
-      "local-ai-beginners"
+      "local-ai-beginners",
+      "ai-engineering",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -5427,7 +5472,8 @@
     "id": "ashawkey/stable-dreamfusion",
     "url": "https://github.com/ashawkey/stable-dreamfusion",
     "categories": [
-      "game-development"
+      "game-development",
+      "art-design"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -5557,7 +5603,8 @@
     "id": "d2l-ai/d2l-en",
     "url": "https://github.com/d2l-ai/d2l-en",
     "categories": [
-      "local-ai-beginners"
+      "local-ai-beginners",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -5596,7 +5643,8 @@
     "id": "searxng/searxng",
     "url": "https://github.com/searxng/searxng",
     "categories": [
-      "rag-knowledge"
+      "rag-knowledge",
+      "security-privacy"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -5700,7 +5748,9 @@
     "id": "mlabonne/llm-course",
     "url": "https://github.com/mlabonne/llm-course",
     "categories": [
-      "local-ai-beginners"
+      "local-ai-beginners",
+      "ai-engineering",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -5804,7 +5854,9 @@
     "id": "paperless-ngx/paperless-ngx",
     "url": "https://github.com/paperless-ngx/paperless-ngx",
     "categories": [
-      "automation-business"
+      "automation-business",
+      "ai-engineering",
+      "research-data"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -6155,7 +6207,8 @@
     "id": "promptfoo/promptfoo",
     "url": "https://github.com/promptfoo/promptfoo",
     "categories": [
-      "ai-engineering"
+      "ai-engineering",
+      "rag-knowledge"
     ],
     "kind": "repository",
     "verification": "unverified_seed",
@@ -6501,5 +6554,6574 @@
     "license": null,
     "mode": "source-only",
     "curated_order": 500
+  },
+  {
+    "id": "stanfordnlp/dspy",
+    "url": "https://github.com/stanfordnlp/dspy",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 501
+  },
+  {
+    "id": "instructlab/instructlab",
+    "url": "https://github.com/instructlab/instructlab",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 502
+  },
+  {
+    "id": "helm/helm",
+    "url": "https://github.com/helm/helm",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 503
+  },
+  {
+    "id": "open-mmlab/mmpose",
+    "url": "https://github.com/open-mmlab/mmpose",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 504
+  },
+  {
+    "id": "manimcommunity/manim",
+    "url": "https://github.com/manimcommunity/manim",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 505
+  },
+  {
+    "id": "open-mmlab/mmcv",
+    "url": "https://github.com/open-mmlab/mmcv",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 506
+  },
+  {
+    "id": "siyuan-note/siyuan",
+    "url": "https://github.com/siyuan-note/siyuan",
+    "categories": [
+      "automation-business",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 507
+  },
+  {
+    "id": "docker/mcp-servers",
+    "url": "https://github.com/docker/mcp-servers",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 508
+  },
+  {
+    "id": "open-telemetry/opentelemetry-collector",
+    "url": "https://github.com/open-telemetry/opentelemetry-collector",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 509
+  },
+  {
+    "id": "ollama/ollama-js",
+    "url": "https://github.com/ollama/ollama-js",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 510
+  },
+  {
+    "id": "PixarAnimationStudios/OpenUSD",
+    "url": "https://github.com/PixarAnimationStudios/OpenUSD",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 511
+  },
+  {
+    "id": "microsoft/semantic-kernel",
+    "url": "https://github.com/microsoft/semantic-kernel",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 512
+  },
+  {
+    "id": "spotify/annoy",
+    "url": "https://github.com/spotify/annoy",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 513
+  },
+  {
+    "id": "fastapi/fastapi",
+    "url": "https://github.com/fastapi/fastapi",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 514
+  },
+  {
+    "id": "open-mmlab/mmdetection",
+    "url": "https://github.com/open-mmlab/mmdetection",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 515
+  },
+  {
+    "id": "3b1b/manim",
+    "url": "https://github.com/3b1b/manim",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 516
+  },
+  {
+    "id": "huggingface/evaluate",
+    "url": "https://github.com/huggingface/evaluate",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 517
+  },
+  {
+    "id": "standardnotes/app",
+    "url": "https://github.com/standardnotes/app",
+    "categories": [
+      "automation-business",
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 518
+  },
+  {
+    "id": "OpenBMB/AgentVerse",
+    "url": "https://github.com/OpenBMB/AgentVerse",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 519
+  },
+  {
+    "id": "getsentry/sentry",
+    "url": "https://github.com/getsentry/sentry",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 520
+  },
+  {
+    "id": "huggingface/chat-ui",
+    "url": "https://github.com/huggingface/chat-ui",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 521
+  },
+  {
+    "id": "google/adk-python",
+    "url": "https://github.com/google/adk-python",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 522
+  },
+  {
+    "id": "redis/redis",
+    "url": "https://github.com/redis/redis",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 523
+  },
+  {
+    "id": "encode/uvicorn",
+    "url": "https://github.com/encode/uvicorn",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 524
+  },
+  {
+    "id": "open-mmlab/mmsegmentation",
+    "url": "https://github.com/open-mmlab/mmsegmentation",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 525
+  },
+  {
+    "id": "remotion-dev/remotion",
+    "url": "https://github.com/remotion-dev/remotion",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 526
+  },
+  {
+    "id": "eleutherai/lm-evaluation-harness",
+    "url": "https://github.com/eleutherai/lm-evaluation-harness",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 527
+  },
+  {
+    "id": "joplin/joplin",
+    "url": "https://github.com/joplin/joplin",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 528
+  },
+  {
+    "id": "openai/swarm",
+    "url": "https://github.com/openai/swarm",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 529
+  },
+  {
+    "id": "googleapis/python-genai",
+    "url": "https://github.com/googleapis/python-genai",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 530
+  },
+  {
+    "id": "apache/age",
+    "url": "https://github.com/apache/age",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 531
+  },
+  {
+    "id": "pydantic/pydantic",
+    "url": "https://github.com/pydantic/pydantic",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 532
+  },
+  {
+    "id": "ultralytics/ultralytics",
+    "url": "https://github.com/ultralytics/ultralytics",
+    "categories": [
+      "art-design",
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 533
+  },
+  {
+    "id": "video-dev/hls.js",
+    "url": "https://github.com/video-dev/hls.js",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 534
+  },
+  {
+    "id": "openai/evals",
+    "url": "https://github.com/openai/evals",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 535
+  },
+  {
+    "id": "nocodb/nocodb",
+    "url": "https://github.com/nocodb/nocodb",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 536
+  },
+  {
+    "id": "microsoft/TaskWeaver",
+    "url": "https://github.com/microsoft/TaskWeaver",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 537
+  },
+  {
+    "id": "openai/tiktoken",
+    "url": "https://github.com/openai/tiktoken",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 538
+  },
+  {
+    "id": "pallets/flask",
+    "url": "https://github.com/pallets/flask",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 539
+  },
+  {
+    "id": "roboflow/supervision",
+    "url": "https://github.com/roboflow/supervision",
+    "categories": [
+      "art-design",
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 540
+  },
+  {
+    "id": "allenai/allennlp",
+    "url": "https://github.com/allenai/allennlp",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 541
+  },
+  {
+    "id": "baserow/baserow",
+    "url": "https://github.com/baserow/baserow",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 542
+  },
+  {
+    "id": "agno-agi/agno",
+    "url": "https://github.com/agno-agi/agno",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 543
+  },
+  {
+    "id": "huggingface/tokenizers",
+    "url": "https://github.com/huggingface/tokenizers",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 544
+  },
+  {
+    "id": "django/django",
+    "url": "https://github.com/django/django",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 545
+  },
+  {
+    "id": "explosion/spaCy",
+    "url": "https://github.com/explosion/spaCy",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 546
+  },
+  {
+    "id": "supabase/supabase",
+    "url": "https://github.com/supabase/supabase",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 547
+  },
+  {
+    "id": "superagent-ai/superagent",
+    "url": "https://github.com/superagent-ai/superagent",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 548
+  },
+  {
+    "id": "sentence-transformers/sentence-transformers",
+    "url": "https://github.com/sentence-transformers/sentence-transformers",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 549
+  },
+  {
+    "id": "tiangolo/full-stack-fastapi-template",
+    "url": "https://github.com/tiangolo/full-stack-fastapi-template",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 550
+  },
+  {
+    "id": "nltk/nltk",
+    "url": "https://github.com/nltk/nltk",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 551
+  },
+  {
+    "id": "appwrite/appwrite",
+    "url": "https://github.com/appwrite/appwrite",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 552
+  },
+  {
+    "id": "e2b-dev/E2B",
+    "url": "https://github.com/e2b-dev/E2B",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 553
+  },
+  {
+    "id": "FlagOpen/FlagEmbedding",
+    "url": "https://github.com/FlagOpen/FlagEmbedding",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 554
+  },
+  {
+    "id": "nodejs/node",
+    "url": "https://github.com/nodejs/node",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 555
+  },
+  {
+    "id": "stanfordnlp/stanza",
+    "url": "https://github.com/stanfordnlp/stanza",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 556
+  },
+  {
+    "id": "pocketbase/pocketbase",
+    "url": "https://github.com/pocketbase/pocketbase",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 557
+  },
+  {
+    "id": "AnswerDotAI/ModernBERT",
+    "url": "https://github.com/AnswerDotAI/ModernBERT",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 558
+  },
+  {
+    "id": "pnpm/pnpm",
+    "url": "https://github.com/pnpm/pnpm",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 559
+  },
+  {
+    "id": "facebookresearch/fastText",
+    "url": "https://github.com/facebookresearch/fastText",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 560
+  },
+  {
+    "id": "appsmithorg/appsmith",
+    "url": "https://github.com/appsmithorg/appsmith",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 561
+  },
+  {
+    "id": "k2-fsa/sherpa-onnx",
+    "url": "https://github.com/k2-fsa/sherpa-onnx",
+    "categories": [
+      "ai-engineering",
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 562
+  },
+  {
+    "id": "denoland/deno",
+    "url": "https://github.com/denoland/deno",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 563
+  },
+  {
+    "id": "gensim/gensim",
+    "url": "https://github.com/gensim/gensim",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 564
+  },
+  {
+    "id": "ToolJet/ToolJet",
+    "url": "https://github.com/ToolJet/ToolJet",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 565
+  },
+  {
+    "id": "huggingface/smolagents",
+    "url": "https://github.com/huggingface/smolagents",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 566
+  },
+  {
+    "id": "oven-sh/bun",
+    "url": "https://github.com/oven-sh/bun",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 567
+  },
+  {
+    "id": "CLTK/cltk",
+    "url": "https://github.com/CLTK/cltk",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 568
+  },
+  {
+    "id": "budibase/budibase",
+    "url": "https://github.com/budibase/budibase",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 569
+  },
+  {
+    "id": "lm-sys/FastChat",
+    "url": "https://github.com/lm-sys/FastChat",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 570
+  },
+  {
+    "id": "vitejs/vite",
+    "url": "https://github.com/vitejs/vite",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 571
+  },
+  {
+    "id": "CAMeL-Lab/camel_tools",
+    "url": "https://github.com/CAMeL-Lab/camel_tools",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 572
+  },
+  {
+    "id": "frappe/erpnext",
+    "url": "https://github.com/frappe/erpnext",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 573
+  },
+  {
+    "id": "internlm/lmdeploy",
+    "url": "https://github.com/internlm/lmdeploy",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 574
+  },
+  {
+    "id": "vercel/next.js",
+    "url": "https://github.com/vercel/next.js",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 575
+  },
+  {
+    "id": "aub-mind/arabert",
+    "url": "https://github.com/aub-mind/arabert",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 576
+  },
+  {
+    "id": "odoo/odoo",
+    "url": "https://github.com/odoo/odoo",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 577
+  },
+  {
+    "id": "InternLM/InternLM",
+    "url": "https://github.com/InternLM/InternLM",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 578
+  },
+  {
+    "id": "facebook/react",
+    "url": "https://github.com/facebook/react",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 579
+  },
+  {
+    "id": "langdetect/langdetect",
+    "url": "https://github.com/langdetect/langdetect",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 580
+  },
+  {
+    "id": "huggingface/candle",
+    "url": "https://github.com/huggingface/candle",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 581
+  },
+  {
+    "id": "sveltejs/svelte",
+    "url": "https://github.com/sveltejs/svelte",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 582
+  },
+  {
+    "id": "turboderp/exllamav2",
+    "url": "https://github.com/turboderp/exllamav2",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 583
+  },
+  {
+    "id": "vuejs/core",
+    "url": "https://github.com/vuejs/core",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 584
+  },
+  {
+    "id": "mlc-ai/mlc-llm",
+    "url": "https://github.com/mlc-ai/mlc-llm",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 585
+  },
+  {
+    "id": "microsoft/playwright",
+    "url": "https://github.com/microsoft/playwright",
+    "categories": [
+      "software-engineering",
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 586
+  },
+  {
+    "id": "intel/neural-compressor",
+    "url": "https://github.com/intel/neural-compressor",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 587
+  },
+  {
+    "id": "puppeteer/puppeteer",
+    "url": "https://github.com/puppeteer/puppeteer",
+    "categories": [
+      "software-engineering",
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 588
+  },
+  {
+    "id": "microsoft/Olive",
+    "url": "https://github.com/microsoft/Olive",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 589
+  },
+  {
+    "id": "vitest-dev/vitest",
+    "url": "https://github.com/vitest-dev/vitest",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 590
+  },
+  {
+    "id": "jestjs/jest",
+    "url": "https://github.com/jestjs/jest",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 591
+  },
+  {
+    "id": "SeleniumHQ/selenium",
+    "url": "https://github.com/SeleniumHQ/selenium",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 592
+  },
+  {
+    "id": "locustio/locust",
+    "url": "https://github.com/locustio/locust",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 593
+  },
+  {
+    "id": "grafana/k6",
+    "url": "https://github.com/grafana/k6",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 594
+  },
+  {
+    "id": "affaan-m/ECC",
+    "url": "https://github.com/affaan-m/ECC",
+    "categories": [
+      "ai-engineering",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 595
+  },
+  {
+    "id": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 596
+  },
+  {
+    "id": "sickn33/agentic-awesome-skills",
+    "url": "https://github.com/sickn33/agentic-awesome-skills",
+    "categories": [
+      "software-engineering",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 597
+  },
+  {
+    "id": "OpenMontageInc/OpenMontage",
+    "url": "https://github.com/OpenMontageInc/OpenMontage",
+    "categories": [
+      "art-design",
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 598
+  },
+  {
+    "id": "debpalash/VoiceStudio",
+    "url": "https://github.com/debpalash/VoiceStudio",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 599
+  },
+  {
+    "id": "Developer-Y/cs-video-courses",
+    "url": "https://github.com/Developer-Y/cs-video-courses",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 600
+  },
+  {
+    "id": "stablyai/orca",
+    "url": "https://github.com/stablyai/orca",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 601
+  },
+  {
+    "id": "morluto/rea",
+    "url": "https://github.com/morluto/rea",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 602
+  },
+  {
+    "id": "awesome-selfhosted/awesome-selfhosted",
+    "url": "https://github.com/awesome-selfhosted/awesome-selfhosted",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 603
+  },
+  {
+    "id": "mozilla-ai/llamafile",
+    "url": "https://github.com/mozilla-ai/llamafile",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 604
+  },
+  {
+    "id": "ocornut/imgui",
+    "url": "https://github.com/ocornut/imgui",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 605
+  },
+  {
+    "id": "NousResearch/hermes-agent",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 606
+  },
+  {
+    "id": "thedotmack/claude-mem",
+    "url": "https://github.com/thedotmack/claude-mem",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 607
+  },
+  {
+    "id": "medusajs/medusa",
+    "url": "https://github.com/medusajs/medusa",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 608
+  },
+  {
+    "id": "camenduru/stable-diffusion-webui-colab",
+    "url": "https://github.com/camenduru/stable-diffusion-webui-colab",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 609
+  },
+  {
+    "id": "bilibili/GPT-SoVITS",
+    "url": "https://github.com/bilibili/GPT-SoVITS",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 610
+  },
+  {
+    "id": "d2l-ai/d2l-zh",
+    "url": "https://github.com/d2l-ai/d2l-zh",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 611
+  },
+  {
+    "id": "Panniantong/Agent-Reach",
+    "url": "https://github.com/Panniantong/Agent-Reach",
+    "categories": [
+      "automation-business",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 612
+  },
+  {
+    "id": "farion1231/cc-switch",
+    "url": "https://github.com/farion1231/cc-switch",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 613
+  },
+  {
+    "id": "Raphire/Win11Debloat",
+    "url": "https://github.com/Raphire/Win11Debloat",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 614
+  },
+  {
+    "id": "MakazhanAlpamys/Soup",
+    "url": "https://github.com/MakazhanAlpamys/Soup",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 615
+  },
+  {
+    "id": "Donchitos/Claude-Code-Game-Studios",
+    "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 616
+  },
+  {
+    "id": "firecrawl/firecrawl",
+    "url": "https://github.com/firecrawl/firecrawl",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 617
+  },
+  {
+    "id": "HKUDS/DeepTutor",
+    "url": "https://github.com/HKUDS/DeepTutor",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 618
+  },
+  {
+    "id": "oraios/serena",
+    "url": "https://github.com/oraios/serena",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 619
+  },
+  {
+    "id": "openvinotoolkit/openvino",
+    "url": "https://github.com/openvinotoolkit/openvino",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 620
+  },
+  {
+    "id": "OpenBMB/VoxCPM",
+    "url": "https://github.com/OpenBMB/VoxCPM",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 621
+  },
+  {
+    "id": "binhnguyennus/awesome-scalability",
+    "url": "https://github.com/binhnguyennus/awesome-scalability",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 622
+  },
+  {
+    "id": "D4Vinci/Scrapling",
+    "url": "https://github.com/D4Vinci/Scrapling",
+    "categories": [
+      "automation-business",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 623
+  },
+  {
+    "id": "Snailclimb/JavaGuide",
+    "url": "https://github.com/Snailclimb/JavaGuide",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 624
+  },
+  {
+    "id": "Gathin23/cleanyourtv",
+    "url": "https://github.com/Gathin23/cleanyourtv",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 625
+  },
+  {
+    "id": "LearningCircuit/local-deep-research",
+    "url": "https://github.com/LearningCircuit/local-deep-research",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 626
+  },
+  {
+    "id": "raysan5/raylib",
+    "url": "https://github.com/raysan5/raylib",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 627
+  },
+  {
+    "id": "DietrichGebert/ponytail",
+    "url": "https://github.com/DietrichGebert/ponytail",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 628
+  },
+  {
+    "id": "patchy631/ai-engineering-hub",
+    "url": "https://github.com/patchy631/ai-engineering-hub",
+    "categories": [
+      "rag-knowledge",
+      "research-data",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 629
+  },
+  {
+    "id": "QwenLM/qwen-code",
+    "url": "https://github.com/QwenLM/qwen-code",
+    "categories": [
+      "software-engineering",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 630
+  },
+  {
+    "id": "divamgupta/diffusionbee-stable-diffusion-ui",
+    "url": "https://github.com/divamgupta/diffusionbee-stable-diffusion-ui",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 631
+  },
+  {
+    "id": "babysor/MockingBird",
+    "url": "https://github.com/babysor/MockingBird",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 632
+  },
+  {
+    "id": "openbq-org/OpenBB",
+    "url": "https://github.com/openbq-org/OpenBB",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 633
+  },
+  {
+    "id": "mvanhorn/last30days-skill",
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 634
+  },
+  {
+    "id": "ruvnet/RuView",
+    "url": "https://github.com/ruvnet/RuView",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 635
+  },
+  {
+    "id": "AdguardTeam/AdGuardHome",
+    "url": "https://github.com/AdguardTeam/AdGuardHome",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 636
+  },
+  {
+    "id": "open-multi-agent/open-multi-agent",
+    "url": "https://github.com/open-multi-agent/open-multi-agent",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 637
+  },
+  {
+    "id": "emilk/egui",
+    "url": "https://github.com/emilk/egui",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 638
+  },
+  {
+    "id": "Significant-Gravitas/AutoGPT",
+    "url": "https://github.com/Significant-Gravitas/AutoGPT",
+    "categories": [
+      "ai-engineering",
+      "automation-business",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 639
+  },
+  {
+    "id": "NirDiamant/RAG_Techniques",
+    "url": "https://github.com/NirDiamant/RAG_Techniques",
+    "categories": [
+      "rag-knowledge",
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 640
+  },
+  {
+    "id": "Kilo-Org/kilocode",
+    "url": "https://github.com/Kilo-Org/kilocode",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 641
+  },
+  {
+    "id": "hua1995116/awesome-ai-painting",
+    "url": "https://github.com/hua1995116/awesome-ai-painting",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 642
+  },
+  {
+    "id": "lemomo-ai/lemo-opuscar",
+    "url": "https://github.com/lemomo-ai/lemo-opuscar",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 643
+  },
+  {
+    "id": "microsoft/AI-For-Beginners",
+    "url": "https://github.com/microsoft/AI-For-Beginners",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 644
+  },
+  {
+    "id": "ComposioHQ/awesome-claude-skills",
+    "url": "https://github.com/ComposioHQ/awesome-claude-skills",
+    "categories": [
+      "automation-business",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 645
+  },
+  {
+    "id": "heygen-com/hyperframes",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 646
+  },
+  {
+    "id": "lissy93/web-check",
+    "url": "https://github.com/lissy93/web-check",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 647
+  },
+  {
+    "id": "simplexai-labs/linger",
+    "url": "https://github.com/simplexai-labs/linger",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 648
+  },
+  {
+    "id": "4ian/GDevelop",
+    "url": "https://github.com/4ian/GDevelop",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 649
+  },
+  {
+    "id": "f/prompts.chat",
+    "url": "https://github.com/f/prompts.chat",
+    "categories": [
+      "ai-engineering",
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 650
+  },
+  {
+    "id": "opendataloader-project/opendataloader-pdf",
+    "url": "https://github.com/opendataloader-project/opendataloader-pdf",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 651
+  },
+  {
+    "id": "ParadevAI/Paradev",
+    "url": "https://github.com/ParadevAI/Paradev",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 652
+  },
+  {
+    "id": "Baiyuetribe/paper2gui",
+    "url": "https://github.com/Baiyuetribe/paper2gui",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 653
+  },
+  {
+    "id": "index-tts/index-tts",
+    "url": "https://github.com/index-tts/index-tts",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 654
+  },
+  {
+    "id": "labmlai/annotated_deep_learning_paper_implementations",
+    "url": "https://github.com/labmlai/annotated_deep_learning_paper_implementations",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 655
+  },
+  {
+    "id": "cypress-io/cypress",
+    "url": "https://github.com/cypress-io/cypress",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 656
+  },
+  {
+    "id": "koala73/worldmonitor",
+    "url": "https://github.com/koala73/worldmonitor",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 657
+  },
+  {
+    "id": "StevenBlack/hosts",
+    "url": "https://github.com/StevenBlack/hosts",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 658
+  },
+  {
+    "id": "maziyarpanahi/openmed",
+    "url": "https://github.com/maziyarpanahi/openmed",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 659
+  },
+  {
+    "id": "libgdx/libgdx",
+    "url": "https://github.com/libgdx/libgdx",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 660
+  },
+  {
+    "id": "Graphify-Labs/graphify",
+    "url": "https://github.com/Graphify-Labs/graphify",
+    "categories": [
+      "ai-engineering",
+      "rag-knowledge",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 661
+  },
+  {
+    "id": "simstudioai/sim",
+    "url": "https://github.com/simstudioai/sim",
+    "categories": [
+      "rag-knowledge",
+      "automation-business",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 662
+  },
+  {
+    "id": "OrchestratorInc/agent-orchestrator",
+    "url": "https://github.com/OrchestratorInc/agent-orchestrator",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 663
+  },
+  {
+    "id": "PurpleDoubleD/locally-uncensored",
+    "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+    "categories": [
+      "art-design",
+      "security-privacy",
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 664
+  },
+  {
+    "id": "QwenAudio/CosyVoice",
+    "url": "https://github.com/QwenAudio/CosyVoice",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 665
+  },
+  {
+    "id": "deepfakes/faceswap",
+    "url": "https://github.com/deepfakes/faceswap",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 666
+  },
+  {
+    "id": "usebruno/bruno",
+    "url": "https://github.com/usebruno/bruno",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 667
+  },
+  {
+    "id": "cheaper-inference/OmniRoute",
+    "url": "https://github.com/cheaper-inference/OmniRoute",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 668
+  },
+  {
+    "id": "ente/ente",
+    "url": "https://github.com/ente/ente",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 669
+  },
+  {
+    "id": "AienTech/dossier",
+    "url": "https://github.com/AienTech/dossier",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 670
+  },
+  {
+    "id": "clockworklabs/SpacetimeDB",
+    "url": "https://github.com/clockworklabs/SpacetimeDB",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 671
+  },
+  {
+    "id": "harry0703/MoneyPrinterTurbo",
+    "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+    "categories": [
+      "ai-engineering",
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 672
+  },
+  {
+    "id": "labring/FastGPT",
+    "url": "https://github.com/labring/FastGPT",
+    "categories": [
+      "rag-knowledge",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 673
+  },
+  {
+    "id": "getagentseal/codeburn",
+    "url": "https://github.com/getagentseal/codeburn",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 674
+  },
+  {
+    "id": "LykosAI/StabilityMatrix",
+    "url": "https://github.com/LykosAI/StabilityMatrix",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 675
+  },
+  {
+    "id": "jianchang512/pyvideotrans",
+    "url": "https://github.com/jianchang512/pyvideotrans",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 676
+  },
+  {
+    "id": "ageitgey/face_recognition",
+    "url": "https://github.com/ageitgey/face_recognition",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 677
+  },
+  {
+    "id": "fastlane/fastlane",
+    "url": "https://github.com/fastlane/fastlane",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 678
+  },
+  {
+    "id": "lobehub/lobehub",
+    "url": "https://github.com/lobehub/lobehub",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 679
+  },
+  {
+    "id": "plausible/analytics",
+    "url": "https://github.com/plausible/analytics",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 680
+  },
+  {
+    "id": "vinta/pangu.js",
+    "url": "https://github.com/vinta/pangu.js",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 681
+  },
+  {
+    "id": "lettier/3d-game-shaders-for-beginners",
+    "url": "https://github.com/lettier/3d-game-shaders-for-beginners",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 682
+  },
+  {
+    "id": "JuliusBrussee/caveman",
+    "url": "https://github.com/JuliusBrussee/caveman",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 683
+  },
+  {
+    "id": "humanlayer/12-factor-agents",
+    "url": "https://github.com/humanlayer/12-factor-agents",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 684
+  },
+  {
+    "id": "cobusgreyling/loop-engineering",
+    "url": "https://github.com/cobusgreyling/loop-engineering",
+    "categories": [
+      "software-engineering",
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 685
+  },
+  {
+    "id": "Stability-AI/StableStudio",
+    "url": "https://github.com/Stability-AI/StableStudio",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 686
+  },
+  {
+    "id": "nari-labs/dia",
+    "url": "https://github.com/nari-labs/dia",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 687
+  },
+  {
+    "id": "Avik-Jain/100-Days-Of-ML-Code",
+    "url": "https://github.com/Avik-Jain/100-Days-Of-ML-Code",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 688
+  },
+  {
+    "id": "Yeachan-Heo/oh-my-claudecode",
+    "url": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 689
+  },
+  {
+    "id": "ruvnet/ruflo",
+    "url": "https://github.com/ruvnet/ruflo",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 690
+  },
+  {
+    "id": "hagezi/dns-blocklists",
+    "url": "https://github.com/hagezi/dns-blocklists",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 691
+  },
+  {
+    "id": "raullenchai/Rapid-MLX",
+    "url": "https://github.com/raullenchai/Rapid-MLX",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 692
+  },
+  {
+    "id": "kitao/pyxel",
+    "url": "https://github.com/kitao/pyxel",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 693
+  },
+  {
+    "id": "TauricResearch/TradingAgents",
+    "url": "https://github.com/TauricResearch/TradingAgents",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 694
+  },
+  {
+    "id": "xerj-org/xerj",
+    "url": "https://github.com/xerj-org/xerj",
+    "categories": [
+      "rag-knowledge",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 695
+  },
+  {
+    "id": "superplanehq/superplane",
+    "url": "https://github.com/superplanehq/superplane",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 696
+  },
+  {
+    "id": "leejet/stable-diffusion.cpp",
+    "url": "https://github.com/leejet/stable-diffusion.cpp",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 697
+  },
+  {
+    "id": "leon-ai/leon",
+    "url": "https://github.com/leon-ai/leon",
+    "categories": [
+      "content-creation",
+      "automation-business",
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 698
+  },
+  {
+    "id": "microsoft/qlib",
+    "url": "https://github.com/microsoft/qlib",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 699
+  },
+  {
+    "id": "JCodesMore/ai-website-cloner-template",
+    "url": "https://github.com/JCodesMore/ai-website-cloner-template",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 700
+  },
+  {
+    "id": "netdata/netdata",
+    "url": "https://github.com/netdata/netdata",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 701
+  },
+  {
+    "id": "hwdsl2/setup-ipsec-vpn",
+    "url": "https://github.com/hwdsl2/setup-ipsec-vpn",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 702
+  },
+  {
+    "id": "langroid/langroid",
+    "url": "https://github.com/langroid/langroid",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 703
+  },
+  {
+    "id": "ellisonleao/magictools",
+    "url": "https://github.com/ellisonleao/magictools",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 704
+  },
+  {
+    "id": "paperclipai/paperclip",
+    "url": "https://github.com/paperclipai/paperclip",
+    "categories": [
+      "ai-engineering",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 705
+  },
+  {
+    "id": "Cinnamon/kotaemon",
+    "url": "https://github.com/Cinnamon/kotaemon",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 706
+  },
+  {
+    "id": "Gentleman-Programming/gentle-ai",
+    "url": "https://github.com/Gentleman-Programming/gentle-ai",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 707
+  },
+  {
+    "id": "carson-katri/dream-textures",
+    "url": "https://github.com/carson-katri/dream-textures",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 708
+  },
+  {
+    "id": "abus-aikorea/voice-pro",
+    "url": "https://github.com/abus-aikorea/voice-pro",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 709
+  },
+  {
+    "id": "GokuMohandas/Made-With-ML",
+    "url": "https://github.com/GokuMohandas/Made-With-ML",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 710
+  },
+  {
+    "id": "jackwener/OpenCLI",
+    "url": "https://github.com/jackwener/OpenCLI",
+    "categories": [
+      "automation-business",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 711
+  },
+  {
+    "id": "ChromeDevTools/chrome-devtools-mcp",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 712
+  },
+  {
+    "id": "ungoogled-software/ungoogled-chromium",
+    "url": "https://github.com/ungoogled-software/ungoogled-chromium",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 713
+  },
+  {
+    "id": "mw00/project-maya",
+    "url": "https://github.com/mw00/project-maya",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 714
+  },
+  {
+    "id": "aframevr/aframe",
+    "url": "https://github.com/aframevr/aframe",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 715
+  },
+  {
+    "id": "tt-a1i/archify",
+    "url": "https://github.com/tt-a1i/archify",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 716
+  },
+  {
+    "id": "NirDiamant/GenAI_Agents",
+    "url": "https://github.com/NirDiamant/GenAI_Agents",
+    "categories": [
+      "rag-knowledge",
+      "research-data",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 717
+  },
+  {
+    "id": "microsoft/TokenEconomizer",
+    "url": "https://github.com/microsoft/TokenEconomizer",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 718
+  },
+  {
+    "id": "ZHO-ZHO-ZHO/ComfyUI-Workflows-ZHO",
+    "url": "https://github.com/ZHO-ZHO-ZHO/ComfyUI-Workflows-ZHO",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 719
+  },
+  {
+    "id": "rany2/edge-tts",
+    "url": "https://github.com/rany2/edge-tts",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 720
+  },
+  {
+    "id": "JuliaLang/julia",
+    "url": "https://github.com/JuliaLang/julia",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 721
+  },
+  {
+    "id": "feder-cr/Jobs_Applier_AI_Agent",
+    "url": "https://github.com/feder-cr/Jobs_Applier_AI_Agent",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 722
+  },
+  {
+    "id": "aaif-goose/goose",
+    "url": "https://github.com/aaif-goose/goose",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 723
+  },
+  {
+    "id": "AprilNEA/OpenLogi",
+    "url": "https://github.com/AprilNEA/OpenLogi",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 724
+  },
+  {
+    "id": "deta/surf",
+    "url": "https://github.com/deta/surf",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 725
+  },
+  {
+    "id": "CoplayDev/unity-mcp",
+    "url": "https://github.com/CoplayDev/unity-mcp",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 726
+  },
+  {
+    "id": "Ebony-Vinyl/dsh-our-free-model",
+    "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 727
+  },
+  {
+    "id": "langbot-app/LangBot",
+    "url": "https://github.com/langbot-app/LangBot",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 728
+  },
+  {
+    "id": "mvschwarz/openrig",
+    "url": "https://github.com/mvschwarz/openrig",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 729
+  },
+  {
+    "id": "MochiDiffusion/MochiDiffusion",
+    "url": "https://github.com/MochiDiffusion/MochiDiffusion",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 730
+  },
+  {
+    "id": "open-mmlab/Amphion",
+    "url": "https://github.com/open-mmlab/Amphion",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 731
+  },
+  {
+    "id": "aymericdamien/TensorFlow-Examples",
+    "url": "https://github.com/aymericdamien/TensorFlow-Examples",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 732
+  },
+  {
+    "id": "googleworkspace/cli",
+    "url": "https://github.com/googleworkspace/cli",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 733
+  },
+  {
+    "id": "HKUDS/nanobot",
+    "url": "https://github.com/HKUDS/nanobot",
+    "categories": [
+      "mcp-agents",
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 734
+  },
+  {
+    "id": "komi-store/komi-store",
+    "url": "https://github.com/komi-store/komi-store",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 735
+  },
+  {
+    "id": "nicedreamzapp/claude-code-local",
+    "url": "https://github.com/nicedreamzapp/claude-code-local",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 736
+  },
+  {
+    "id": "gamedev-skills/awesome-gamedev-agent-skills",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 737
+  },
+  {
+    "id": "OpenHands/OpenHands",
+    "url": "https://github.com/OpenHands/OpenHands",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 738
+  },
+  {
+    "id": "AccumulateMore/CV",
+    "url": "https://github.com/AccumulateMore/CV",
+    "categories": [
+      "rag-knowledge",
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 739
+  },
+  {
+    "id": "jnMetaCode/superpowers-zh",
+    "url": "https://github.com/jnMetaCode/superpowers-zh",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 740
+  },
+  {
+    "id": "TheLastBen/fast-stable-diffusion",
+    "url": "https://github.com/TheLastBen/fast-stable-diffusion",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 741
+  },
+  {
+    "id": "mozilla/TTS",
+    "url": "https://github.com/mozilla/TTS",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 742
+  },
+  {
+    "id": "photoprism/photoprism",
+    "url": "https://github.com/photoprism/photoprism",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 743
+  },
+  {
+    "id": "FujiwaraChoki/MoneyPrinterV2",
+    "url": "https://github.com/FujiwaraChoki/MoneyPrinterV2",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 744
+  },
+  {
+    "id": "DeusData/codebase-memory-mcp",
+    "url": "https://github.com/DeusData/codebase-memory-mcp",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 745
+  },
+  {
+    "id": "super-productivity/super-productivity",
+    "url": "https://github.com/super-productivity/super-productivity",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 746
+  },
+  {
+    "id": "AtomicBot-ai/atomic-agent",
+    "url": "https://github.com/AtomicBot-ai/atomic-agent",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 747
+  },
+  {
+    "id": "MonoGame/MonoGame",
+    "url": "https://github.com/MonoGame/MonoGame",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 748
+  },
+  {
+    "id": "rtk-ai/rtk",
+    "url": "https://github.com/rtk-ai/rtk",
+    "categories": [
+      "ai-engineering",
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 749
+  },
+  {
+    "id": "1Panel-dev/MaxKB",
+    "url": "https://github.com/1Panel-dev/MaxKB",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 750
+  },
+  {
+    "id": "JetBrains/thinkrail",
+    "url": "https://github.com/JetBrains/thinkrail",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 751
+  },
+  {
+    "id": "XavierXiao/Dreambooth-Stable-Diffusion",
+    "url": "https://github.com/XavierXiao/Dreambooth-Stable-Diffusion",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 752
+  },
+  {
+    "id": "espnet/espnet",
+    "url": "https://github.com/espnet/espnet",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 753
+  },
+  {
+    "id": "google-research/google-research",
+    "url": "https://github.com/google-research/google-research",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 754
+  },
+  {
+    "id": "assafelovic/gpt-researcher",
+    "url": "https://github.com/assafelovic/gpt-researcher",
+    "categories": [
+      "automation-business",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 755
+  },
+  {
+    "id": "anthropics/claude-plugins-official",
+    "url": "https://github.com/anthropics/claude-plugins-official",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 756
+  },
+  {
+    "id": "imputnet/helium",
+    "url": "https://github.com/imputnet/helium",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 757
+  },
+  {
+    "id": "iamajmeena/neonclipping",
+    "url": "https://github.com/iamajmeena/neonclipping",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 758
+  },
+  {
+    "id": "SFTtech/openage",
+    "url": "https://github.com/SFTtech/openage",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 759
+  },
+  {
+    "id": "datawhalechina/hello-agents",
+    "url": "https://github.com/datawhalechina/hello-agents",
+    "categories": [
+      "ai-engineering",
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 760
+  },
+  {
+    "id": "liyupi/ai-guide",
+    "url": "https://github.com/liyupi/ai-guide",
+    "categories": [
+      "rag-knowledge",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 761
+  },
+  {
+    "id": "automazeio/ccpm",
+    "url": "https://github.com/automazeio/ccpm",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 762
+  },
+  {
+    "id": "cloneofsimo/lora",
+    "url": "https://github.com/cloneofsimo/lora",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 763
+  },
+  {
+    "id": "netease-youdao/EmotiVoice",
+    "url": "https://github.com/netease-youdao/EmotiVoice",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 764
+  },
+  {
+    "id": "fengdu78/Coursera-ML-AndrewNg-Notes",
+    "url": "https://github.com/fengdu78/Coursera-ML-AndrewNg-Notes",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 765
+  },
+  {
+    "id": "vercel-labs/agent-desktop",
+    "url": "https://github.com/vercel-labs/agent-desktop",
+    "categories": [
+      "automation-business",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 766
+  },
+  {
+    "id": "Kong/kong",
+    "url": "https://github.com/Kong/kong",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 767
+  },
+  {
+    "id": "mikeroyal/Self-Hosting-Guide",
+    "url": "https://github.com/mikeroyal/Self-Hosting-Guide",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 768
+  },
+  {
+    "id": "rafska/awesome-local-llm",
+    "url": "https://github.com/rafska/awesome-local-llm",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 769
+  },
+  {
+    "id": "hajimehoshi/ebiten",
+    "url": "https://github.com/hajimehoshi/ebiten",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 770
+  },
+  {
+    "id": "unclecode/crawl4ai",
+    "url": "https://github.com/unclecode/crawl4ai",
+    "categories": [
+      "ai-engineering",
+      "rag-knowledge",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 771
+  },
+  {
+    "id": "dipakkr/awesome-ai-engineering",
+    "url": "https://github.com/dipakkr/awesome-ai-engineering",
+    "categories": [
+      "rag-knowledge",
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 772
+  },
+  {
+    "id": "haydenschmitty/floorplan",
+    "url": "https://github.com/haydenschmitty/floorplan",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 773
+  },
+  {
+    "id": "vladmandic/sdnext",
+    "url": "https://github.com/vladmandic/sdnext",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 774
+  },
+  {
+    "id": "Neywa-Labs/mlx-audio",
+    "url": "https://github.com/Neywa-Labs/mlx-audio",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 775
+  },
+  {
+    "id": "google-ai-edge/mediapipe",
+    "url": "https://github.com/google-ai-edge/mediapipe",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 776
+  },
+  {
+    "id": "citrolabs/ego-lite",
+    "url": "https://github.com/citrolabs/ego-lite",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 777
+  },
+  {
+    "id": "gitroomhq/postiz-app",
+    "url": "https://github.com/gitroomhq/postiz-app",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 778
+  },
+  {
+    "id": "lissy93/personal-security-checklist",
+    "url": "https://github.com/lissy93/personal-security-checklist",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 779
+  },
+  {
+    "id": "opensetlabs/openset-llm",
+    "url": "https://github.com/opensetlabs/openset-llm",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 780
+  },
+  {
+    "id": "assimp/assimp",
+    "url": "https://github.com/assimp/assimp",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 781
+  },
+  {
+    "id": "bytedance/deer-flow",
+    "url": "https://github.com/bytedance/deer-flow",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 782
+  },
+  {
+    "id": "NirDiamant/agents-towards-production",
+    "url": "https://github.com/NirDiamant/agents-towards-production",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 783
+  },
+  {
+    "id": "FlorianBruniaux/claude-code-ultimate-guide",
+    "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 784
+  },
+  {
+    "id": "civitai/civitai",
+    "url": "https://github.com/civitai/civitai",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 785
+  },
+  {
+    "id": "jaywalnut310/vits",
+    "url": "https://github.com/jaywalnut310/vits",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 786
+  },
+  {
+    "id": "ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code",
+    "url": "https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 787
+  },
+  {
+    "id": "hashicorp/vagrant",
+    "url": "https://github.com/hashicorp/vagrant",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 788
+  },
+  {
+    "id": "wshobson/agents",
+    "url": "https://github.com/wshobson/agents",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 789
+  },
+  {
+    "id": "FreeTubeApp/FreeTube",
+    "url": "https://github.com/FreeTubeApp/FreeTube",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 790
+  },
+  {
+    "id": "youssofal/MTPLX",
+    "url": "https://github.com/youssofal/MTPLX",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 791
+  },
+  {
+    "id": "skypjack/entt",
+    "url": "https://github.com/skypjack/entt",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 792
+  },
+  {
+    "id": "rohitg00/ai-engineering-from-scratch",
+    "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+    "categories": [
+      "ai-engineering",
+      "research-data",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 793
+  },
+  {
+    "id": "coze-dev/coze-studio",
+    "url": "https://github.com/coze-dev/coze-studio",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 794
+  },
+  {
+    "id": "xirong/my-git",
+    "url": "https://github.com/xirong/my-git",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 795
+  },
+  {
+    "id": "AbdullahAlfaraj/Auto-Photoshop-StableDiffusion-Plugin",
+    "url": "https://github.com/AbdullahAlfaraj/Auto-Photoshop-StableDiffusion-Plugin",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 796
+  },
+  {
+    "id": "espeak-ng/espeak-ng",
+    "url": "https://github.com/espeak-ng/espeak-ng",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 797
+  },
+  {
+    "id": "LAION-AI/Open-Assistant",
+    "url": "https://github.com/LAION-AI/Open-Assistant",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 798
+  },
+  {
+    "id": "enescingoz/awesome-n8n-templates",
+    "url": "https://github.com/enescingoz/awesome-n8n-templates",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 799
+  },
+  {
+    "id": "mksglu/context-mode",
+    "url": "https://github.com/mksglu/context-mode",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 800
+  },
+  {
+    "id": "drduh/macOS-Security-and-Privacy-Guide",
+    "url": "https://github.com/drduh/macOS-Security-and-Privacy-Guide",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 801
+  },
+  {
+    "id": "AtomicBot-ai/Atomic-Chat",
+    "url": "https://github.com/AtomicBot-ai/Atomic-Chat",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 802
+  },
+  {
+    "id": "jrouwe/JoltPhysics",
+    "url": "https://github.com/jrouwe/JoltPhysics",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 803
+  },
+  {
+    "id": "headroomlabs-ai/headroom",
+    "url": "https://github.com/headroomlabs-ai/headroom",
+    "categories": [
+      "ai-engineering",
+      "rag-knowledge",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 804
+  },
+  {
+    "id": "eosphoros-ai/DB-GPT",
+    "url": "https://github.com/eosphoros-ai/DB-GPT",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 805
+  },
+  {
+    "id": "Tencent/LoopForge",
+    "url": "https://github.com/Tencent/LoopForge",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 806
+  },
+  {
+    "id": "AbdBarho/stable-diffusion-webui-docker",
+    "url": "https://github.com/AbdBarho/stable-diffusion-webui-docker",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 807
+  },
+  {
+    "id": "argmaxinc/argmax-oss-swift",
+    "url": "https://github.com/argmaxinc/argmax-oss-swift",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 808
+  },
+  {
+    "id": "TheAlgorithms/C-Plus-Plus",
+    "url": "https://github.com/TheAlgorithms/C-Plus-Plus",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 809
+  },
+  {
+    "id": "arendst/Tasmota",
+    "url": "https://github.com/arendst/Tasmota",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 810
+  },
+  {
+    "id": "drawdb-io/drawdb",
+    "url": "https://github.com/drawdb-io/drawdb",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 811
+  },
+  {
+    "id": "Atlas-OS/Atlas",
+    "url": "https://github.com/Atlas-OS/Atlas",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 812
+  },
+  {
+    "id": "Pinvou/pinvou-agent",
+    "url": "https://github.com/Pinvou/pinvou-agent",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 813
+  },
+  {
+    "id": "mapeditor/tiled",
+    "url": "https://github.com/mapeditor/tiled",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 814
+  },
+  {
+    "id": "shareAI-lab/learn-claude-code",
+    "url": "https://github.com/shareAI-lab/learn-claude-code",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 815
+  },
+  {
+    "id": "elizaOS/eliza",
+    "url": "https://github.com/elizaOS/eliza",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 816
+  },
+  {
+    "id": "WhiteTowerAI/ohmygame",
+    "url": "https://github.com/WhiteTowerAI/ohmygame",
+    "categories": [
+      "software-engineering",
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 817
+  },
+  {
+    "id": "mylxsw/aidea",
+    "url": "https://github.com/mylxsw/aidea",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 818
+  },
+  {
+    "id": "promptslab/Awesome-Prompt-Engineering",
+    "url": "https://github.com/promptslab/Awesome-Prompt-Engineering",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 819
+  },
+  {
+    "id": "Fincept-Corporation/FinceptTerminal",
+    "url": "https://github.com/Fincept-Corporation/FinceptTerminal",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 820
+  },
+  {
+    "id": "semantic-release/semantic-release",
+    "url": "https://github.com/semantic-release/semantic-release",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 821
+  },
+  {
+    "id": "mindsdb/mindshub",
+    "url": "https://github.com/mindsdb/mindshub",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 822
+  },
+  {
+    "id": "matomo-org/matomo",
+    "url": "https://github.com/matomo-org/matomo",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 823
+  },
+  {
+    "id": "ddalcu/mlx-serve",
+    "url": "https://github.com/ddalcu/mlx-serve",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 824
+  },
+  {
+    "id": "Orama-Interactive/Pixelorama",
+    "url": "https://github.com/Orama-Interactive/Pixelorama",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 825
+  },
+  {
+    "id": "blader/humanizer",
+    "url": "https://github.com/blader/humanizer",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 826
+  },
+  {
+    "id": "rocketride-org/rocketride-server",
+    "url": "https://github.com/rocketride-org/rocketride-server",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 827
+  },
+  {
+    "id": "tw93/Kaku",
+    "url": "https://github.com/tw93/Kaku",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 828
+  },
+  {
+    "id": "wiltodelta/remove-ai-watermarks",
+    "url": "https://github.com/wiltodelta/remove-ai-watermarks",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 829
+  },
+  {
+    "id": "dograh-hq/dograh",
+    "url": "https://github.com/dograh-hq/dograh",
+    "categories": [
+      "content-creation",
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 830
+  },
+  {
+    "id": "openai/CLIP",
+    "url": "https://github.com/openai/CLIP",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 831
+  },
+  {
+    "id": "coleam00/Archon",
+    "url": "https://github.com/coleam00/Archon",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 832
+  },
+  {
+    "id": "PDFMathTranslate/PDFMathTranslate",
+    "url": "https://github.com/PDFMathTranslate/PDFMathTranslate",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 833
+  },
+  {
+    "id": "allinurl/goaccess",
+    "url": "https://github.com/allinurl/goaccess",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 834
+  },
+  {
+    "id": "syv-ai/HyperQwen",
+    "url": "https://github.com/syv-ai/HyperQwen",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 835
+  },
+  {
+    "id": "Calinou/awesome-godot",
+    "url": "https://github.com/Calinou/awesome-godot",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 836
+  },
+  {
+    "id": "ZhuLinsen/daily_stock_analysis",
+    "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 837
+  },
+  {
+    "id": "MemoriLabs/Memori",
+    "url": "https://github.com/MemoriLabs/Memori",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 838
+  },
+  {
+    "id": "INK-Q/agy-fast",
+    "url": "https://github.com/INK-Q/agy-fast",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 839
+  },
+  {
+    "id": "11cafe/jaaz",
+    "url": "https://github.com/11cafe/jaaz",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 840
+  },
+  {
+    "id": "yl4579/StyleTTS2",
+    "url": "https://github.com/yl4579/StyleTTS2",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 841
+  },
+  {
+    "id": "CMU-Perceptual-Computing-Lab/openpose",
+    "url": "https://github.com/CMU-Perceptual-Computing-Lab/openpose",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 842
+  },
+  {
+    "id": "Skyvern-AI/skyvern",
+    "url": "https://github.com/Skyvern-AI/skyvern",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 843
+  },
+  {
+    "id": "agentscope-ai/QwenPaw",
+    "url": "https://github.com/agentscope-ai/QwenPaw",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 844
+  },
+  {
+    "id": "0x192/universal-android-debloater",
+    "url": "https://github.com/0x192/universal-android-debloater",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 845
+  },
+  {
+    "id": "itayinbarr/little-coder",
+    "url": "https://github.com/itayinbarr/little-coder",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 846
+  },
+  {
+    "id": "flame-engine/flame",
+    "url": "https://github.com/flame-engine/flame",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 847
+  },
+  {
+    "id": "hiyouga/LlamaFactory",
+    "url": "https://github.com/hiyouga/LlamaFactory",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 848
+  },
+  {
+    "id": "Canner/WrenAI",
+    "url": "https://github.com/Canner/WrenAI",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 849
+  },
+  {
+    "id": "chaitin/MonkeyAI",
+    "url": "https://github.com/chaitin/MonkeyAI",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 850
+  },
+  {
+    "id": "SkalskiP/courses",
+    "url": "https://github.com/SkalskiP/courses",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 851
+  },
+  {
+    "id": "denizsafak/abogen",
+    "url": "https://github.com/denizsafak/abogen",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 852
+  },
+  {
+    "id": "BVLC/caffe",
+    "url": "https://github.com/BVLC/caffe",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 853
+  },
+  {
+    "id": "ImranR98/Obtainium",
+    "url": "https://github.com/ImranR98/Obtainium",
+    "categories": [
+      "automation-business",
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 854
+  },
+  {
+    "id": "davila7/claude-code-templates",
+    "url": "https://github.com/davila7/claude-code-templates",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 855
+  },
+  {
+    "id": "pluja/awesome-privacy",
+    "url": "https://github.com/pluja/awesome-privacy",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 856
+  },
+  {
+    "id": "simplexai-labs/PolyStrata",
+    "url": "https://github.com/simplexai-labs/PolyStrata",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 857
+  },
+  {
+    "id": "ValveSoftware/GameNetworkingSockets",
+    "url": "https://github.com/ValveSoftware/GameNetworkingSockets",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 858
+  },
+  {
+    "id": "asgeirtj/system_prompts_leaks",
+    "url": "https://github.com/asgeirtj/system_prompts_leaks",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 859
+  },
+  {
+    "id": "arc53/DocsGPT",
+    "url": "https://github.com/arc53/DocsGPT",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 860
+  },
+  {
+    "id": "agent-of-empires/agent-of-empires",
+    "url": "https://github.com/agent-of-empires/agent-of-empires",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 861
+  },
+  {
+    "id": "ChatAnyTeam/ChatAny",
+    "url": "https://github.com/ChatAnyTeam/ChatAny",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 862
+  },
+  {
+    "id": "liuzhao1225/YouDub-Desktop",
+    "url": "https://github.com/liuzhao1225/YouDub-Desktop",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 863
+  },
+  {
+    "id": "lutzroeder/netron",
+    "url": "https://github.com/lutzroeder/netron",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 864
+  },
+  {
+    "id": "appium/appium",
+    "url": "https://github.com/appium/appium",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 865
+  },
+  {
+    "id": "78/xiaozhi-esp32",
+    "url": "https://github.com/78/xiaozhi-esp32",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 866
+  },
+  {
+    "id": "simplex-chat/simplex-chat",
+    "url": "https://github.com/simplex-chat/simplex-chat",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 867
+  },
+  {
+    "id": "AntigmaLabs/ante",
+    "url": "https://github.com/AntigmaLabs/ante",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 868
+  },
+  {
+    "id": "QianMo/Game-Programmer-Study-Notes",
+    "url": "https://github.com/QianMo/Game-Programmer-Study-Notes",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 869
+  },
+  {
+    "id": "FoundationAgents/MetaGPT",
+    "url": "https://github.com/FoundationAgents/MetaGPT",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 870
+  },
+  {
+    "id": "RyanCodrai/turbovec",
+    "url": "https://github.com/RyanCodrai/turbovec",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 871
+  },
+  {
+    "id": "metalbear-co/mirrord",
+    "url": "https://github.com/metalbear-co/mirrord",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 872
+  },
+  {
+    "id": "Akegarasu/lora-scripts",
+    "url": "https://github.com/Akegarasu/lora-scripts",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 873
+  },
+  {
+    "id": "remsky/Kokoro-FastAPI",
+    "url": "https://github.com/remsky/Kokoro-FastAPI",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 874
+  },
+  {
+    "id": "eriklindernoren/ML-From-Scratch",
+    "url": "https://github.com/eriklindernoren/ML-From-Scratch",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 875
+  },
+  {
+    "id": "Usagi-org/ai-goofish-monitor",
+    "url": "https://github.com/Usagi-org/ai-goofish-monitor",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 876
+  },
+  {
+    "id": "qier222/YesPlayMusic",
+    "url": "https://github.com/qier222/YesPlayMusic",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 877
+  },
+  {
+    "id": "hellzerg/optimizer",
+    "url": "https://github.com/hellzerg/optimizer",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 878
+  },
+  {
+    "id": "inferstep/ATLAS",
+    "url": "https://github.com/inferstep/ATLAS",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 879
+  },
+  {
+    "id": "o3de/o3de",
+    "url": "https://github.com/o3de/o3de",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 880
+  },
+  {
+    "id": "sansan0/TrendRadar",
+    "url": "https://github.com/sansan0/TrendRadar",
+    "categories": [
+      "ai-engineering",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 881
+  },
+  {
+    "id": "MODSetter/SurfSense",
+    "url": "https://github.com/MODSetter/SurfSense",
+    "categories": [
+      "rag-knowledge",
+      "security-privacy",
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 882
+  },
+  {
+    "id": "openBitFun/OpenBitFun",
+    "url": "https://github.com/openBitFun/OpenBitFun",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 883
+  },
+  {
+    "id": "swyxio/ai-notes",
+    "url": "https://github.com/swyxio/ai-notes",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 884
+  },
+  {
+    "id": "pollinations/pollinations",
+    "url": "https://github.com/pollinations/pollinations",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 885
+  },
+  {
+    "id": "nautechsystems/nautilus_trader",
+    "url": "https://github.com/nautechsystems/nautilus_trader",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 886
+  },
+  {
+    "id": "AutomaApp/automa",
+    "url": "https://github.com/AutomaApp/automa",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 887
+  },
+  {
+    "id": "alibaba/nacos",
+    "url": "https://github.com/alibaba/nacos",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 888
+  },
+  {
+    "id": "alam00000/bentopdf",
+    "url": "https://github.com/alam00000/bentopdf",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 889
+  },
+  {
+    "id": "turboderp-org/exllamav3",
+    "url": "https://github.com/turboderp-org/exllamav3",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 890
+  },
+  {
+    "id": "FyroxEngine/Fyrox",
+    "url": "https://github.com/FyroxEngine/Fyrox",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 891
+  },
+  {
+    "id": "bojieli/ai-agent-book",
+    "url": "https://github.com/bojieli/ai-agent-book",
+    "categories": [
+      "ai-engineering",
+      "rag-knowledge",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 892
+  },
+  {
+    "id": "memvid/memvid",
+    "url": "https://github.com/memvid/memvid",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 893
+  },
+  {
+    "id": "zhukunpenglinyutong/desktop-cc-gui",
+    "url": "https://github.com/zhukunpenglinyutong/desktop-cc-gui",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 894
+  },
+  {
+    "id": "phodal/understand-prompt",
+    "url": "https://github.com/phodal/understand-prompt",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 895
+  },
+  {
+    "id": "AhmadHassan-BTed/B",
+    "url": "https://github.com/AhmadHassan-BTed/B",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 896
+  },
+  {
+    "id": "AMAI-GmbH/AI-Expert-Roadmap",
+    "url": "https://github.com/AMAI-GmbH/AI-Expert-Roadmap",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 897
+  },
+  {
+    "id": "Avaiga/taipy",
+    "url": "https://github.com/Avaiga/taipy",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 898
+  },
+  {
+    "id": "t8y2/dbx",
+    "url": "https://github.com/t8y2/dbx",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 899
+  },
+  {
+    "id": "cryptomator/cryptomator",
+    "url": "https://github.com/cryptomator/cryptomator",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 900
+  },
+  {
+    "id": "ggml-org/Llama-macOS",
+    "url": "https://github.com/ggml-org/Llama-macOS",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 901
+  },
+  {
+    "id": "love2d/love",
+    "url": "https://github.com/love2d/love",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 902
+  },
+  {
+    "id": "MemPalace/mempalace",
+    "url": "https://github.com/MemPalace/mempalace",
+    "categories": [
+      "ai-engineering",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 903
+  },
+  {
+    "id": "ConardLi/garden-skills",
+    "url": "https://github.com/ConardLi/garden-skills",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 904
+  },
+  {
+    "id": "lennney/stop-that-shit",
+    "url": "https://github.com/lennney/stop-that-shit",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 905
+  },
+  {
+    "id": "Fanghua-Yu/SUPIR",
+    "url": "https://github.com/Fanghua-Yu/SUPIR",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 906
+  },
+  {
+    "id": "MoonInTheRiver/DiffSinger",
+    "url": "https://github.com/MoonInTheRiver/DiffSinger",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 907
+  },
+  {
+    "id": "eugeneyan/applied-ml",
+    "url": "https://github.com/eugeneyan/applied-ml",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 908
+  },
+  {
+    "id": "getmaxun/maxun",
+    "url": "https://github.com/getmaxun/maxun",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 909
+  },
+  {
+    "id": "atuinsh/atuin",
+    "url": "https://github.com/atuinsh/atuin",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 910
+  },
+  {
+    "id": "gotify/server",
+    "url": "https://github.com/gotify/server",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 911
+  },
+  {
+    "id": "axoviq-ai/synthadoc",
+    "url": "https://github.com/axoviq-ai/synthadoc",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 912
+  },
+  {
+    "id": "jynew/jynew",
+    "url": "https://github.com/jynew/jynew",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 913
+  },
+  {
+    "id": "hesreallyhim/awesome-claude-code",
+    "url": "https://github.com/hesreallyhim/awesome-claude-code",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 914
+  },
+  {
+    "id": "alibaba/zvec",
+    "url": "https://github.com/alibaba/zvec",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 915
+  },
+  {
+    "id": "flypythoncom/python",
+    "url": "https://github.com/flypythoncom/python",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 916
+  },
+  {
+    "id": "ATH-MaaS/ComfyUI-Copilot",
+    "url": "https://github.com/ATH-MaaS/ComfyUI-Copilot",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 917
+  },
+  {
+    "id": "0xShug0/audio.cpp",
+    "url": "https://github.com/0xShug0/audio.cpp",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 918
+  },
+  {
+    "id": "harvard-edge/cs249r_book",
+    "url": "https://github.com/harvard-edge/cs249r_book",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 919
+  },
+  {
+    "id": "InstaPy/InstaPy",
+    "url": "https://github.com/InstaPy/InstaPy",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 920
+  },
+  {
+    "id": "every-app/open-seo",
+    "url": "https://github.com/every-app/open-seo",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 921
+  },
+  {
+    "id": "organicmaps/organicmaps",
+    "url": "https://github.com/organicmaps/organicmaps",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 922
+  },
+  {
+    "id": "webbrain-one/webbrain",
+    "url": "https://github.com/webbrain-one/webbrain",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 923
+  },
+  {
+    "id": "SanderMertens/flecs",
+    "url": "https://github.com/SanderMertens/flecs",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 924
+  },
+  {
+    "id": "pathwaycom/serviette",
+    "url": "https://github.com/pathwaycom/serviette",
+    "categories": [
+      "ai-engineering",
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 925
+  },
+  {
+    "id": "ConardLi/easy-dataset",
+    "url": "https://github.com/ConardLi/easy-dataset",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 926
+  },
+  {
+    "id": "BytePioneer-AI/codex-host",
+    "url": "https://github.com/BytePioneer-AI/codex-host",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 927
+  },
+  {
+    "id": "WeThinkIn/AIGC-Interview-Book",
+    "url": "https://github.com/WeThinkIn/AIGC-Interview-Book",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 928
+  },
+  {
+    "id": "OpenMOSS/MOSS-TTS-Nano",
+    "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 929
+  },
+  {
+    "id": "academic/awesome-datascience",
+    "url": "https://github.com/academic/awesome-datascience",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 930
+  },
+  {
+    "id": "lowlighter/metrics",
+    "url": "https://github.com/lowlighter/metrics",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 931
+  },
+  {
+    "id": "mastra-ai/mastra",
+    "url": "https://github.com/mastra-ai/mastra",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 932
+  },
+  {
+    "id": "angristan/openvpn-install",
+    "url": "https://github.com/angristan/openvpn-install",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 933
+  },
+  {
+    "id": "Roy3838/Observer",
+    "url": "https://github.com/Roy3838/Observer",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 934
+  },
+  {
+    "id": "0xFA11/MultiplayerNetworkingResources",
+    "url": "https://github.com/0xFA11/MultiplayerNetworkingResources",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 935
+  },
+  {
+    "id": "ccch1mneyyy/dsh-Go",
+    "url": "https://github.com/ccch1mneyyy/dsh-Go",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 936
+  },
+  {
+    "id": "datawhalechina/llm-universe",
+    "url": "https://github.com/datawhalechina/llm-universe",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 937
+  },
+  {
+    "id": "anymorph-ai/morph-code",
+    "url": "https://github.com/anymorph-ai/morph-code",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 938
+  },
+  {
+    "id": "philz1337x/clarity-upscaler",
+    "url": "https://github.com/philz1337x/clarity-upscaler",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 939
+  },
+  {
+    "id": "gradio-app/fastrtc",
+    "url": "https://github.com/gradio-app/fastrtc",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 940
+  },
+  {
+    "id": "modular/modular",
+    "url": "https://github.com/modular/modular",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 941
+  },
+  {
+    "id": "triggerdotdev/trigger.dev",
+    "url": "https://github.com/triggerdotdev/trigger.dev",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 942
+  },
+  {
+    "id": "yamadashy/repomix",
+    "url": "https://github.com/yamadashy/repomix",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 943
+  },
+  {
+    "id": "memstechtips/Winhance",
+    "url": "https://github.com/memstechtips/Winhance",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 944
+  },
+  {
+    "id": "razzant/ouroboros",
+    "url": "https://github.com/razzant/ouroboros",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 945
+  },
+  {
+    "id": "recastnavigation/recastnavigation",
+    "url": "https://github.com/recastnavigation/recastnavigation",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 946
+  },
+  {
+    "id": "CherryHQ/cherry-studio",
+    "url": "https://github.com/CherryHQ/cherry-studio",
+    "categories": [
+      "ai-engineering",
+      "rag-knowledge",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 947
+  },
+  {
+    "id": "EverMind-AI/EverOS",
+    "url": "https://github.com/EverMind-AI/EverOS",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 948
+  },
+  {
+    "id": "yvgude/lean-ctx",
+    "url": "https://github.com/yvgude/lean-ctx",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 949
+  },
+  {
+    "id": "pkuliyi2015/multidiffusion-upscaler-for-automatic1111",
+    "url": "https://github.com/pkuliyi2015/multidiffusion-upscaler-for-automatic1111",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 950
+  },
+  {
+    "id": "OpenMOSS/MOSS-TTS",
+    "url": "https://github.com/OpenMOSS/MOSS-TTS",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 951
+  },
+  {
+    "id": "JaidedAI/EasyOCR",
+    "url": "https://github.com/JaidedAI/EasyOCR",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 952
+  },
+  {
+    "id": "Hammerspoon/hammerspoon",
+    "url": "https://github.com/Hammerspoon/hammerspoon",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 953
+  },
+  {
+    "id": "NVIDIA/SkillSpector",
+    "url": "https://github.com/NVIDIA/SkillSpector",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 954
+  },
+  {
+    "id": "alphacep/vosk-api",
+    "url": "https://github.com/alphacep/vosk-api",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 955
+  },
+  {
+    "id": "nobodywho-ooo/nobodywho",
+    "url": "https://github.com/nobodywho-ooo/nobodywho",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 956
+  },
+  {
+    "id": "PixiEditor/PixiEditor",
+    "url": "https://github.com/PixiEditor/PixiEditor",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 957
+  },
+  {
+    "id": "mudler/LocalAI",
+    "url": "https://github.com/mudler/LocalAI",
+    "categories": [
+      "ai-engineering",
+      "art-design",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 958
+  },
+  {
+    "id": "StarTrail-org/LEANN",
+    "url": "https://github.com/StarTrail-org/LEANN",
+    "categories": [
+      "rag-knowledge",
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 959
+  },
+  {
+    "id": "ilysenko/codex-desktop-linux",
+    "url": "https://github.com/ilysenko/codex-desktop-linux",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 960
+  },
+  {
+    "id": "Stability-AI/StableSwarmUI",
+    "url": "https://github.com/Stability-AI/StableSwarmUI",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 961
+  },
+  {
+    "id": "collabora/WhisperLive",
+    "url": "https://github.com/collabora/WhisperLive",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 962
+  },
+  {
+    "id": "srbhr/Resume-Matcher",
+    "url": "https://github.com/srbhr/Resume-Matcher",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 963
+  },
+  {
+    "id": "microsoft/RD-Agent",
+    "url": "https://github.com/microsoft/RD-Agent",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 964
+  },
+  {
+    "id": "alibaba/page-agent",
+    "url": "https://github.com/alibaba/page-agent",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 965
+  },
+  {
+    "id": "streetwriters/notesnook",
+    "url": "https://github.com/streetwriters/notesnook",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 966
+  },
+  {
+    "id": "siddsachar/row-bot",
+    "url": "https://github.com/siddsachar/row-bot",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 967
+  },
+  {
+    "id": "arjun988/blender-skills",
+    "url": "https://github.com/arjun988/blender-skills",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 968
+  },
+  {
+    "id": "yetone/magpie",
+    "url": "https://github.com/yetone/magpie",
+    "categories": [
+      "ai-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 969
+  },
+  {
+    "id": "datawhalechina/all-in-rag",
+    "url": "https://github.com/datawhalechina/all-in-rag",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 970
+  },
+  {
+    "id": "SeemSeam/claude_codex_bridge",
+    "url": "https://github.com/SeemSeam/claude_codex_bridge",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 971
+  },
+  {
+    "id": "mcmonkeyprojects/SwarmUI",
+    "url": "https://github.com/mcmonkeyprojects/SwarmUI",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 972
+  },
+  {
+    "id": "metavoiceio/metavoice-src",
+    "url": "https://github.com/metavoiceio/metavoice-src",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 973
+  },
+  {
+    "id": "donnemartin/data-science-ipython-notebooks",
+    "url": "https://github.com/donnemartin/data-science-ipython-notebooks",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 974
+  },
+  {
+    "id": "ansible/awx",
+    "url": "https://github.com/ansible/awx",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 975
+  },
+  {
+    "id": "yikart/AiToEarn",
+    "url": "https://github.com/yikart/AiToEarn",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 976
+  },
+  {
+    "id": "safing/portmaster",
+    "url": "https://github.com/safing/portmaster",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 977
+  },
+  {
+    "id": "peonist-ai/halogen-flash-server",
+    "url": "https://github.com/peonist-ai/halogen-flash-server",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 978
+  },
+  {
+    "id": "agmmnn/awesome-blender",
+    "url": "https://github.com/agmmnn/awesome-blender",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 979
+  },
+  {
+    "id": "jeecgboot/JeecgBoot",
+    "url": "https://github.com/jeecgboot/JeecgBoot",
+    "categories": [
+      "ai-engineering",
+      "rag-knowledge",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 980
+  },
+  {
+    "id": "langchain4j/langchain4j",
+    "url": "https://github.com/langchain4j/langchain4j",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 981
+  },
+  {
+    "id": "Gentleman-Programming/gentle-shell",
+    "url": "https://github.com/Gentleman-Programming/gentle-shell",
+    "categories": [
+      "software-engineering"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 982
+  },
+  {
+    "id": "yangjian102621/geekai",
+    "url": "https://github.com/yangjian102621/geekai",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 983
+  },
+  {
+    "id": "IAHispano/Applio",
+    "url": "https://github.com/IAHispano/Applio",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 984
+  },
+  {
+    "id": "ChristosChristofidis/awesome-deep-learning",
+    "url": "https://github.com/ChristosChristofidis/awesome-deep-learning",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 985
+  },
+  {
+    "id": "yusufkaraaslan/Skill_Seekers",
+    "url": "https://github.com/yusufkaraaslan/Skill_Seekers",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 986
+  },
+  {
+    "id": "PrefectHQ/fastmcp",
+    "url": "https://github.com/PrefectHQ/fastmcp",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 987
+  },
+  {
+    "id": "itsfatduck/optimizerDuck",
+    "url": "https://github.com/itsfatduck/optimizerDuck",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 988
+  },
+  {
+    "id": "autonomous-ai/Personal-AI-Computer",
+    "url": "https://github.com/autonomous-ai/Personal-AI-Computer",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 989
+  },
+  {
+    "id": "stride3d/stride",
+    "url": "https://github.com/stride3d/stride",
+    "categories": [
+      "game-development"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 990
+  },
+  {
+    "id": "AstrBotDevs/AstrBot",
+    "url": "https://github.com/AstrBotDevs/AstrBot",
+    "categories": [
+      "ai-engineering",
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 991
+  },
+  {
+    "id": "codexu/note-gen",
+    "url": "https://github.com/codexu/note-gen",
+    "categories": [
+      "rag-knowledge"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 992
+  },
+  {
+    "id": "QwenAudio/qwen-audio-agent",
+    "url": "https://github.com/QwenAudio/qwen-audio-agent",
+    "categories": [
+      "software-engineering",
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 993
+  },
+  {
+    "id": "nateraw/stable-diffusion-videos",
+    "url": "https://github.com/nateraw/stable-diffusion-videos",
+    "categories": [
+      "art-design"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 994
+  },
+  {
+    "id": "KoljaB/RealtimeTTS",
+    "url": "https://github.com/KoljaB/RealtimeTTS",
+    "categories": [
+      "content-creation"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 995
+  },
+  {
+    "id": "dmlc/xgboost",
+    "url": "https://github.com/dmlc/xgboost",
+    "categories": [
+      "research-data"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 996
+  },
+  {
+    "id": "waooAI/waoowaoo",
+    "url": "https://github.com/waooAI/waoowaoo",
+    "categories": [
+      "automation-business"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 997
+  },
+  {
+    "id": "wrong-nebula/sculta",
+    "url": "https://github.com/wrong-nebula/sculta",
+    "categories": [
+      "mcp-agents"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 998
+  },
+  {
+    "id": "zoicware/RemoveWindowsAI",
+    "url": "https://github.com/zoicware/RemoveWindowsAI",
+    "categories": [
+      "security-privacy"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 999
+  },
+  {
+    "id": "najmuzzaman-mohammad/gawkbot",
+    "url": "https://github.com/najmuzzaman-mohammad/gawkbot",
+    "categories": [
+      "local-ai-beginners"
+    ],
+    "kind": "repository",
+    "verification": "unverified_seed",
+    "stars": null,
+    "license": null,
+    "mode": "source-only",
+    "curated_order": 1000
   }
 ]

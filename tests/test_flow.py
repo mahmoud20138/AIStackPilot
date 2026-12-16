@@ -45,3 +45,13 @@ class SetupFlow(unittest.TestCase):
             plan['start_mode'] = 'other'
             with self.assertRaises(ValueError):
                 aiwa.validate(plan)
+
+
+    def test_tui_edits_both_directions(self):
+        profiles=['ai-engineering']
+        rows=[x for x in aiwa.tools()+aiwa.catalog() if 'core' in x['categories'] or set(x['categories']) & set(profiles)]
+        added=next(i for i,x in enumerate(rows,1) if x['id']=='model-evaluation-stack')
+        with patch('builtins.input',side_effect=['autopilot','1','base',f'-1,+{added}','']), patch('builtins.print'):
+            p=aiwa.tui_plan()
+        self.assertNotIn('autopilot-kit',[a['id'] for a in p['actions']])
+        self.assertIn('model-evaluation-stack',[a['id'] for a in p['actions']])

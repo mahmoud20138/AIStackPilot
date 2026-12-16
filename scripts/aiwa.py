@@ -5,7 +5,7 @@ from pathlib import Path
 import starter
 ROOT=Path(__file__).resolve().parents[1]
 HOME=Path(os.environ.get('AIWA_HOME',str(Path.home()/'.aiwa'))).expanduser().resolve()
-LIMITS={'base':20,'mid':50,'pro':100,'pro-max':200}
+LIMITS={'base':20,'mid':50,'pro':100,'pro-max':400}
 PROFILES=['ai-engineering','rag-knowledge','software-engineering','art-design','content-creation','research-data','automation-business','mcp-agents','security-privacy','local-ai-beginners','game-development']
 ENV_KEYS={'OpenAI':'OPENAI_API_KEY','Anthropic':'ANTHROPIC_API_KEY','Google Gemini':'GEMINI_API_KEY','OpenRouter':'OPENROUTER_API_KEY','Hugging Face':'HF_TOKEN','Groq':'GROQ_API_KEY','Mistral':'MISTRAL_API_KEY','Together':'TOGETHER_API_KEY','GitHub':'GH_TOKEN','Azure OpenAI':'AZURE_OPENAI_API_KEY','DeepSeek':'DEEPSEEK_API_KEY','Cohere':'COHERE_API_KEY','xAI':'XAI_API_KEY','Fireworks':'FIREWORKS_API_KEY','Tavily':'TAVILY_API_KEY'}
 TOPICS=dict(zip(PROFILES,['llm','rag','ai-coding','stable-diffusion','text-to-speech','machine-learning','automation','mcp','ai-security','local-llm','game-development']))
@@ -16,7 +16,11 @@ def write_json(p,x):
     p=Path(p); p.parent.mkdir(parents=True,exist_ok=True); t=p.with_name(p.name+'.tmp'); t.write_text(json.dumps(x,indent=2,ensure_ascii=False)+'\n',encoding='utf-8'); t.replace(p)
 def catalog(live=False):
     p=HOME/'live-catalog.json' if live and (HOME/'live-catalog.json').exists() else ROOT/'catalog/repositories.json'
-    data=read_json(p); return [x for x in data if valid_repo(x.get('id')) and not x.get('archived')]
+    data=read_json(p); rows=[x for x in data if valid_repo(x.get('id')) and not x.get('archived')]
+    # The previous 500-entry live snapshot is incomplete under the new catalog cap.
+    if live and p==HOME/'live-catalog.json' and len({x['id'].lower() for x in rows})<1000:
+        return catalog(False)
+    return rows
 def tools(): return read_json(ROOT/'catalog/tools.json')
 def providers(): return {name:{'environment_variable':key,'configured':bool(os.environ.get(key))} for name,key in ENV_KEYS.items()}
 def safe_run(args,**kwargs):
@@ -156,22 +160,27 @@ def tui_plan():
     level = input('Level [base/mid/pro/pro-max]: ').strip() or 'base'
     if level not in LIMITS:
         raise ValueError('Unknown level')
+    candidates = [x for x in tools()+catalog() if 'core' in x['categories'] or set(x['categories']) & set(profiles)]
+    recommended = set(setup_ids('autopilot', profiles, level, hw=hw)) if mode == 'autopilot' else set()
+    # Include cross-profile essentials selected by the planner.
+    candidates += [x for x in tools() if x['id'] in recommended and x['id'] not in {r['id'] for r in candidates}]
+    for i, item in enumerate(candidates, 1):
+        print(f"[{'x' if item['id'] in recommended else ' '}] {i:3}. {item['id']} ({item['kind']})")
     if mode == 'manual':
-        print('Tool IDs:', ', '.join(x['id'] for x in tools()))
-        chosen = input('Exact IDs or owner/repo names separated by spaces: ').split()
-        ids = setup_ids(mode, profiles, level, chosen=chosen)
+        raw = input('Select row numbers or exact IDs (spaces or commas): ').replace(',', ' ').split()
+        ids = [candidates[int(x)-1]['id'] if x.isdigit() and 1 <= int(x) <= len(candidates) else x for x in raw]
     else:
-        ids = setup_ids(mode, profiles, level, hw=hw)
-        for i, name in enumerate(ids, 1):
-            print(i, name)
-        raw = input('Exclude numbers separated by commas, blank for none: ')
-        skip = {int(x) for x in raw.split(',') if x.strip()}
-        if any(i < 1 or i > len(ids) for i in skip):
-            raise ValueError('Invalid exclusion')
-        ids = [x for i, x in enumerate(ids, 1) if i not in skip]
+        raw = input('Edit checklist: -N removes, +N adds; plain N removes; blank keeps selection: ')
+        for entry in raw.replace(',', ' ').split():
+            n = int(entry.lstrip('+-'))
+            if not 1 <= n <= len(candidates): raise ValueError('Invalid checklist number')
+            item = candidates[n-1]['id']
+            if entry.startswith('+'): recommended.add(item)
+            else: recommended.discard(item)
+        ids = [x['id'] for x in candidates if x['id'] in recommended]
     print('Model suggestions:', models(hw))
-    tag = input('Optional model tag, blank for none: ').strip()
-    return guided_plan(profiles, level, mode, ids, model_tags=[tag] if tag else [])
+    tags = input('Optional model tags (spaces or commas), blank for none: ').replace(',', ' ').split()
+    return guided_plan(profiles, level, mode, ids, model_tags=tags)
 
 
 def native_command(t,hw):
@@ -233,13 +242,13 @@ def validate(p):
     if p['hardware']['os']!=platform.system() or p['hardware']['arch']!=platform.machine(): raise ValueError('Plan belongs to a different platform')
     check_model_budget([a['id'].removeprefix('model:') for a in p['actions'] if a['kind']=='model'], hardware())
     # Reject custom command injection: recipes are reconstructed from bundled catalog.
-    table={x['id']:x for x in tools()}; seen=set()
+    table={x['id']:x for x in tools()}; repo_ids={x['id'] for x in catalog(p.get('live_catalog',False))}; seen=set()
     for a in p['actions']:
         k=a['kind']; i=a['id']
         if i in seen: raise ValueError('Duplicate action: '+i)
         seen.add(i)
         if k=='repository':
-            if i not in {x['id'] for x in catalog(p.get('live_catalog',False))} or not valid_repo(i) or a.get('url')!='https://github.com/'+i or a['mode']!='source-only': raise ValueError('Invalid source action')
+            if i not in repo_ids or not valid_repo(i) or a.get('url')!='https://github.com/'+i or a['mode']!='source-only': raise ValueError('Invalid source action')
             if a['commands']!=[['git','clone','--no-recurse-submodules','https://github.com/'+i+'.git',str(repo_path(i))]]: raise ValueError('Repository command mismatch')
         elif k=='model':
             tag=i.removeprefix('model:'); allowed={m['tag'] for m in models(p['hardware'])}
@@ -251,14 +260,28 @@ def validate(p):
             if a['commands']!=expected['commands']: raise ValueError('Recipe command mismatch')
             if a['mode'] not in (expected['mode'],'existing'): raise ValueError('Recipe mode mismatch')
     return True
-def show_plan(p):
+def checklist(p):
+    lines = []
     if p.get('review_mode'):
-        print('Autopilot review | Starting selection:', p['start_mode'])
-    print(f"{p['level'].upper()} | {len(p['actions'])} components | {', '.join(p['profiles'])} | {p['hardware']['os']}\n{p['warning']}")
+        lines.append('Autopilot review | Starting selection: '+p['start_mode'])
+    lines.append(f"{p['level'].upper()} | {len(p['actions'])} selected components | {', '.join(p['profiles'])} | {p['hardware']['os']}")
+    lines.append(p['warning'])
     for n,a in enumerate(p['actions'],1):
-        print(f"{n:3}. {a['id']} [{a['mode']}] {a.get('url') or ''}\n     {a.get('note','')}")
-        for c in a['commands']: print('     '+json.dumps(c,ensure_ascii=False))
-    print('Plan SHA256:',p['digest']); print('Model recommendations:',json.dumps(p['model_recommendations']))
+        lines.append(f"[x] {n:3}. {a['id']} [{a['mode']}] {a.get('url') or ''}")
+        if a.get('note'): lines.append('    '+a['note'])
+        for cmd in a['commands']: lines.append('    '+json.dumps(cmd,ensure_ascii=False))
+        for name in a.get('create',[]): lines.append('    Write: '+str(Path(a['project'])/name))
+        if a['mode']=='configuration-only':
+            suffix={'api':'providers.json','mcp':a['id']+'.json','skill':'ai-workstation-architect/'}[a['kind']]
+            lines.append('    Export: '+str(HOME/'exports'/'RUN_ID'/a['id']/suffix))
+    lines.append('Plan SHA256: '+p['digest'])
+    lines.append('Model recommendations: '+json.dumps(p['model_recommendations']))
+    lines.append('Checked means included in the proposed plan, not installed. Transitive dependencies and vendor prompts may vary.')
+    return '\n'.join(lines)+'\n'
+
+def show_plan(p):
+    print(checklist(p),end='')
+
 def approve(p):
     if not sys.stdin.isatty(): raise PermissionError('Installation requires an interactive human approval. Use the web dashboard or terminal.')
     show_plan(p); phrase='INSTALL '+p['digest'][:12]; return p['digest'] if input('Type '+phrase+' to approve this exact plan: ')==phrase else None
@@ -331,21 +354,22 @@ def discover():
     """Rank public GitHub search results by stars across AI-focused topics; no code execution."""
     collected={}; token=os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN'); errors=[]
     for profile,topic in TOPICS.items():
-        q=urllib.parse.urlencode({'q':f'topic:{topic} stars:>100 archived:false fork:false','sort':'stars','order':'desc','per_page':100})
-        headers={'Accept':'application/vnd.github+json','User-Agent':'AIWA-catalog'}
-        if token: headers['Authorization']='Bearer '+token
-        try:
-            with urllib.request.urlopen(urllib.request.Request('https://api.github.com/search/repositories?'+q,headers=headers),timeout=25) as r: data=json.load(r)
-            for item in data.get('items',[]):
-                name=item.get('full_name');
-                if not valid_repo(name) or item.get('archived') or item.get('fork'): continue
-                k=name.lower(); row=collected.setdefault(k,{'id':name,'url':'https://github.com/'+name,'categories':[],'kind':'repository','mode':'source-only','verification':'github-metadata-only','stars':item.get('stargazers_count',0),'license':(item.get('license') or {}).get('spdx_id'),'pushed_at':item.get('pushed_at'),'archived':False}); row['categories'].append(profile)
-        except (OSError,ValueError) as exc: errors.append(profile+': '+str(exc))
-        time.sleep(2 if token else 7)
-    ranked=sorted(collected.values(),key=lambda r:(-r['stars'],r['id'].lower()))[:500]
-    if len(ranked)==500 and not errors: write_json(HOME/'live-catalog.json',ranked)
+        for page in (1,2):
+            q=urllib.parse.urlencode({'q':f'topic:{topic} stars:>100 archived:false fork:false','sort':'stars','order':'desc','per_page':100,'page':page})
+            headers={'Accept':'application/vnd.github+json','User-Agent':'AIWA-catalog'}
+            if token: headers['Authorization']='Bearer '+token
+            try:
+                with urllib.request.urlopen(urllib.request.Request('https://api.github.com/search/repositories?'+q,headers=headers),timeout=25) as r: data=json.load(r)
+                for item in data.get('items',[]):
+                    name=item.get('full_name');
+                    if not valid_repo(name) or item.get('archived') or item.get('fork'): continue
+                    k=name.lower(); row=collected.setdefault(k,{'id':name,'url':'https://github.com/'+name,'categories':[],'kind':'repository','mode':'source-only','verification':'github-metadata-only','stars':item.get('stargazers_count',0),'license':(item.get('license') or {}).get('spdx_id'),'pushed_at':item.get('pushed_at'),'archived':False}); row['categories'].append(profile)
+            except (OSError,ValueError) as exc: errors.append(profile+' page '+str(page)+': '+str(exc))
+            time.sleep(2 if token else 7)
+    ranked=sorted(collected.values(),key=lambda r:(-r['stars'],r['id'].lower()))[:1000]
+    if len(ranked)==1000 and not errors: write_json(HOME/'live-catalog.json',ranked)
     elif ranked: write_json(HOME/'partial-live-catalog.json',ranked)
-    return {'count':len(ranked),'complete_500':len(ranked)==500 and not errors,'saved_to':str(HOME/('live-catalog.json' if len(ranked)==500 and not errors else 'partial-live-catalog.json')) if ranked else None,'errors':errors,'method':'stars descending among results of 11 topic queries, not global ranking'}
+    return {'count':len(ranked),'complete_1000':len(ranked)==1000 and not errors,'saved_to':str(HOME/('live-catalog.json' if len(ranked)==1000 and not errors else 'partial-live-catalog.json')) if ranked else None,'errors':errors,'method':'stars descending among results of 22 paginated topic queries, not global ranking'}
 def bundle_create(p,folder):
     validate(p); folder=Path(folder).resolve(); folder.mkdir(parents=True,exist_ok=True); m={'format':1,'files':{},'note':'Git source bundles only; package installers and model weights not included.'}
     for a in p['actions']:
@@ -412,6 +436,7 @@ def cli():
     ap=argparse.ArgumentParser(description=__doc__); sub=ap.add_subparsers(dest='cmd',required=True)
     for x in ['scan','catalog','discover','doctor','providers','tui','web','history']: sub.add_parser(x)
     p=sub.add_parser('plan'); p.add_argument('--mode',choices=['manual','autopilot']); p.add_argument('--project'); p.add_argument('--profiles',nargs='+',choices=PROFILES,default=['ai-engineering']); p.add_argument('--level',choices=LIMITS,default='base'); p.add_argument('--include',nargs='*'); p.add_argument('--exclude',nargs='*'); p.add_argument('--model',action='append'); p.add_argument('--live',action='store_true'); p.add_argument('--offline',action='store_true'); p.add_argument('--out',default='aiwa-plan.json')
+    p=sub.add_parser('checklist'); p.add_argument('plan'); p.add_argument('--out')
     p=sub.add_parser('apply'); p.add_argument('plan'); p.add_argument('--bundle')
     p=sub.add_parser('bundle'); p.add_argument('plan'); p.add_argument('folder')
     for x in ['rollback','uninstall']: p=sub.add_parser(x); p.add_argument('run_id')
@@ -446,6 +471,10 @@ def cli():
         write_json(a.out,p)
         show_plan(p)
         print('Saved',a.out)
+    elif a.cmd=='checklist':
+        p=read_json(a.plan); validate(p); content=checklist(p)
+        if a.out: Path(a.out).write_text(content,encoding='utf-8'); print('Saved',a.out)
+        else: print(content,end='')
     elif a.cmd=='apply': p=read_json(a.plan); r=apply(p,approve(p),a.bundle); print(json.dumps(r['results'],indent=2)); return 1 if any(x['status']=='failed' for x in r['results']) else 0
     elif a.cmd=='bundle':
         p=read_json(a.plan); show_plan(p)

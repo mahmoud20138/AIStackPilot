@@ -18,7 +18,7 @@ HTML=r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 #step h2{margin:0;color:var(--accent)}
 #chooser .grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 #hardware .choice{cursor:default}#hardware .stat{overflow-wrap:anywhere}
-#selection,#review,#step{scroll-margin-top:20px}
+#selection,#review,#step{scroll-margin-top:20px}#actions{max-height:560px;overflow:auto;padding-right:8px}.review-row{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:8px 0}.review-row details{flex:1;min-width:0;border:0;padding:0}.review-row>input{margin-top:5px}.group-title{font-size:12px;color:var(--muted);padding:10px 12px;background:#0b1424;font-weight:700;position:sticky;top:0}.mode-automatic{color:#85bee9}.mode-source-only{color:#f7d38b}.mode-configuration-only{color:#c9b6fa}.mode-existing{color:#80ddbc}.mode-manual{color:#f3cb8a}
 @media(max-width:600px){main,header,section{padding:14px}header{gap:14px;font-size:12px}input[type=text]{width:100%;min-width:0}.item{flex-wrap:wrap}.grid{grid-template-columns:1fr 1fr}.choice{padding:9px;min-width:0;overflow-wrap:anywhere}.stat{font-size:18px}.row>*{max-width:100%}}
 </style></head><body><header><strong>AISTACKPILOT / WORKSTATION ARCHITECT</strong><small>LOCAL · APPROVAL REQUIRED</small></header><main><h1>Build your AI workstation.</h1><p class="muted">Start with your own list or let Autopilot suggest tools for your project.</p><div id="hardware" class="grid"></div>
 <section id="chooser"><h2>How would you like to start?</h2>
@@ -29,7 +29,7 @@ HTML=r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 <small>Both options continue to Autopilot planning. Nothing installs until you approve.</small></section>
 <div id="wizard" hidden>
 <section id="step" tabindex="-1"><h2>Autopilot · Project setup</h2><button id="back">Change mode</button><div id="origin"></div></section>
-<section><h2>01 / Profiles</h2><div id="profiles" class="grid"></div><h2 style="margin-top:24px">02 / Installation level</h2><div id="levels" class="grid"></div><p class="muted">Targets are component caps, not guarantees. A source checkout is not a configured application.</p><div class="row"><label><input id="live" type="checkbox"> Use downloaded GitHub ranking</label><button id="recommend" class="primary">Generate recommendations</button><button id="refresh">Refresh live catalog</button></div><p id="refreshStatus" class="muted"></p></section><section id="selection" hidden tabindex="-1"><h2>03 / Choose components</h2><label>Autopilot project folder <input type="text" id="project" placeholder="Absolute path (optional)"></label><p class="muted">When autopilot-kit is selected, project instructions and skills go here. Leave blank for ~/AIStackPilot-project. Existing conflicting instructions skip the kit.</p><div class="row"><input id="search" type="text" placeholder="Search repositories or tools"><select id="filter"><option value="all">All components</option><option value="selected">Selected only</option><option value="repo">Repositories</option><option value="tools">Tools & integrations</option></select><button id="clear">Clear selection</button><span id="count" class="muted"></span></div><div id="catalog"></div><h2 style="margin-top:24px">Optional local models</h2><div id="models" class="grid"></div><p class="muted">Model downloads are opt-in. Hardware recommendations are estimates.</p><button class="primary" id="preview">Review exact plan</button></section><section id="review" hidden><h2>04 / Autopilot review</h2><p class="warn" id="warning"></p><p id="summary"></p><div id="actions"></div><p>Type the exact approval phrase below. This will execute the reviewed online plan locally. Vendor package managers may prompt for permissions or license terms.</p><div class="row"><input id="approval" type="text" autocomplete="off"><button class="primary" id="install" disabled>Approve & install</button><button id="download">Save plan JSON</button></div><small id="phrase"></small></section></div><p role="alert" id="error"></p><section><h2>Execution and diagnostics</h2><div class="row"><button id="doctor">Check workstation</button><button id="history">Run history</button></div><pre id="log">No installation started.</pre></section><footer>AIWA · Data stays on this PC. The dashboard does not activate exported MCP configs or transmit API keys. Close the server when finished.</footer></main><script>
+<section><h2>01 / Profiles</h2><div id="profiles" class="grid"></div><h2 style="margin-top:24px">02 / Installation level</h2><div id="levels" class="grid"></div><p class="muted">Targets are component caps, not guarantees. A source checkout is not a configured application.</p><div class="row"><label><input id="live" type="checkbox"> Use downloaded GitHub ranking</label><button id="recommend" class="primary">Generate recommendations</button><button id="refresh">Refresh live catalog</button></div><p id="refreshStatus" class="muted"></p></section><section id="selection" hidden tabindex="-1"><h2>03 / Installation checklist</h2><label>Autopilot project folder <input type="text" id="project" placeholder="Absolute path (optional)"></label><p class="muted">When autopilot-kit is selected, project instructions and skills go here. Leave blank for ~/AIStackPilot-project. Existing conflicting instructions skip the kit.</p><div class="row"><input id="search" type="text" placeholder="Search repositories or tools"><select id="category" aria-label="Filter by category"><option value="profiles">My selected profiles + core</option><option value="all">All categories</option><option value="core">Core essentials</option></select><select id="filter" aria-label="Filter by component type"><option value="all">All components</option><option value="selected">Selected only</option><option value="repo">Repositories</option><option value="tools">Tools & integrations</option></select><button id="selectVisible">Select visible</button><button id="deselectVisible">Deselect visible</button><button id="clear">Clear all</button><span id="count" class="muted"></span></div><p class="muted">Checked rows are included; unchecked rows will not be installed, cloned or exported. Filters only change visibility. Repository options clone source only; manual items are vendor instructions. Bulk selection is never approval.</p><div id="catalog"></div><h2 style="margin-top:24px">Optional local models</h2><div id="models" class="grid"></div><p class="muted">Model downloads are opt-in. Hardware recommendations are estimates.</p><button class="primary" id="preview">Review exact plan</button></section><section id="review" hidden><h2>04 / Autopilot review</h2><p class="warn" id="warning"></p><p id="summary"></p><p class="muted">Review every checked action. Expand an item to see commands, project files, and destination. Uncheck an item to remove it and regenerate the plan; the approval code changes.</p><div id="actions"></div><p>Type the exact approval phrase below. This will execute the reviewed online plan locally. Vendor package managers may prompt for permissions or license terms.</p><div class="row"><input id="approval" type="text" autocomplete="off"><button class="primary" id="install" disabled>Approve & install</button><button id="download">Save plan JSON</button><button id="downloadChecklist">Save checklist TXT</button></div><small id="phrase"></small></section></div><p role="alert" id="error"></p><section><h2>Execution and diagnostics</h2><div class="row"><button id="doctor">Check workstation</button><button id="history">Run history</button></div><pre id="log">No installation started.</pre></section><footer>AIWA · Data stays on this PC. The dashboard does not activate exported MCP configs or transmit API keys. Close the server when finished.</footer></main><script>
 const TOKEN=__TOKEN__;const $=id=>document.getElementById(id);let startMode=null,revision=0,data,items=[],selected=new Set(),plan=null,modelSelected=new Set(),busy=false;
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 async function api(path,payload){const opt=payload===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-AIWA-Token':TOKEN},body:JSON.stringify(payload)};let r=await fetch(path,opt),x=await r.json();if(!r.ok)throw Error(x.error||r.statusText);return x}
@@ -37,14 +37,34 @@ function invalidate(){revision++;plan=null;$('review').hidden=true;$('approval')
 function checkedProfiles(){return [...document.querySelectorAll('#profiles input:checked')].map(x=>x.value)}
 function level(){return document.querySelector('#levels input:checked').value}
 function choice(parent,txt,val,type,name,checked,cb){let label=el('label',undefined,'choice'),i=el('input');i.type=type;i.name=name;i.value=val;i.checked=checked;i.onchange=cb;label.append(i,el('span',txt));parent.append(label)}
-function fillCatalog(){const q=$('search').value.toLowerCase(),f=$('filter').value,root=$('catalog');root.replaceChildren();let visible=items.filter(x=>(!q||(x.id+' '+x.categories.join(' ')).toLowerCase().includes(q))&&(f==='all'||f==='selected'&&selected.has(x.id)||f==='repo'&&x.kind==='repository'||f==='tools'&&x.kind!=='repository'));for(const x of visible){let row=el('label',undefined,'item'),i=el('input');i.type='checkbox';i.checked=selected.has(x.id);i.onchange=()=>{i.checked?selected.add(x.id):selected.delete(x.id);$('count').textContent=selected.size+' selected';invalidate();if(f==='selected'&&!i.checked)row.remove()};let d=el('div');d.append(el('strong',x.id),el('small',' · '+x.categories.join(', ')));row.append(i,d,el('span',x.kind==='repository'?'source only':x.kind,'tag'));root.append(row)}$('count').textContent=selected.size+' selected / '+items.length+' available'}
+function visibleItems(){
+  const q=$('search').value.toLowerCase(),f=$('filter').value,c=$('category').value,profiles=checkedProfiles();
+  return items.filter(x=>(!q||(x.id+' '+x.categories.join(' ')+' '+(x.packages||[]).join(' ')+' '+(x.package||'')+' '+(x.note||'')).toLowerCase().includes(q))&&(c==='all'||c==='profiles'&&(x.categories.includes('core')||x.categories.some(y=>profiles.includes(y))||selected.has(x.id))||x.categories.includes(c))&&(f==='all'||f==='selected'&&selected.has(x.id)||f==='repo'&&x.kind==='repository'||f==='tools'&&x.kind!=='repository'));
+}
+function fillCatalog(){
+  const root=$('catalog'),visible=visibleItems();root.replaceChildren();
+  const groups=[['Core essentials',x=>x.categories.includes('core')],['Software, agents, skills and integrations',x=>!x.categories.includes('core')&&x.kind!=='repository'],['Source repositories (not runnable installs)',x=>x.kind==='repository']];
+  for(const [name,belongs] of groups){
+    const group=visible.filter(belongs);if(!group.length)continue;
+    root.append(el('div',name+' · '+group.length,'group-title'));
+    for(const x of group){
+      let row=el('label',undefined,'item'),i=el('input');i.type='checkbox';i.checked=selected.has(x.id);i.value=x.id;
+      i.onchange=()=>{i.checked?selected.add(x.id):selected.delete(x.id);invalidate();fillCatalog()};
+      let d=el('div');d.append(el('strong',x.id),el('small',' · '+x.categories.join(', ')));
+      const extra=x.packages?.join(', ')||x.package||x.extension||x.image||x.note||'';
+      if(extra)d.append(el('div',extra,'muted'));
+      row.append(i,d,el('span',x.kind==='repository'?'source only':x.kind,'tag'));root.append(row)
+    }
+  }
+  $('count').textContent=selected.size+' selected / '+visible.length+' visible / '+items.length+' total';
+}
 function resetChoices(){
   invalidate();
   $('selection').hidden=true;
   selected.clear();
   modelSelected.clear();
   for(const box of document.querySelectorAll('#models input'))box.checked=false;
-  $('filter').value='all';$('search').value='';
+  $('filter').value='all';$('category').value='profiles';$('search').value='';
 }
 function start(mode){
   resetChoices();
@@ -72,10 +92,43 @@ async function recommendations(){
   $('filter').value=startMode==='manual'?'all':'selected';
   fillCatalog();$('selection').hidden=false;$('selection').focus();
 }
-async function init(){data=await api('/api/init');let h=data.hardware;for(let [label,value] of [['Platform',h.os+' '+h.arch],['Memory',(h.ram_gib??'Unknown')+' GiB'],['GPU',h.gpu.map(g=>g.name+(g.vram_gib?' · '+g.vram_gib+' GiB':'')).join(', ')||'Not detected'],['Disk free',h.free_disk_gib==null?'Unknown':h.free_disk_gib+' GiB']]){let d=el('div',undefined,'choice');let t=el('div');t.append(el('small',label),el('div',value,'stat'));d.append(t);$('hardware').append(d)}for(const p of data.profiles)choice($('profiles'),p.replaceAll('-',' '),p,'checkbox','profile',p==='ai-engineering',resetChoices);for(const [k,n] of Object.entries(data.levels))choice($('levels'),k.toUpperCase()+' · '+n,k,'radio','level',k==='base',resetChoices);for(const m of data.models)choice($('models'),m.tag+' · ~'+m.approx_disk_gib+' GiB',m.tag,'checkbox','model',false,e=>{e.target.checked?modelSelected.add(m.tag):modelSelected.delete(m.tag);invalidate()});$('hint').textContent=data.guide.hint+' '+data.guide.models+' local model options. Downloads are optional.';$('manual').disabled=$('auto').disabled=false}
+async function init(){data=await api('/api/init');let h=data.hardware;for(let [label,value] of [['Platform',h.os+' '+h.arch],['Memory',(h.ram_gib??'Unknown')+' GiB'],['GPU',h.gpu.map(g=>g.name+(g.vram_gib?' · '+g.vram_gib+' GiB':'')).join(', ')||'Not detected'],['Disk free',h.free_disk_gib==null?'Unknown':h.free_disk_gib+' GiB']]){let d=el('div',undefined,'choice');let t=el('div');t.append(el('small',label),el('div',value,'stat'));d.append(t);$('hardware').append(d)}for(const p of data.profiles){choice($('profiles'),p.replaceAll('-',' '),p,'checkbox','profile',p==='ai-engineering',resetChoices);let option=el('option',p.replaceAll('-',' '));option.value=p;$('category').append(option)}for(const [k,n] of Object.entries(data.levels))choice($('levels'),k.toUpperCase()+' · '+n,k,'radio','level',k==='base',resetChoices);for(const m of data.models)choice($('models'),m.tag+' · ~'+m.approx_disk_gib+' GiB',m.tag,'checkbox','model',false,e=>{e.target.checked?modelSelected.add(m.tag):modelSelected.delete(m.tag);invalidate()});$('hint').textContent=data.guide.hint+' '+data.guide.models+' local model options. Downloads are optional.';$('manual').disabled=$('auto').disabled=false}
 function wrap(fn){return async()=>{try{$('error').textContent='';await fn()}catch(e){$('error').textContent=e.message;$('error').scrollIntoView({block:'nearest'})}}}
-$('project').oninput=invalidate;$('recommend').onclick=wrap(recommendations);$('search').oninput=fillCatalog;$('filter').onchange=fillCatalog;$('clear').onclick=()=>{selected.clear();fillCatalog();invalidate()};$('live').onchange=resetChoices;
-$('preview').onclick=wrap(async()=>{if(busy)throw Error('Install running');invalidate();const request=revision;const next=await api('/api/plan',{mode:startMode,profiles:checkedProfiles(),level:level(),live:$('live').checked,project:$('project').value.trim(),ids:[...selected],models:[...modelSelected]});if(request!==revision)return;plan=next;$('review').hidden=false;$('warning').textContent=plan.warning;$('summary').textContent=plan.start_mode+' start · '+plan.actions.length+(plan.actions.length===1?' component · ':' components · ')+plan.actions.filter(a=>a.mode==='manual').length+' manual steps · SHA256 '+plan.digest;let root=$('actions');root.replaceChildren();for(let a of plan.actions){let d=el('details');d.append(el('summary',a.id+' — '+a.mode),el('p',a.note||''),el('pre',JSON.stringify(a.commands,null,2)));if(a.url){let link=el('a',a.url);link.href=a.url;link.target='_blank';link.rel='noopener noreferrer';d.append(link)}root.append(d)}$('phrase').textContent='INSTALL '+plan.digest.slice(0,12);$('approval').value='';$('install').disabled=true;$('review').scrollIntoView({behavior:'smooth'})});
+$('project').oninput=invalidate;$('recommend').onclick=wrap(recommendations);$('search').oninput=fillCatalog;$('filter').onchange=fillCatalog;$('category').onchange=fillCatalog;$('selectVisible').onclick=()=>{for(const x of visibleItems())selected.add(x.id);invalidate();fillCatalog()};$('deselectVisible').onclick=()=>{for(const x of visibleItems())selected.delete(x.id);invalidate();fillCatalog()};$('clear').onclick=()=>{selected.clear();fillCatalog();invalidate()};$('live').onchange=resetChoices;
+function actionDetails(a){
+  const lines=[];for(const c of a.commands)lines.push(JSON.stringify(c));
+  for(const f of a.create||[])lines.push('Write: '+a.project+'/'+f);
+  if(a.mode==='configuration-only'){
+    const name=a.kind==='api'?'providers.json':a.kind==='skill'?'ai-workstation-architect/':a.id+'.json';
+    lines.push('Export: '+plan.home+'/exports/RUN_ID/'+a.id+'/'+name);
+  }
+  if(!lines.length)lines.push('No automatic command.');
+  return lines.join('\n');
+}
+async function preview(){
+  if(busy)throw Error('Install running');invalidate();const request=revision;
+  const next=await api('/api/plan',{mode:startMode,profiles:checkedProfiles(),level:level(),live:$('live').checked,project:$('project').value.trim(),ids:[...selected],models:[...modelSelected]});
+  if(request!==revision)return;plan=next;$('review').hidden=false;$('warning').textContent=plan.warning;
+  const modes=['automatic','source-only','configuration-only','existing','manual'];
+  $('summary').textContent=plan.start_mode+' start · '+plan.actions.length+' checked · '+modes.map(m=>plan.actions.filter(a=>a.mode===m).length+' '+m).join(' · ');
+  let root=$('actions');root.replaceChildren();
+  for(let a of plan.actions){
+    let row=el('div',undefined,'review-row'),box=el('input');box.type='checkbox';box.checked=true;box.setAttribute('aria-label','Include '+a.id);
+    box.onchange=wrap(async()=>{if(busy){box.checked=true;return}if(box.checked)return;
+      if(a.kind==='model'){modelSelected.delete(a.id.slice(6));for(const i of document.querySelectorAll('#models input'))i.checked=modelSelected.has(i.value)}
+      else selected.delete(a.id);fillCatalog();
+      if(!selected.size&&!modelSelected.size){invalidate();$('selection').scrollIntoView({block:'nearest'});return}
+      await preview()
+    });
+    let d=el('details');let summary=el('summary',a.id+' — '+a.mode,'mode-'+a.mode);
+    d.append(summary,el('p',a.note||''),el('pre',actionDetails(a)));
+    if(a.url){let link=el('a',a.url);link.href=a.url;link.target='_blank';link.rel='noopener noreferrer';d.append(link)}
+    row.append(box,d);root.append(row)
+  }
+  $('phrase').textContent='INSTALL '+plan.digest.slice(0,12);$('approval').value='';$('install').disabled=true;$('review').scrollIntoView({behavior:'smooth'})
+}
+$('preview').onclick=wrap(preview);
+$('downloadChecklist').onclick=()=>{if(!plan)return;const lines=['AIStackPilot installation checklist','Plan SHA256: '+plan.digest,plan.warning,''];for(const a of plan.actions)lines.push('[x] '+a.id+' ['+a.mode+']',a.note||'',a.url||'',actionDetails(a),'');lines.push('Checked means proposed, not installed. Transitive vendor dependencies may vary.');let u=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));let a=el('a');a.href=u;a.download='aiwa-checklist.txt';a.click();URL.revokeObjectURL(u)};
 $('approval').oninput=()=>{$('install').disabled=!plan||busy||$('approval').value!==$('phrase').textContent};$('download').onclick=()=>{if(!plan)return;let u=URL.createObjectURL(new Blob([JSON.stringify(plan,null,2)],{type:'application/json'}));let a=el('a');a.href=u;a.download='aiwa-plan.json';a.click();URL.revokeObjectURL(u)};
 $('install').onclick=wrap(async()=>{if(!plan)return;await api('/api/install',{digest:plan.digest,phrase:$('approval').value});busy=true;$('install').disabled=true;$('log').textContent='Starting approved plan…';poll()});async function poll(){try{let x=await api('/api/status');$('log').textContent=x.log.join('\n');busy=x.running;if(busy)setTimeout(poll,1000);else invalidate()}catch(e){$('error').textContent=e.message}}
 $('doctor').onclick=wrap(async()=>{$('log').textContent=JSON.stringify(await api('/api/doctor'),null,2)});$('history').onclick=wrap(async()=>{$('log').textContent=JSON.stringify(await api('/api/history'),null,2)});
