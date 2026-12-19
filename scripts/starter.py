@@ -1,4 +1,4 @@
-"""Project-local skill kit. Writes only into the chosen folder; never edits client settings."""
+"""Project-local, offline instruction pack. Never modify global client settings."""
 import hashlib
 import json
 from pathlib import Path
@@ -6,10 +6,11 @@ from pathlib import Path
 SOURCE = Path(__file__).resolve().parents[1] / 'catalog' / 'starter.json'
 ENTRY = """# AIStackPilot project workflow
 
-For every task in this folder, use the local lead skill at
-`.aistackpilot/skills/autopilot/SKILL.md`. Pick one relevant specialist,
-verify the result and respect the user's scope. Never enter installation
-approvals on the user's behalf. If the lead is already loaded, continue.
+For every incoming task, use Autopilot as project lead. Before working, read
+`.aistackpilot/skills/autopilot/SKILL.md` relative to this project root.
+Apply its routing table, invoke relevant specialists and verify the outcome.
+If already loaded for this task, continue without invoking it twice.
+Respect user scope and host permissions. Never enter installation approvals.
 """
 CLIENTS = ('AGENTS.md', 'CLAUDE.md', 'GEMINI.md')
 
@@ -18,14 +19,14 @@ def files():
     data = json.loads(SOURCE.read_text(encoding='utf-8'))
     result = {name: ENTRY.encode() for name in CLIENTS}
     for name, body in data.items():
-        parts = name.split('/')
-        if (any(p in ('', '.', '..') for p in parts) or ':' in name or '\\' in name
-                or not (name.endswith(('.md', '.txt')) or name == '.gitignore')):
-            raise ValueError('Invalid project resource: ' + name)
+        if (any(p in ('', '.', '..') for p in name.split('/')) or
+                ':' in name or '\\' in name or
+                not (name.endswith(('.md', '.txt')) or name == '.gitignore')):
+            raise ValueError('Invalid project resource')
         result['.aistackpilot/' + name] = body.encode()
     result['.aistackpilot/.claude-plugin/plugin.json'] = json.dumps({
-        'name': 'aistackpilot', 'version': '0.3.0',
-        'description': 'Project-local lead and specialist skills'
+        'name': 'aistackpilot', 'version': '0.2.0',
+        'description': 'Project-local Autopilot and specialist skills'
     }, indent=2).encode()
     return result
 
@@ -47,16 +48,14 @@ def check(root, data):
         raise ValueError('Project has AGENTS.override.md')
     for folder in ('.agents/skills', '.claude/skills', '.opencode/skills', '.gemini/skills'):
         for name in data:
-            if name.endswith('/SKILL.md'):
-                skill = name.split('/')[-2]
-                if (root / folder / skill).exists():
-                    raise ValueError('Matching native skill in ' + folder + ': ' + skill)
+            if name.endswith('/SKILL.md') and (root / folder / name.split('/')[-2]).exists():
+                raise ValueError('Matching native skill in ' + folder + ': ' + name.split('/')[-2])
     missing = []
     for name, body in data.items():
         path = target(root, name)
         if not path.exists():
             missing.append(name)
-        elif not path.is_file() or path.read_bytes() != body:
+        elif not path.is_file() or path.stat().st_size != len(body) or path.read_bytes() != body:
             raise ValueError('Existing file differs: ' + str(path))
     return missing
 
@@ -65,15 +64,15 @@ def action(project):
     root = Path(project).expanduser().resolve()
     data = files()
     skills = sorted(n.split('/')[-2] for n in data if n.endswith('/SKILL.md'))
-    manifest = {n: hashlib.sha256(b).hexdigest() for n, b in data.items()}
-    note = ('Project: ' + str(root) + '. Writes instruction files and .aistackpilot/ skills: '
-            + ', '.join(skills) + '. No hooks or global client changes.')
+    manifest = {n: hashlib.sha256(b).hexdigest() for n,b in data.items()}
+    note = (f'Project: {root}. Write AGENTS.md, CLAUDE.md, GEMINI.md and .aistackpilot/ '
+            'for project-level routing. No hooks. Skills: ' + ', '.join(skills))
     try:
         missing = check(root, data)
         mode = 'automatic' if missing else 'existing'
     except (ValueError, OSError) as exc:
         mode, missing = 'manual', []
-        note += '. Skipped kit: ' + str(exc) + '. Choose another folder or merge manually.'
+        note += f'. Skipped entire kit: {exc}. Choose another folder or merge manually.'
     return dict(project=str(root), manifest=manifest, create=missing, mode=mode, note=note)
 
 
@@ -84,7 +83,7 @@ def install(a, result, save):
         raise ValueError('Project changed. Replan before installing.')
     data = files()
     result['created_files'] = []
-    # Write specialist skills first; activate project instructions last.
+    # Write specialist resources first and activate project instructions last.
     for name in sorted(a['create'], key=lambda n: n in CLIENTS):
         path = target(root, name)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -94,4 +93,15 @@ def install(a, result, save):
         save()
     if check(root, data):
         raise ValueError('Project kit incomplete')
-    result.update(status='installed', note='Open the folder in your agent: ' + str(root))
+    result.update(status='installed', note='Open project folder in your agent: ' + str(root))
+
+
+def rollback_files(a, result):
+    root = Path(a['project'])
+    known = files()
+    for name in result.get('created_files', []):
+        if name not in known or name not in a['create']:
+            raise ValueError('Unknown managed resource')
+        path = target(root, name)
+        if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == a['manifest'][name]:
+            yield path
