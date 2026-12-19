@@ -2,7 +2,7 @@
 """AIStackPilot: a small, approval-gated installer for curated AI-agent plugins.
 
 Python 3.10+, standard library only. No repository clones, model downloads,
-shell pipelines or automatic activation of third-party services.
+shell pipelines or unattended approvals.
 """
 import argparse
 import datetime as dt
@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 import starter
+import setup_plugins
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = Path(os.environ.get('AIWA_HOME', str(Path.home() / '.aiwa'))).expanduser().resolve()
@@ -104,11 +105,11 @@ def native_command(p, hw):
         if p.get('brew'):
             return ['brew', 'install', p['brew']]
     if hw['os'] == 'Linux' and exe.get('apt-get') and p.get('apt'):
-        return ['apt-get', 'install', '-y', p['apt']]
+        return ['apt-get', 'install', '-y', p['apt']] + (['npm'] if p['id'] == 'node' else [])
     return None
 
 
-def action_for(p, hw, project=None):
+def action_for(p, hw, project=None, setup=True):
     """Build an action from catalog data only; never from a saved plan's commands."""
     kind = p['kind']
     a = {'id': p['id'], 'kind': kind, 'group': p.get('group', ''), 'mode': 'automatic',
@@ -128,7 +129,7 @@ def action_for(p, hw, project=None):
         a['url'] = p.get('url')
         if hw['executables'].get(p['exe']):
             a.update(mode='existing', note='Already detected; left unchanged.')
-        elif not hw['executables'].get('npm'):
+        elif not hw['executables'].get('npm') and not (setup and not hw['executables'].get('node') and native_command(plugin_map()['node'], hw)):
             a.update(mode='manual', note='npm is not on PATH. Install Node.js first.')
         else:
             a['commands'] = [['npm', 'install', '-g', '--ignore-scripts', p['package']]]
@@ -147,6 +148,8 @@ def action_for(p, hw, project=None):
                  url=p.get('url'), command=p.get('command'), args=p.get('args', []))
     else:
         raise ValueError('Unknown plugin kind: ' + kind)
+    if setup and kind in ('skill', 'reference', 'mcp'):
+        setup_plugins.configure(a, p)
     return a
 
 
@@ -156,7 +159,7 @@ def digest(p):
                                      ensure_ascii=False).encode()).hexdigest()
 
 
-def make_plan(ids=None, project=None):
+def make_plan(ids=None, project=None, setup=True):
     ids = list(dict.fromkeys(ids if ids is not None else DEFAULT))
     project = str(Path(project).expanduser()) if project else None
     table = plugin_map()
@@ -166,41 +169,40 @@ def make_plan(ids=None, project=None):
     if unknown:
         raise ValueError('Unknown plugin: ' + ', '.join(unknown))
     hw = hardware()
-    actions = [action_for(table[i], hw, project) for i in ids]
-    p = {'schema': 2, 'created': dt.datetime.now(dt.timezone.utc).isoformat(), 'home': str(HOME),
+    if setup:
+        if any(table[i]['kind'] == 'mcp' for i in ids) and not hw['executables'].get('codex'):
+            if 'codex-cli' not in ids:
+                ids.append('codex-cli')
+        if any(table[i]['kind'] == 'npm' for i in ids) and not hw['executables'].get('npm') and 'node' not in ids:
+            ids.append('node')
+        ids.sort(key=lambda i: {'native': 0, 'npm': 1, 'mcp': 3}.get(table[i]['kind'], 2))
+    actions = [action_for(table[i], hw, project, setup) for i in ids]
+    p = {'schema': 3, 'setup': setup, 'created': dt.datetime.now(dt.timezone.utc).isoformat(), 'home': str(HOME),
          'project': project, 'plugins': ids, 'hardware': hw, 'actions': actions,
          'warning': ('Versions are floating unless pinned by the vendor. Package managers can add '
-                     'transitive dependencies. Exports are inactive until you apply them. '
+                     'transitive dependencies. Review global skills and MCP registrations before approving. '
                      'A detected executable is not a functional test.')}
     p['digest'] = digest(p)
     return p
 
 
 def validate(p):
-    if p.get('schema') != 2 or p.get('digest') != digest(p) or p.get('home') != str(HOME):
+    if p.get('schema') != 3 or p.get('digest') != digest(p) or p.get('home') != str(HOME):
         raise ValueError('Plan changed, is invalid, or belongs to a different AIWA home')
     if p['hardware']['os'] != platform.system() or p['hardware']['arch'] != platform.machine():
         raise ValueError('Plan belongs to a different platform')
     table = plugin_map()
+    if type(p['setup']) is not bool or p['plugins'] != [a['id'] for a in p['actions']]:
+        raise ValueError('Invalid setup plan')
     seen = set()
     for a in p['actions']:
         i = a['id']
         if i in seen or i not in table:
             raise ValueError('Duplicate or unknown plugin in plan: ' + i)
         seen.add(i)
-        expected = action_for(table[i], p['hardware'], a.get('project'))
-        if a['kind'] != expected['kind'] or a['mode'] not in (expected['mode'], 'existing'):
-            raise ValueError('Plugin action changed: ' + i)
-        if a['commands'] != expected['commands']:
-            raise ValueError('Command mismatch: ' + i)
-        if a['kind'] == 'starter' and a != expected:
-            raise ValueError('Project kit changed. Regenerate the plan.')
-        if a['kind'] == 'mcp' and (a.get('url'), a.get('command'), a.get('args')) != (
-                expected.get('url'), expected.get('command'), expected.get('args')):
-            raise ValueError('MCP definition changed: ' + i)
-        if a['kind'] == 'reference' and (a.get('url'), a.get('steps')) != (
-                expected.get('url'), expected.get('steps')):
-            raise ValueError('Reference definition changed: ' + i)
+        expected = action_for(table[i], p['hardware'], a.get('project'), p['setup'])
+        if a != expected:
+            raise ValueError('Plugin or destination changed. Regenerate the plan: ' + i)
     return True
 
 
@@ -223,7 +225,7 @@ def checklist(p):
             lines.append('    Export: ' + str(HOME / 'exports' / 'RUN_ID' / a['id'] / name))
         if a.get('url'):
             lines.append('    ' + a['url'])
-        if a['kind'] == 'reference':
+        if a.get('steps'):
             for step in a.get('steps', []):
                 lines.append('    Step: ' + step)
     lines += ['', 'Plan SHA256: ' + p['digest'],
@@ -236,6 +238,7 @@ def show_plan(p):
 
 
 def approve(p):
+    validate(p)
     if not sys.stdin.isatty():
         raise PermissionError('Installation requires an interactive human approval. Use the dashboard.')
     show_plan(p)
@@ -319,6 +322,17 @@ def apply(p, approval, emit=print):
                 elif a['mode'] == 'configuration-only':
                     config_action(a, export_root / a['id'])
                     result['status'] = 'exported'
+                elif a['kind'] == 'reference':
+                    result.update(setup_plugins.install_pack(a))
+                elif a['kind'] == 'skill':
+                    dest = Path(a['destination'])
+                    if os.path.lexists(dest / 'ai-workstation-architect'):
+                        result.update(status='existing', note='Existing skill preserved')
+                    else:
+                        config_action(a, dest)
+                        result.update(status='installed', note='Restart Codex to discover the skill')
+                elif a['kind'] == 'mcp':
+                    result.update(setup_plugins.register(a, safe_run, clean_env()))
                 else:
                     for cmd in a['commands']:
                         safe_run(cmd, check=True, timeout=1800, env=clean_env())
@@ -327,7 +341,7 @@ def apply(p, approval, emit=print):
             except (OSError, ValueError, subprocess.SubprocessError) as exc:
                 result.update(status='failed', note=str(exc)[:500])
             write_json(HOME / 'state.json', s)
-            emit('  ' + result['status'])
+            emit('  ' + result['status'] + ' ' + result.get('note', ''))
         return run
     finally:
         lock.rmdir()
@@ -348,7 +362,7 @@ def doctor():
     return {'hardware': hardware(),
             'last_run': None if not last else {'id': last['id'], 'results': last['results'],
                                                'health': health_score(last['results'])},
-            'note': 'Exports are inactive. Check each client to confirm skill or MCP activation.'}
+            'note': 'Restart and check each client to confirm skill or MCP activation.'}
 
 
 def install_skill(client):
@@ -377,6 +391,7 @@ def cli():
     p = sub.add_parser('list', help='List the curated plugins')
     p.add_argument('--json', action='store_true')
     p = sub.add_parser('plan', help='Write a reviewable plan (no installation)')
+    p.add_argument('--export-only', action='store_true', help='Export skill packs, skill and MCP settings instead of activating them')
     p.add_argument('--include', nargs='+', help='Plugin IDs; defaults to a small recommended set')
     p.add_argument('--project', help='Absolute project folder for autopilot-kit')
     p.add_argument('--out', default='aiwa-plan.json')
@@ -402,7 +417,7 @@ def cli():
     elif a.cmd == 'plan':
         if a.project and not Path(a.project).expanduser().is_absolute():
             raise ValueError('Use an absolute project path')
-        p = make_plan(a.include, a.project)
+        p = make_plan(a.include, a.project, not a.export_only)
         write_json(a.out, p)
         show_plan(p)
         print('Saved', a.out)

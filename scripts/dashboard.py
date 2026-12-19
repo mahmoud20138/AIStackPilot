@@ -29,10 +29,11 @@ label.item>div{flex:1}.tag{font-size:12px;color:#9baec7;border:1px solid #29374c
 <section><h2>1 / Choose plugins</h2><div id="plugins"></div>
 <div class="row"><label>Project folder for the skill kit <input id="project" type="text" placeholder="Absolute path (optional)"></label></div>
 <p class="tiny">The kit writes project instructions and skills only into that folder. Existing differing files are never overwritten.</p>
+<label><input type="checkbox" id="setup" checked> Install skills and register MCP servers in Codex automatically after approval. Uncheck to export these items only.</label>
 <button id="preview" class="primary">Review exact plan</button></section>
 <section id="review" hidden><h2>2 / Review and approve</h2><p class="warn" id="warning"></p><pre id="actions"></pre>
 <div class="row"><input id="approval" type="text" autocomplete="off" placeholder="Type the phrase shown below">
-<button id="install" class="primary" disabled>Approve &amp; install</button><button id="save">Save plan JSON</button></div>
+<button id="install" class="primary" disabled>Approve, install &amp; set up</button><button id="save">Save plan JSON</button></div>
 <p class="tiny" id="phrase"></p></section>
 <p id="error" role="alert"></p><section><h2>Diagnostics</h2><div class="row"><button id="doctor">Check workstation</button></div><pre id="log">No installation started.</pre></section>
 </main><script>
@@ -48,11 +49,11 @@ async function init(){const d=await api('/api/init'),hw=d.hardware;
   const body=el('div');body.append(el('strong',p.id),el('div',p.summary,'muted'));row.append(box,body,el('span',p.kind,'tag'));$('plugins').append(row)}}
 function wrap(fn){return async()=>{try{$('error').textContent='';await fn()}catch(e){$('error').textContent=e.message;$('error').scrollIntoView({block:'nearest'})}}}
 async function preview(){if(busy)throw Error('Install running');invalidate();const project=$('project').value.trim();
- plan=await api('/api/plan',{ids:checked(),project:project});$('review').hidden=false;$('warning').textContent=plan.warning;
+ plan=await api('/api/plan',{ids:checked(),project:project,setup:$('setup').checked});$('review').hidden=false;$('warning').textContent=plan.warning;
  $('actions').textContent=plan.actions.map((a,i)=>`[${i+1}] ${a.id} [${a.mode}]\n    ${a.note||''}\n`+(a.mode==='automatic'?(a.commands||[]).map(c=>'    '+JSON.stringify(c)).join('\n'):'')+(a.steps||[]).map(s=>'    Step: '+s).join('\n')+(a.create||[]).map(f=>'    Write: '+a.project+'/'+f).join('\n')).join('\n');
  $('phrase').textContent='Type INSTALL '+plan.digest.slice(0,12)+' to approve this exact plan';$('review').scrollIntoView({behavior:'smooth'})}
 async function poll(){try{const x=await api('/api/status');$('log').textContent=x.log.join('\n');busy=x.running;if(busy)setTimeout(poll,1000);else invalidate()}catch(e){$('error').textContent=e.message}}
-$('preview').onclick=wrap(preview);$('project').oninput=invalidate;
+$('preview').onclick=wrap(preview);$('project').oninput=invalidate;$('setup').onchange=invalidate;
 $('approval').oninput=()=>{$('install').disabled=!plan||busy||$('approval').value!=='INSTALL '+plan.digest.slice(0,12)};
 $('save').onclick=()=>{if(!plan)return;const u=URL.createObjectURL(new Blob([JSON.stringify(plan,null,2)],{type:'application/json'})),a=el('a');a.href=u;a.download='aiwa-plan.json';a.click();URL.revokeObjectURL(u)};
 $('install').onclick=wrap(async()=>{if(!plan)return;await api('/api/install',{digest:plan.digest,phrase:$('approval').value});busy=true;$('install').disabled=true;$('log').textContent='Starting approved plan…';poll()});
@@ -125,7 +126,7 @@ def serve(port=0, open_browser=True):
                         project = x.get('project') or None
                         if project and not Path(project).expanduser().is_absolute():
                             raise ValueError('Use an absolute project path')
-                        p = aiwa.make_plan(ids, project)
+                        p = aiwa.make_plan(ids, project, x.get('setup', True))
                         aiwa.validate(p)
                         shared['plan'] = p
                     return self.output(p)

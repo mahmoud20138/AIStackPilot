@@ -1,6 +1,6 @@
 # AIStackPilot
 
-A small, approval-gated installer for the best AI-agent plugins. One curated catalog, one review step, one local dashboard. Python 3.10+ and the standard library only.
+A small, approval-gated installer for the best AI-agent plugins. One curated catalog, one review step, one local dashboard. The installer uses Python 3.10+ and its standard library.
 
 ## Install
 
@@ -44,30 +44,46 @@ Uses `Invoke-RestMethod` (`irm`) and the Python launcher. Run in a directory whe
 
 To reopen the dashboard, run `aistackpilot web` for npm or repeat the Python command from the same working directory for curl or PowerShell.
 
-## What changed
+## Automatic setup
 
-The previous version shipped 102 recipes, 1,000 unverified repository candidates, 11 profiles, four levels, model downloads and four CLI surfaces. This version keeps only the useful part: a short list of proven agent plugins, a plain checklist, and a human approval gate.
+Choose plugins and review the plan once. After you approve it, AIStackPilot installs prerequisites first, copies skills, then registers MCP servers with Codex. Restart Codex to discover the changes. Complete any vendor login yourself.
 
-| | Before | Now |
-|---|---|---|
-| Catalog | 102 recipes + 1,000 repositories | 14 curated plugins in `catalog/plugins.json` |
-| Setup choices | Manual/Autopilot × 11 profiles × 4 levels | Pick plugins, set a project folder, review |
-| Interfaces | Dashboard, TUI, 24 CLI commands | Dashboard + 8 CLI commands |
-| Extras | Models, vendor keys, source bundles, live discovery | Removed |
+```mermaid
+flowchart TD
+    A[Select plugins] --> B[Detect tools and add dependencies]
+    B --> C{Approve the plan?}
+    C -->|No| D[Stop without installing]
+    C -->|Yes| E[Install missing tools and agent CLIs]
+    E --> F[Install selected skills and project files]
+    F --> G[Register selected MCP servers]
+    G --> H[Check results with doctor]
+```
 
-## The curated plugins
+### Where plugins go
 
-| Group | Plugins |
+| Selection | What happens after approval |
 |---|---|
-| Foundation | `git`, `node` |
-| Agent CLI | `codex-cli`, `claude-code`, `opencode`, `gemini-cli` |
-| Skills | `workstation-skill` (this skill), `autopilot-kit` (project-local lead + 5 specialists) |
-| Skill packs | `superpowers`, `ecc` (Everything Claude Code), `anthropics-skills` |
-| MCP | `mcp-context7`, `mcp-openai-docs`, `mcp-playwright` |
+| Git and Node.js | Uses winget, Homebrew or apt where available. Linux Node installation also requests npm. |
+| Codex, Claude Code, OpenCode and Gemini CLI | Installs missing commands globally with npm. Sign in through the chosen CLI. |
+| Workstation skill | Copies AIStackPilot into `~/.agents/skills/ai-workstation-architect`. |
+| Superpowers, ECC and Anthropic Skills | Downloads a pinned GitHub archive, checks SHA-256 and copies top-level skill folders to `~/.agents/skills/`. Existing names are skipped. |
+| Project kit | Writes instructions and six skills in your chosen project. |
+| Context7 and OpenAI Docs | Registers remote endpoints with Codex and checks the server list. |
+| Playwright | Registers a local MCP command. On first launch, npx downloads and runs `@playwright/mcp@latest` without prompting. |
 
-"Best" means small, widely used, and reviewable: native or npm installs with scripts disabled, configuration exports that stay inactive, and no repository code or model weights. The MCP entries are exports, not activated servers.
+```mermaid
+pie showData
+    title Skill folders in the pinned packs before conflict checks
+    "Superpowers" : 15
+    "ECC" : 329
+    "Anthropic Skills" : 19
+```
 
-The three skill packs are **review-only**: they export the official install steps as files. Their installers use interactive wizards that change client settings and hooks, so this tool never runs them for you. Open the exported `README.md`, check it against the upstream repository, and run the steps yourself in the client you use.
+Skill packs can change agent behavior across projects and include scripts. Review the sources in [the catalog](catalog/plugins.json) before approving. Only skill folders are installed. Vendor hooks, memory services and pack-specific dependencies are outside this setup.
+
+**For other clients**, clear the automatic setup checkbox or use `plan --export-only`. This exports the workstation skill, pack instructions and MCP snippets under `~/.aiwa/exports/`. Selected CLI installs and project files still apply.
+
+If npm is missing from an existing Node installation, install npm and generate a new plan. If a package manager needs permission or a new terminal to refresh PATH, resolve that first and rerun. Existing MCP names are preserved. For Context7 authentication, run `codex mcp login aiwa-context7` if prompted. Registration alone does not verify a live connection.
 
 ## Quick start from a source checkout
 
@@ -79,7 +95,7 @@ python3 scripts/aiwa.py scan        # Windows: py -3 scripts/aiwa.py scan
 python3 scripts/aiwa.py web
 ```
 
-In the dashboard, check the plugins you want, optionally set an absolute project folder for the skill kit, then click **Review exact plan**. Read every command and file write. Type the displayed `INSTALL <code>` yourself and click **Approve & install**. Use **Check workstation** afterwards.
+In the dashboard, check the plugins you want, optionally set an absolute project folder for the skill kit, then click **Review exact plan**. Read every command and file write. Type the displayed `INSTALL <code>` yourself and click **Approve, install & set up**. Use **Check workstation** afterwards.
 
 Prefer the terminal:
 
@@ -111,9 +127,9 @@ Selecting `autopilot-kit` with a project folder writes `AGENTS.md`, `CLAUDE.md`,
 
 - The plan code changes if any selection or detected executable changes; approval must be repeated.
 - Commands are rebuilt from the bundled catalog at validation time, so a saved plan cannot carry arbitrary commands.
-- No curl-to-shell, sudo, source clones, model pulls, API keys in plans, or automatic MCP activation.
+- No curl-to-shell, sudo, source clones, model pulls, API keys in plans, or automatic vendor sign-in.
 - Agent CLIs install globally with `--ignore-scripts`. Vendor login and licensing remain your own steps.
-- MCP and skill exports are files for review; enabling a server or skill is a separate client action.
+- Automatic setup changes user-level skills and Codex server registrations. Review those destinations carefully.
 - `apply` needs a real interactive approval. The agent must never type the phrase for you.
 
 ## Development

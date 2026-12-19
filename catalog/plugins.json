@@ -59,8 +59,7 @@
     "id": "workstation-skill",
     "kind": "skill",
     "group": "Skills",
-    "summary": "This setup skill, copied for your agent to discover locally.",
-    "note": "Exports a portable folder only. No client settings are overwritten."
+    "summary": "This setup skill, copied for your agent to discover locally."
   },
   {
     "id": "autopilot-kit",
@@ -73,7 +72,7 @@
     "id": "superpowers",
     "kind": "reference",
     "group": "Skill packs",
-    "summary": "Superpowers: composable skills for brainstorm, plan, TDD and review workflows.",
+    "summary": "superpowers · 15 skill folders, without hooks or vendor setup scripts.",
     "url": "https://github.com/obra/superpowers",
     "steps": [
       "Claude Code: /plugin install superpowers@claude-plugins-official",
@@ -81,13 +80,15 @@
       "OpenCode: follow .opencode/INSTALL.md in the upstream repository",
       "Install once per harness; review the upstream README before running any command."
     ],
-    "note": "No harness is changed automatically. Official steps are exported for your review."
+    "archive": "https://codeload.github.com/obra/superpowers/zip/522986dabe61efd8bee711a6ffe30df679cf6195",
+    "sha256": "48c03ec35a557c144e45c6ddf6f067833c24a10b04fd94af11981e9618731fb2",
+    "count": 15
   },
   {
     "id": "ecc",
     "kind": "reference",
     "group": "Skill packs",
-    "summary": "ECC (Everything Claude Code): agents, skills, memory and AgentShield scanning.",
+    "summary": "ecc · 329 skill folders, without hooks or vendor setup scripts.",
     "url": "https://github.com/affaan-m/ECC",
     "steps": [
       "Claude Code: npx ecc-universal@2.2.3 setup (guided installer; pick scope and hook profile)",
@@ -95,20 +96,24 @@
       "Codex: run npx ecc-universal@2.2.3 install --guided --harness codex --dry-run first",
       "Use one install method per harness; do not stack plugin and manual installs."
     ],
-    "note": "No harness is changed automatically. Official steps are exported for your review."
+    "archive": "https://codeload.github.com/affaan-m/ECC/zip/794513ac4b188d2bca645a9e44e258c89c8ba92e",
+    "sha256": "9123552248f2e3f22ba7ee04fbee948cb3e54929684acf1f66dfdc5853fc4a68",
+    "count": 329
   },
   {
     "id": "anthropics-skills",
     "kind": "reference",
     "group": "Skill packs",
-    "summary": "Anthropic's official public Agent Skills repository.",
+    "summary": "anthropics-skills · 19 skill folders, without hooks or vendor setup scripts.",
     "url": "https://github.com/anthropics/skills",
     "steps": [
       "Review the skills you want in the upstream repository.",
       "Copy chosen skill folders into your client's skills directory, or use the Skills CLI.",
       "Verify discovery in your client; this installer changes no global client settings."
     ],
-    "note": "No harness is changed automatically. Official steps are exported for your review."
+    "archive": "https://codeload.github.com/anthropics/skills/zip/c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "sha256": "65c026a92ff7d26e338efefb8815249233d1d5f25c0d99ffb0bda7a13cc6041c",
+    "count": 19
   },
   {
     "id": "mcp-context7",
@@ -128,8 +133,10 @@
     "id": "mcp-playwright",
     "kind": "mcp",
     "group": "MCP",
-    "summary": "Browser automation for local UI checks (configuration export only).",
+    "summary": "Browser automation via npx on first client launch.",
     "command": "npx",
-    "args": ["@playwright/mcp@latest"]
+    "args": [
+      "@playwright/mcp@latest"
+    ]
   }
 ]

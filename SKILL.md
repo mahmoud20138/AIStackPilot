@@ -13,8 +13,8 @@ Install only the curated plugins in `catalog/plugins.json`. Treat each operation
 3. Show `python scripts/aiwa.py list` and generate a reviewable plan with `python scripts/aiwa.py plan --include ID ... --project PATH`. Open the checklist with `checklist plan.json` or the local dashboard (`web`). Show exact commands, file writes, detected tools, modes and unknowns.
 4. **The human types the displayed `INSTALL <12-character code>` themselves.** Never type it for them, call `apply` directly, simulate a terminal, or treat "install it" as approval. Any change requires a fresh plan and a fresh approval.
 5. Run `apply plan.json` only in the user's own interactive session. Report results with `doctor`, separating completed, failed and unverified actions. Do not claim vendor tools work from an exit code alone.
-6. Use `install-skill claude|codex|opencode|gemini` only with the user's confirmation and never overwrite an existing skill. MCP exports are disabled files; activating a server is a separate, explicitly approved client step. Never paste secrets into plans, files or chat.
+6. Use `install-skill claude|codex|opencode|gemini` only with the user's confirmation and never overwrite an existing skill. Explain that the approved plan installs user-level skills and registers selected MCP servers with Codex. Use plan --export-only for inactive exports instead. Never paste secrets into plans, files or chat.
 
 ## Limits
 
-`SKILL.md`, `README.md`, `scripts/` and `catalog/` are the whole skill. There are no repository clones, model downloads, source bundles, maintenance commands or automatic plugin discovery. See `README.md` for the plugin list and tested limits.
+`SKILL.md`, `README.md`, `scripts/` and `catalog/` are the whole skill. There are no repository clones, model downloads, vendor setup scripts, maintenance commands or automatic plugin discovery. See `README.md` for the plugin list and tested limits.

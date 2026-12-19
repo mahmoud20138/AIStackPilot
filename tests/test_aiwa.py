@@ -1,4 +1,8 @@
 import json
+import io
+import hashlib
+import zipfile
+import subprocess
 import os
 import sys
 import tempfile
@@ -35,8 +39,8 @@ class CuratedCatalogTests(unittest.TestCase):
                                         'workstation-skill', 'mcp-context7'])
         with patch.object(aiwa, 'hardware', return_value=SIMPLE_HW):
             p = aiwa.make_plan()
-        self.assertEqual(p['plugins'], aiwa.DEFAULT)
-        self.assertEqual(len(p['actions']), 5)
+        self.assertEqual(set(p['plugins']), set(aiwa.DEFAULT + ['codex-cli']))
+        self.assertEqual(len(p['actions']), 6)
         self.assertTrue(aiwa.validate(p))
 
     def test_unknown_or_empty_selection(self):
@@ -65,7 +69,7 @@ class CuratedCatalogTests(unittest.TestCase):
     def test_reference_plugins_run_nothing(self):
         for pid in ('superpowers', 'ecc', 'anthropics-skills'):
             with patch.object(aiwa, 'hardware', return_value=SIMPLE_HW):
-                p = aiwa.make_plan([pid])
+                p = aiwa.make_plan([pid], setup=False)
             a = p['actions'][0]
             self.assertEqual(a['kind'], 'reference')
             self.assertEqual(a['mode'], 'configuration-only')
@@ -83,9 +87,9 @@ class PlanSafetyTests(unittest.TestCase):
         p = self.plan(['git', 'mcp-context7'])
         text = aiwa.checklist(p)
         self.assertIn('git', text)
-        self.assertIn('mcp-context7.json', text)
+        self.assertIn('aiwa-context7', text)
         self.assertIn('Plan SHA256: ' + p['digest'], text)
-        self.assertEqual(text.count('[x]'), 2)
+        self.assertEqual(text.count('[x]'), 4)
         q = self.plan(['git'])
         self.assertNotEqual(p['digest'], q['digest'])
         self.assertNotIn('mcp-context7', aiwa.checklist(q))
@@ -153,7 +157,8 @@ class InstallTests(unittest.TestCase):
         self.assertFalse((project / '.aistackpilot').exists())
 
     def test_exports_are_files_only(self):
-        run = self.install(['mcp-context7', 'workstation-skill', 'superpowers'])
+        plan = aiwa.make_plan(['mcp-context7', 'workstation-skill', 'superpowers'], setup=False)
+        run = aiwa.apply(plan, plan['digest'], emit=lambda _: None)
         root = self.home / 'exports' / run['id']
         spec = json.loads((root / 'mcp-context7' / 'mcp-context7.json').read_text())
         self.assertEqual(spec['claude_or_generic']['mcpServers']['context7']['url'],
@@ -165,6 +170,45 @@ class InstallTests(unittest.TestCase):
         self.assertTrue(guide['steps'])
         self.assertIn('Reviewed install steps', (root / 'superpowers' / 'README.md').read_text())
         self.assertEqual(aiwa.doctor()['last_run']['health']['score'], 100)
+
+    def test_install_pack_preserves_existing_skills(self):
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, 'w') as z:
+            z.writestr('repo/skills/demo/SKILL.md', 'new')
+            z.writestr('repo/hooks/start', 'ignored')
+        raw = data.getvalue()
+        action = dict(destination=str(self.home), archive='https://example.com',
+                      sha256=hashlib.sha256(raw).hexdigest())
+        with patch('urllib.request.urlopen', side_effect=lambda *a, **k: io.BytesIO(raw)):
+            install = aiwa.setup_plugins.install_pack
+            self.assertEqual(install(action)['installed'], ['demo'])
+            skill = self.home / 'demo' / 'SKILL.md'
+            skill.write_text('custom')
+            self.assertEqual(install(action)['skipped'], ['demo'])
+            self.assertEqual(skill.read_text(), 'custom')
+            self.assertFalse((self.home / 'hooks').exists())
+            with self.assertRaises(ValueError):
+                install(dict(action, sha256='bad'))
+
+    def test_mcp_setup_after_dependency_and_oauth_timeout(self):
+        p = aiwa.make_plan(['mcp-context7'])
+        self.assertEqual(p['plugins'], ['node', 'codex-cli', 'mcp-context7'])
+        action = p['actions'][-1]
+        registered = subprocess.CompletedProcess([], 0, '[{"name":"aiwa-context7"}]')
+        with patch.object(aiwa, 'safe_run', side_effect=[
+                subprocess.CompletedProcess([], 0, '[]'),
+                subprocess.TimeoutExpired('codex', 15), registered, registered]) as run:
+            result = aiwa.setup_plugins.register(action, run, {})
+            self.assertIn('login', result['note'])
+            self.assertEqual(aiwa.setup_plugins.register(action, run, {})['status'], 'existing')
+            self.assertEqual(run.call_count, 4)
+
+    def test_setup_destination_is_revalidated(self):
+        p = aiwa.make_plan(['workstation-skill'])
+        p['actions'][0]['destination'] = '/unapproved'
+        p['digest'] = aiwa.digest(p)
+        with self.assertRaises(ValueError):
+            aiwa.validate(p)
 
     def test_reference_tampering_is_rejected(self):
         p = aiwa.make_plan(['ecc'])
