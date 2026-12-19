@@ -2,6 +2,48 @@
 
 A small, approval-gated installer for the best AI-agent plugins. One curated catalog, one review step, one local dashboard. Python 3.10+ and the standard library only.
 
+## Install
+
+Choose one method. All three use the latest code from this repository’s `main` branch and require Python 3.10+. Opening the dashboard leaves plugin installation pending your approval.
+
+### npm · Windows, macOS or Linux
+
+Requires Node.js 18+ and npm. This installs the `aistackpilot` command globally from GitHub.
+
+```sh
+npm install -g --ignore-scripts --allow-remote=root https://codeload.github.com/mahmoud20138/AIStackPilot/tar.gz/refs/heads/main
+aistackpilot web
+```
+
+### curl · macOS or Linux
+
+Uses curl and tar. Run in a directory where you want to keep the new `AIStackPilot` folder.
+
+```sh
+mkdir AIStackPilot &&
+cd AIStackPilot &&
+curl -fsSL https://codeload.github.com/mahmoud20138/AIStackPilot/tar.gz/refs/heads/main -o source.tar.gz &&
+tar -xzf source.tar.gz --strip-components=1 &&
+python3 scripts/aiwa.py web
+```
+
+### irm · Windows PowerShell
+
+Uses `Invoke-RestMethod` (`irm`) and the Python launcher. Run in a directory where you want to keep the new `AIStackPilot` folder.
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    $dir = New-Item -ItemType Directory -Path ./AIStackPilot
+    $zip = Join-Path $dir.FullName source.zip
+    irm https://codeload.github.com/mahmoud20138/AIStackPilot/zip/refs/heads/main -OutFile $zip
+    Expand-Archive -LiteralPath $zip -DestinationPath $dir.FullName
+    py -3 ./AIStackPilot/AIStackPilot-main/scripts/aiwa.py web
+}
+```
+
+To reopen the dashboard, run `aistackpilot web` for npm or repeat the Python command from the same working directory for curl or PowerShell.
+
 ## What changed
 
 The previous version shipped 102 recipes, 1,000 unverified repository candidates, 11 profiles, four levels, model downloads and four CLI surfaces. This version keeps only the useful part: a short list of proven agent plugins, a plain checklist, and a human approval gate.
@@ -27,7 +69,7 @@ The previous version shipped 102 recipes, 1,000 unverified repository candidates
 
 The three skill packs are **review-only**: they export the official install steps as files. Their installers use interactive wizards that change client settings and hooks, so this tool never runs them for you. Open the exported `README.md`, check it against the upstream repository, and run the steps yourself in the client you use.
 
-## Quick start
+## Quick start from a source checkout
 
 ```sh
 # 1. See what is already on this PC
@@ -60,8 +102,6 @@ python3 scripts/aiwa.py install-skill codex     # or claude, opencode, gemini
 ```
 
 Alternatively, with the third-party [Skills CLI](https://github.com/vercel-labs/skills): `npx skills add mahmoud20138/AIStackPilot -g`. Both require your own confirmation; existing skill folders are never overwritten.
-
-For the npm launcher: `npm install -g --ignore-scripts github:mahmoud20138/AIStackPilot`, then run `aistackpilot` to open the dashboard.
 
 ## Project skill kit
 
