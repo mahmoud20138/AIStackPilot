@@ -3,4 +3,4 @@ __pycache__/
 *.tgz
 .env
 *plan.json
-*.bundle
+tests/

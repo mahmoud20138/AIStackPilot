@@ -1,0 +1,94 @@
+[
+  {
+    "id": "git",
+    "kind": "native",
+    "group": "Foundation",
+    "summary": "Source control used by every coding agent workflow.",
+    "exe": "git",
+    "winget": "Git.Git",
+    "brew": "git",
+    "apt": "git"
+  },
+  {
+    "id": "node",
+    "kind": "native",
+    "group": "Foundation",
+    "summary": "Runtime required by the agent CLI packages below.",
+    "exe": "node",
+    "winget": "OpenJS.NodeJS.LTS",
+    "brew": "node",
+    "apt": "nodejs"
+  },
+  {
+    "id": "codex-cli",
+    "kind": "npm",
+    "group": "Agent CLI",
+    "summary": "OpenAI Codex CLI for terminal-first coding tasks.",
+    "url": "https://github.com/openai/codex",
+    "package": "@openai/codex",
+    "exe": "codex"
+  },
+  {
+    "id": "claude-code",
+    "kind": "npm",
+    "group": "Agent CLI",
+    "summary": "Claude Code CLI with project instructions and skills.",
+    "url": "https://docs.anthropic.com/en/docs/claude-code",
+    "package": "@anthropic-ai/claude-code",
+    "exe": "claude"
+  },
+  {
+    "id": "opencode",
+    "kind": "npm",
+    "group": "Agent CLI",
+    "summary": "OpenCode CLI, model-agnostic and terminal native.",
+    "url": "https://opencode.ai",
+    "package": "opencode-ai",
+    "exe": "opencode"
+  },
+  {
+    "id": "gemini-cli",
+    "kind": "npm",
+    "group": "Agent CLI",
+    "summary": "Google Gemini CLI for terminal coding and tooling.",
+    "url": "https://github.com/google-gemini/gemini-cli",
+    "package": "@google/gemini-cli",
+    "exe": "gemini"
+  },
+  {
+    "id": "workstation-skill",
+    "kind": "skill",
+    "group": "Skills",
+    "summary": "This setup skill, copied for your agent to discover locally.",
+    "note": "Exports a portable folder only. No client settings are overwritten."
+  },
+  {
+    "id": "autopilot-kit",
+    "kind": "starter",
+    "group": "Skills",
+    "summary": "Project-local lead skill and a small set of specialist skills.",
+    "note": "Writes instructions and skills into the chosen project folder."
+  },
+  {
+    "id": "mcp-context7",
+    "kind": "mcp",
+    "group": "MCP",
+    "summary": "Live documentation lookup for libraries and APIs.",
+    "url": "https://mcp.context7.com/mcp"
+  },
+  {
+    "id": "mcp-openai-docs",
+    "kind": "mcp",
+    "group": "MCP",
+    "summary": "Official OpenAI documentation search over MCP.",
+    "url": "https://developers.openai.com/mcp"
+  },
+  {
+    "id": "mcp-playwright",
+    "kind": "mcp",
+    "group": "MCP",
+    "summary": "Browser automation for local UI checks (configuration export only).",
+    "command": "npx",
+    "args": ["@playwright/mcp@latest"]
+  }
+]

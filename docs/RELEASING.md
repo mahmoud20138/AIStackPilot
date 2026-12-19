@@ -26,7 +26,7 @@ npm view aistackpilot version repository.url
 
 In the npm package settings, configure a [GitHub Actions trusted publisher](https://docs.npmjs.com/trusted-publishers/) with owner `mahmoud20138`, repository `AIStackPilot`, workflow `publish.yml`, and no environment. No npm token belongs in this repository.
 
-1. Update the version in package.json and README.md. Commit and wait for cross-platform tests to pass.
+1. Update the version in package.json (currently `0.3.0`). Commit and wait for cross-platform tests to pass.
 2. Publish a stable GitHub release from that commit with a matching tag, for example `v0.1.2` for version `0.1.2`. Use a new version for every publication.
 3. Check the Publish npm package run in Actions. It validates the tag, runs tests and checks the packed CLI before publishing with provenance. Pushes, draft releases and prereleases do not publish.
 4. Verify the version and repository with `npm view aistackpilot version repository.url` before announcing the release.
