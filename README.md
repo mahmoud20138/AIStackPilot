@@ -6,6 +6,34 @@
 
 [Installation questions](#installation-questionnaire) · [Skill audit](#skill-and-package-parity-audit) · [Choose a mode](#choose-a-setup-mode) · [Autopilot](#autopilot-for-every-project) · [Installation checklist](#installation-checklist) · [First setup](#first-setup) · [Agent commands](#install-the-skill) · [11 categories](#choose-your-category) · [Levels](#profiles-and-levels) · [102 recipes](#tool-directory) · [1000 repositories](#repository-directory) · [Troubleshooting](#troubleshooting)
 
+## Install
+
+Choose one method. Both download the four-level installer from GitHub and require Python 3.10 or newer. The dashboard opens with Base selected. Review the plan before installing workstation tools.
+
+### npm · Windows, macOS and Linux
+
+Use Node.js 18+ and npm. The command installs the launcher globally. The remote download permission applies only to this npm command. Git is optional for installing the launcher.
+
+```sh
+npm install -g --ignore-scripts --prefer-online --allow-remote=root https://codeload.github.com/mahmoud20138/AIStackPilot/tar.gz/refs/heads/main
+aistackpilot web
+```
+
+If your npm version warns about an unknown `--allow-remote` option, omit that flag on npm versions before 12. For global permission errors, use the curl method below on macOS or Linux. See [launcher troubleshooting](#npm-launcher-from-github) for PATH and PowerShell help.
+
+### curl · macOS and Linux
+
+Run this once in a terminal with curl, tar and Python 3. The installer stays in `~/AIStackPilot`. If that folder already exists, the first command stops the download to protect your files.
+
+```sh
+mkdir "$HOME/AIStackPilot" &&
+curl -fsSL --retry 3 https://codeload.github.com/mahmoud20138/AIStackPilot/tar.gz/refs/heads/main -o "$HOME/AIStackPilot/source.tar.gz" &&
+tar -xzf "$HOME/AIStackPilot/source.tar.gz" -C "$HOME/AIStackPilot" --strip-components=1 &&
+sh "$HOME/AIStackPilot/launch.sh"
+```
+
+To reopen, run `sh "$HOME/AIStackPilot/launch.sh"` or `aistackpilot web` for npm. Keep the terminal open while using the dashboard.
+
 ## About
 
 AIStackPilot is an [Agent Skill](SKILL.md) with a Python installer. Your agent reads the setup instructions, checks your machine and proposes tools for your work. You review the commands and choose what to install. **Only you can approve the workstation plan** by entering the phrase shown in your terminal or dashboard.
@@ -15,7 +43,7 @@ You can use it in two ways:
 - **Already use an AI agent?** Add the skill to teach your agent the setup workflow. The skill appears under its original name, `ai-workstation-architect`. You don't need a separate marketplace plugin.
 - **Setting up your first PC?** Open the [dashboard](#first-setup) and choose **Software engineering**. You can include Codex CLI, Claude Code, OpenCode or Gemini CLI in your plan, then add this skill to the clients you choose.
 
-Prefer a command-line install? [Install the npm launcher from GitHub](#npm-launcher-from-github).
+[Install with npm or curl](#install).
 
 ## Choose a setup mode
 
@@ -239,7 +267,7 @@ For vendor dialogs (such as license terms, authentication or elevation), choose 
 
 ## Skill and package parity audit
 
-**Distribution status (checked December 16, 2026):** GitHub contains v0.2.0, while the public npm registry returned v0.1.1. Inspection of the registry tarball confirmed that it does not contain the new starter kit or the guided Manual/Autopilot flow. Use the [GitHub npm install](#npm-launcher-from-github) to access the current code until a new registry release is published.
+The [install commands](#install) use the four-level version on GitHub. Registry releases may differ.
 
 The npm package is named **aistackpilot**, but the [root skill](SKILL.md) declares `name: ai-workstation-architect`. The project kit has a different lead skill called `autopilot`, adapted from the author's GitHub Autopilot project, and a Claude plugin manifest named `aistackpilot`. Searching for the npm name as an Agent Skill may therefore not find the main setup skill. A future rename needs a migration plan for clients with the old name installed.
 
@@ -522,12 +550,7 @@ The [Autopilot kit](#autopilot-for-every-project) is the first recipe. Expand a 
 
 ## npm launcher from GitHub
 
-Requires Node.js 18+, Git and Python 3.10+. The launcher has no npm dependencies or automatic install scripts.
-
-```sh
-npm install -g --ignore-scripts github:mahmoud20138/AIStackPilot
-aistackpilot web
-```
+Use the [npm install command](#install) above. If the shell cannot find `aistackpilot`, run `npm prefix -g`. On macOS and Linux, add the `bin` subdirectory of that prefix to PATH. On Windows, add the prefix itself. Open a new terminal and check `aistackpilot --help`.
 
 Run `aistackpilot` without arguments to open the dashboard. All existing Python CLI commands are available, including `aistackpilot scan`, `aistackpilot tui`, `aistackpilot doctor` and `aistackpilot install-skill codex` (or `claude`, `opencode`, `gemini`). If PowerShell blocks npm's generated `.ps1` shim, use `npm.cmd` and `aistackpilot.cmd` instead. To remove the launcher, use `npm uninstall -g aistackpilot`; this does not remove tools previously approved and installed by AIStackPilot.
 

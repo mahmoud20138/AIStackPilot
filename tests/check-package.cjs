@@ -10,7 +10,8 @@ function npm(...args) {
     '--ignore-scripts', '--offline', '--no-audit', '--no-fund'], { encoding: 'utf8' });
 }
 try {
-  const [pack] = JSON.parse(npm('pack', '--json', '--pack-destination', dir));
+  const packed = JSON.parse(npm('pack', '--json', '--pack-destination', dir));
+  const pack = Array.isArray(packed) ? packed[0] : Object.values(packed)[0];
   const files = pack.files.map(f => f.path);
   for (const name of ['SKILL.md', 'scripts/aiwa.py', 'scripts/dashboard.py',
     'catalog/starter.json', 'scripts/starter.py', 'catalog/tools.json', 'catalog/repositories.json', 'bin/aistackpilot.cjs']) {

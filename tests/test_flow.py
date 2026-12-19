@@ -55,3 +55,28 @@ class SetupFlow(unittest.TestCase):
             p=aiwa.tui_plan()
         self.assertNotIn('autopilot-kit',[a['id'] for a in p['actions']])
         self.assertIn('model-evaluation-stack',[a['id'] for a in p['actions']])
+
+    def test_linux_node_and_npm_install_order(self):
+        hw = aiwa.hardware()
+        hw.update(os='Linux', executables={'apt-get': True})
+        with patch.object(aiwa, 'hardware', return_value=hw), patch('shutil.which', return_value=None):
+            p = aiwa.guided_plan(['software-engineering'], 'base', 'manual', ['codex-cli', 'node'])
+        node, cli = p['actions']
+        self.assertEqual(node['commands'], [['apt-get', 'install', 'nodejs', 'npm']])
+        self.assertEqual(cli['id'], 'codex-cli')
+
+    def test_repair_missing_npm_without_reinstalling_node(self):
+        import tempfile
+        hw = aiwa.hardware()
+        if hw['os'] != 'Linux':
+            self.skipTest('Linux apt recipe')
+        hw['executables'].update({'apt-get': True, 'node': True, 'npm': False})
+        with tempfile.TemporaryDirectory() as home, patch.object(aiwa, 'HOME', Path(home)), \
+                patch.object(aiwa, 'hardware', return_value=hw), \
+                patch('shutil.which', side_effect=lambda exe: exe if exe == 'node' else None), \
+                patch.object(aiwa, 'safe_run') as run:
+            p = aiwa.make_plan(['software-engineering'], 'base', only=['node'])
+            aiwa.apply(p, p['digest'], emit=lambda line: None)
+            self.assertEqual(run.call_args.args[0], ['apt-get', 'install', 'npm'])
+            offline = aiwa.make_plan(['software-engineering'], 'base', only=['node'], offline=True)
+            self.assertEqual(offline['actions'][0]['commands'], [])

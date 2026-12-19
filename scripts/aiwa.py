@@ -189,7 +189,7 @@ def native_command(t,hw):
     if system=='Darwin' and e.get('brew'):
         if t.get('brew_cask'): return ['brew','install','--cask',t['brew_cask']]
         if t.get('brew'): return ['brew','install',t['brew']]
-    if system=='Linux' and e.get('apt-get') and t.get('apt'): return ['apt-get','install',t['apt']]
+    if system=='Linux' and e.get('apt-get') and t.get('apt'): return ['apt-get','install',t['apt']] + (['npm'] if t['id']=='node' else [])
     return None
 def action_for(t,hw,offline=False,project=None):
     a={k:t[k] for k in ['id','kind','categories'] if k in t}; k=t['kind']; a['mode']='automatic'; a['commands']=[]
@@ -200,7 +200,11 @@ def action_for(t,hw,offline=False,project=None):
         a['commands']=[['git','clone','--no-recurse-submodules','https://github.com/'+t['id']+'.git',str(repo_path(t['id']))]]
     elif k=='native':
         cmd=native_command(t,hw); a['commands']=[cmd] if cmd else []; a['exe']=t['exe']
-        if hw['executables'].get(t['exe']) or shutil.which(t['exe']): a['mode']='existing'; a['note']='Executable already detected; unchanged.'
+        if (t['id'] == 'node' and cmd and cmd[0] == 'apt-get'
+                and hw['executables'].get('node') and not hw['executables'].get('npm')):
+            a.update(commands=[['apt-get', 'install', 'npm']],
+                     note='Node.js detected. Install missing npm using apt. May require privileges.')
+        elif hw['executables'].get(t['exe']) or shutil.which(t['exe']): a['mode']='existing'; a['note']='Executable already detected; unchanged.'
         elif not cmd: a['mode']='manual'; a['note']='No supported local package manager recipe; use official installation docs.'
         else: a['note']='System package manager may require privilege or vendor prompts. Review license and dependencies. No automatic privilege escalation.'
     elif k=='npm':
@@ -231,6 +235,8 @@ def make_plan(profiles,level,exclude=None,include=None,live=False,model_tags=Non
         if x not in all_items: raise ValueError('Unknown catalog item: '+x)
         if x not in {a['id'] for a in rows}: rows.append(all_items[x])
     actions=[action_for(t,hw,offline,project) for t in rows if t['id'] not in excluded]
+    # Run selected native prerequisites before CLIs, extensions and source downloads.
+    actions.sort(key=lambda a: a['kind'] != 'native')
     check_model_budget(model_tags or [],hw)
     allowed={m['tag'] for m in models(hw)}
     for tag in dict.fromkeys(model_tags or []):
@@ -339,7 +345,8 @@ def apply(p,approval,bundle=None,emit=print):
                 elif k=='venv' and venv_path(i).exists(): result.update(status='existing',note='Venv exists; no overwrite.')
                 else:
                     if k=='venv': result['owned_paths'].append(str(venv_path(i))); save_state(s)
-                    if k in ('native','npm') and a.get('exe') and shutil.which(a['exe']): result.update(status='existing',note='Detected after plan creation; unchanged.')
+                    if (k in ('native','npm') and a.get('exe') and shutil.which(a['exe'])
+                            and not (i == 'node' and 'npm' in a['commands'][0] and not shutil.which('npm'))): result.update(status='existing',note='Detected after plan creation; unchanged.')
                     elif k=='extension' and any(x.lower()==a['commands'][0][-1].lower() for x in probe(['code','--list-extensions']).splitlines()): result.update(status='existing')
                     else:
                         if k=='model' and i.removeprefix('model:') in {line.split()[0] for line in probe(['ollama','list']).splitlines() if line.split()}: result.update(status='existing',note='Model already in shared Ollama store.'); save_state(s); continue
