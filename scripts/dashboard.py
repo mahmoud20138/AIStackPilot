@@ -49,7 +49,7 @@ async function init(){const d=await api('/api/init'),hw=d.hardware;
 function wrap(fn){return async()=>{try{$('error').textContent='';await fn()}catch(e){$('error').textContent=e.message;$('error').scrollIntoView({block:'nearest'})}}}
 async function preview(){if(busy)throw Error('Install running');invalidate();const project=$('project').value.trim();
  plan=await api('/api/plan',{ids:checked(),project:project});$('review').hidden=false;$('warning').textContent=plan.warning;
- $('actions').textContent=plan.actions.map((a,i)=>`[${i+1}] ${a.id} [${a.mode}]\n    ${a.note||''}\n`+(a.mode==='automatic'?(a.commands||[]).map(c=>'    '+JSON.stringify(c)).join('\n'):'')+(a.create||[]).map(f=>'    Write: '+a.project+'/'+f).join('\n')).join('\n');
+ $('actions').textContent=plan.actions.map((a,i)=>`[${i+1}] ${a.id} [${a.mode}]\n    ${a.note||''}\n`+(a.mode==='automatic'?(a.commands||[]).map(c=>'    '+JSON.stringify(c)).join('\n'):'')+(a.steps||[]).map(s=>'    Step: '+s).join('\n')+(a.create||[]).map(f=>'    Write: '+a.project+'/'+f).join('\n')).join('\n');
  $('phrase').textContent='Type INSTALL '+plan.digest.slice(0,12)+' to approve this exact plan';$('review').scrollIntoView({behavior:'smooth'})}
 async function poll(){try{const x=await api('/api/status');$('log').textContent=x.log.join('\n');busy=x.running;if(busy)setTimeout(poll,1000);else invalidate()}catch(e){$('error').textContent=e.message}}
 $('preview').onclick=wrap(preview);$('project').oninput=invalidate;

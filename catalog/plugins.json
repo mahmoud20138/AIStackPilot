@@ -70,6 +70,47 @@
     "note": "Writes instructions and skills into the chosen project folder."
   },
   {
+    "id": "superpowers",
+    "kind": "reference",
+    "group": "Skill packs",
+    "summary": "Superpowers: composable skills for brainstorm, plan, TDD and review workflows.",
+    "url": "https://github.com/obra/superpowers",
+    "steps": [
+      "Claude Code: /plugin install superpowers@claude-plugins-official",
+      "Codex CLI: open /plugins, search Superpowers, then choose Install Plugin",
+      "OpenCode: follow .opencode/INSTALL.md in the upstream repository",
+      "Install once per harness; review the upstream README before running any command."
+    ],
+    "note": "No harness is changed automatically. Official steps are exported for your review."
+  },
+  {
+    "id": "ecc",
+    "kind": "reference",
+    "group": "Skill packs",
+    "summary": "ECC (Everything Claude Code): agents, skills, memory and AgentShield scanning.",
+    "url": "https://github.com/affaan-m/ECC",
+    "steps": [
+      "Claude Code: npx ecc-universal@2.2.3 setup (guided installer; pick scope and hook profile)",
+      "Or native plugin: /plugin marketplace add https://github.com/affaan-m/ECC then /plugin install ecc@ecc",
+      "Codex: run npx ecc-universal@2.2.3 install --guided --harness codex --dry-run first",
+      "Use one install method per harness; do not stack plugin and manual installs."
+    ],
+    "note": "No harness is changed automatically. Official steps are exported for your review."
+  },
+  {
+    "id": "anthropics-skills",
+    "kind": "reference",
+    "group": "Skill packs",
+    "summary": "Anthropic's official public Agent Skills repository.",
+    "url": "https://github.com/anthropics/skills",
+    "steps": [
+      "Review the skills you want in the upstream repository.",
+      "Copy chosen skill folders into your client's skills directory, or use the Skills CLI.",
+      "Verify discovery in your client; this installer changes no global client settings."
+    ],
+    "note": "No harness is changed automatically. Official steps are exported for your review."
+  },
+  {
     "id": "mcp-context7",
     "kind": "mcp",
     "group": "MCP",

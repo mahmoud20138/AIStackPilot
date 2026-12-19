@@ -139,6 +139,9 @@ def action_for(p, hw, project=None):
         a['summary'] = p.get('summary', '')
     elif kind == 'skill':
         a.update(mode='configuration-only', note='Exports a portable skill folder; no client settings are changed.')
+    elif kind == 'reference':
+        a.update(mode='configuration-only', note='Exports the official install steps for you to review and run in your own client.',
+                 url=p.get('url'), steps=p.get('steps', []))
     elif kind == 'mcp':
         a.update(mode='configuration-only', note='Exports disabled client snippets; no server is activated.',
                  url=p.get('url'), command=p.get('command'), args=p.get('args', []))
@@ -195,6 +198,9 @@ def validate(p):
         if a['kind'] == 'mcp' and (a.get('url'), a.get('command'), a.get('args')) != (
                 expected.get('url'), expected.get('command'), expected.get('args')):
             raise ValueError('MCP definition changed: ' + i)
+        if a['kind'] == 'reference' and (a.get('url'), a.get('steps')) != (
+                expected.get('url'), expected.get('steps')):
+            raise ValueError('Reference definition changed: ' + i)
     return True
 
 
@@ -217,6 +223,9 @@ def checklist(p):
             lines.append('    Export: ' + str(HOME / 'exports' / 'RUN_ID' / a['id'] / name))
         if a.get('url'):
             lines.append('    ' + a['url'])
+        if a['kind'] == 'reference':
+            for step in a.get('steps', []):
+                lines.append('    Step: ' + step)
     lines += ['', 'Plan SHA256: ' + p['digest'],
               'Checked means proposed, not installed. Nothing runs before approval.']
     return '\n'.join(lines) + '\n'
@@ -253,6 +262,16 @@ def config_action(a, dest):
                 shutil.copytree(src, target / name, ignore=shutil.ignore_patterns('__pycache__'))
             else:
                 shutil.copy2(src, target / name)
+        return
+    if a['kind'] == 'reference':
+        write_json(dest / (a['id'] + '.json'), {
+            'name': a['id'], 'url': a.get('url'), 'steps': a.get('steps', []),
+            'note': 'Official steps only. AIStackPilot did not run these; review and run them yourself.'})
+        lines = ['# ' + a['id'], '', a.get('note', ''), '',
+                 'Source: ' + str(a.get('url')), '', '## Reviewed install steps', '']
+        lines += ['%d. %s' % (n, step) for n, step in enumerate(a.get('steps', []), 1)]
+        lines += ['', 'AIStackPilot did not run any of these steps. Run them yourself after review.']
+        (dest / 'README.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
         return
     name = a['id'].removeprefix('mcp-')
     if a.get('url'):

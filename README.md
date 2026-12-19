@@ -8,7 +8,7 @@ The previous version shipped 102 recipes, 1,000 unverified repository candidates
 
 | | Before | Now |
 |---|---|---|
-| Catalog | 102 recipes + 1,000 repositories | 11 curated plugins in `catalog/plugins.json` |
+| Catalog | 102 recipes + 1,000 repositories | 14 curated plugins in `catalog/plugins.json` |
 | Setup choices | Manual/Autopilot × 11 profiles × 4 levels | Pick plugins, set a project folder, review |
 | Interfaces | Dashboard, TUI, 24 CLI commands | Dashboard + 8 CLI commands |
 | Extras | Models, vendor keys, source bundles, live discovery | Removed |
@@ -20,9 +20,12 @@ The previous version shipped 102 recipes, 1,000 unverified repository candidates
 | Foundation | `git`, `node` |
 | Agent CLI | `codex-cli`, `claude-code`, `opencode`, `gemini-cli` |
 | Skills | `workstation-skill` (this skill), `autopilot-kit` (project-local lead + 5 specialists) |
+| Skill packs | `superpowers`, `ecc` (Everything Claude Code), `anthropics-skills` |
 | MCP | `mcp-context7`, `mcp-openai-docs`, `mcp-playwright` |
 
 "Best" means small, widely used, and reviewable: native or npm installs with scripts disabled, configuration exports that stay inactive, and no repository code or model weights. The MCP entries are exports, not activated servers.
+
+The three skill packs are **review-only**: they export the official install steps as files. Their installers use interactive wizards that change client settings and hooks, so this tool never runs them for you. Open the exported `README.md`, check it against the upstream repository, and run the steps yourself in the client you use.
 
 ## Quick start
 
